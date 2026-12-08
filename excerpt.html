@@ -690,6 +690,32 @@ html.dockb.L-mo #secPrev .zoombar #zoomSeg{display:none}
 .avcrop img{position:absolute;left:0;top:0;max-width:none;user-select:none;pointer-events:none}
 .avring{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 50% 50%,transparent 0 calc(50% - 1px),rgba(0,0,0,.5) 50%)}
 .avring::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid rgba(255,255,255,.9)}
+
+/* 그림자 */
+#sheet.sh-soft .body{text-shadow:0 1px 6px var(--shc)}
+#sheet.sh-soft .bubble{box-shadow:0 4px 14px var(--shc2)}
+#sheet.sh-line .body{text-shadow:-1px -1px 0 var(--shc),1px -1px 0 var(--shc),-1px 1px 0 var(--shc),1px 1px 0 var(--shc),0 0 2px var(--shc)}
+#sheet.sh-band .body p.tb,#sheet.sh-band .body .mixtext>p,#sheet.sh-band .body .ptext>p{background:var(--shc);border-radius:8px;padding:.35em .7em;width:fit-content;max-width:100%}
+#sheet.sh-band .body .bubble{box-shadow:0 0 0 2px var(--shc2)}
+#sheet.sh-band .body p.tb.dvrow{background:none;width:auto}
+/* 장면 전환 선 */
+#sheet .dvrow{display:block!important;margin:1.3em 0!important;padding:0!important;background:none!important;box-shadow:none!important;text-indent:0!important;text-shadow:none}
+#sheet .row.dvrow{display:flex!important;justify-content:center}
+#sheet .dvd{display:flex;align-items:center;justify-content:center;gap:.8em;color:var(--dvc);width:100%;font-size:.8em;line-height:1.4}
+#sheet .dv-line{border-top:1px solid var(--dvc);height:0;opacity:.7}
+#sheet .dv-dash{border-top:1.5px dashed var(--dvc);height:0;opacity:.7}
+#sheet .dv-double{border-top:3px double var(--dvc);height:0;opacity:.75}
+#sheet .dv-sym{letter-spacing:.6em;padding-left:.6em;font-size:.86em}
+#sheet .dv-txt i{flex:1;height:1px;background:var(--dvc);opacity:.55}
+#sheet .dv-txt em{font-style:normal;letter-spacing:.06em;white-space:nowrap}
+#sheet .dv-space{padding:1.2em 0}
+#sheet .dv-space i{display:block;width:1px;height:2.2em;background:var(--dvc);opacity:.6}
+/* 쪽 번호 점 */
+#sheet .pgno .pgd{display:inline-block;width:.55em;height:.55em;border-radius:50%;background:currentColor;opacity:.3;margin:0 .22em;vertical-align:middle}
+#sheet .pgno .pgd.on{opacity:1}
+#sheet .pgno.pr{text-align:right}
+#sheet .pgno.pl{text-align:left}
+#sheet .pgno.big{font-size:1.6em;font-weight:700;opacity:.28;letter-spacing:0}
 </style>
 </head>
 <body>
@@ -709,7 +735,7 @@ html.dockb.L-mo #secPrev .zoombar #zoomSeg{display:none}
   <section class="sec" id="secLog">
     <div class="sec-h fold"><span class="n">1</span><h2>로그 붙여넣기</h2><span class="chev"></span></div>
     <div class="lastbar" id="lastBar" style="display:none"><span>📂 지난 작업이 남아 있어요 <small id="lastWhen"></small></span><button class="chip on" id="lastGo">이어서 하기</button><button class="chip" id="lastX" aria-label="닫기">✕</button></div>
-    <div class="logbar"><button class="chip" id="resetAll">↺ 새로 시작</button><button class="chip" id="editLog">✎ 로그 수정</button><button class="chip" id="cleanBtn">🧹 로그 정리</button></div>
+    <div class="logbar"><button class="chip" id="resetAll">↺ 새로 시작</button><button class="chip" id="editLog">✎ 로그 수정</button><button class="chip" id="cleanBtn">🧹 로그 정리</button><button class="chip" id="dvAdd" title="커서 자리에 장면 전환 선(---)을 넣어요">＋ 장면 전환</button></div>
     <p id="logInfo"></p>
     <div id="logForm">
       <textarea id="raw" placeholder="채팅 로그를 그대로 붙여넣으세요. 「이름: 대사」, *지문* 형식을 알아서 읽어요.&#10;&#10;캐릭터: *창밖을 보다가 돌아본다.* 이제 와?&#10;&#10;나: 응, 오래 기다렸어?"></textarea>
@@ -781,6 +807,11 @@ html.dockb.L-mo #secPrev .zoombar #zoomSeg{display:none}
       <div data-for="text">
         <label class="f">표시</label>
         <div class="line"><button class="chip split-name" id="tNames">화자 이름</button><button class="chip" id="tStar">*지문* 기울임</button><button class="chip" id="tKeepStar">별표 기호 남기기</button></div>
+        <label class="f">장면 전환 선 <span style="font-weight:400;color:var(--faint)">· 로그에 <b>---</b> 만 적은 줄이 선으로 바뀌어요</span></label>
+        <div class="line"><button class="chip" id="tDv">‘---’ 줄을 선으로</button></div>
+        <div class="seg" id="dvSeg" style="margin-top:8px"><button data-v="line">실선</button><button data-v="dash">점선</button><button data-v="double">이중선</button><button data-v="sym">✦ ✦ ✦</button><button data-v="space">여백</button></div>
+        <div class="line" style="margin-top:8px"><span style="font-size:12.5px;color:var(--sub)">선 색</span><input type="color" id="dvColor"><button class="chip" id="dvColorClr">테마 색</button></div>
+        <p class="hint">‘--- 다음 날 ---’처럼 적으면 선 가운데 글자가 들어가요. ✦✦✦ ◇◇◇ 같은 기호 줄은 그대로 보여요. 로그 칸의 <b>＋ 장면 전환</b>으로 바로 넣을 수 있어요.</p>
       </div>
       <div data-for="mix">
         <label class="f">넣을 요소 <span style="font-weight:400;color:var(--faint)">· 원하는 것만 골라 섞어 쓰세요</span></label>
@@ -1017,6 +1048,9 @@ html.dockb.L-mo #secPrev .zoombar #zoomSeg{display:none}
         <label class="f">문단 간격</label><div class="rng"><input type="range" id="pgap" min="0" max="2.5" step="0.1"><b id="pgapV"></b></div>
         <label class="f">첫 줄 들여쓰기</label><div class="rng"><input type="range" id="indent" min="0" max="3" step="0.5"><b id="indentV"></b></div>
         <div class="line" style="margin-top:6px"><button class="chip" id="tIndentDlg">대사 문단에도 들여쓰기</button></div>
+        <label class="f">그림자 <span style="font-weight:400;color:var(--faint)">· 사진 배경 위에서 글씨가 잘 읽히게</span></label>
+        <div class="seg" id="shSeg"><button data-v="none">없음</button><button data-v="soft">부드러운 그림자</button><button data-v="line">글자 테두리</button><button data-v="band">글 뒤 반투명 판</button></div>
+        <div id="shOpts"><div class="line" style="margin-top:8px"><span style="font-size:12.5px;color:var(--sub)">색</span><input type="color" id="shColor"></div><div class="rng"><input type="range" id="shA" min="10" max="100" step="5" aria-label="그림자 진하기"><b id="shAV"></b></div></div>
       </div>
     </details>
     <details class="acc">
@@ -2604,12 +2638,16 @@ function splitModal(){
     <div class="line"><button class="chip ${nPb?'on':''}" id="spPb">✂ 나눌 곳 정하기${nPb?` · ${nPb}곳`:''}</button>${nPb?'<button class="chip" id="spPbClr">모두 지우기</button>':''}</div>
     <p class="hint" style="margin-top:6px">미리보기에서 메시지·문단 사이를 탭해 원하는 곳에서 장을 나눠요. 비율을 고르면 정한 곳에서 나누고, 넘치는 부분은 자동으로 다음 장으로 넘겨요. ‘글 길이대로’를 고르면 정한 곳에서만 나눠요.</p>
     <label class="f">한 장 비율</label><div class="seg" id="spR">${R.map(([v,l])=>`<button data-v="${v}" class="${o.ratio===v?'on':''}">${l}</button>`).join('')}</div>
-    <div class="line" style="margin-top:12px"><button class="chip ${o.num?'on':''}" data-so="num">페이지 번호 (1 / 3)</button><button class="chip ${o.head?'on':''}" data-so="head">제목 매 장 반복</button><button class="chip ${o.credit?'on':''}" data-so="credit">하단 정보 매 장</button></div>
+    <div class="line" style="margin-top:12px"><button class="chip ${o.num?'on':''}" data-so="num">쪽 번호</button><button class="chip ${o.head?'on':''}" data-so="head">제목 매 장 반복</button><button class="chip ${o.credit?'on':''}" data-so="credit">하단 정보 매 장</button></div>
+    <div id="spNumOpts" style="${o.num?'':'display:none'}"><label class="f">쪽 번호 모양</label><div class="seg" id="spNF">${PGF.map(([v,l])=>`<button data-v="${v}" class="${(o.numFmt||'slash')===v?'on':''}">${l}</button>`).join('')}</div>
+    <div class="seg" id="spNP" style="margin-top:6px">${[['l','왼쪽'],['c','가운데'],['r','오른쪽']].map(([v,l])=>`<button data-v="${v}" class="${(o.numPos||'c')===v?'on':''}">${l}</button>`).join('')}</div></div>
     <p class="hint">위·아래 배치 사진은 첫 장(아래 배치는 마지막 장)에만, 옆 배치 사진은 매 장에 들어가요.</p>
     <label class="f">저장 옵션</label>${expOptHTML()}<div class="btns" style="margin-top:12px"><button class="btn ghost" data-close>취소</button><button class="btn" id="spGo">만들기</button></div>`,()=>{
     bindExpOpt(()=>{const o2=expOpt();$$("#exS button").forEach(b=>b.classList.toggle("on",+b.dataset.v===o2.scale));$$("#exF button").forEach(b=>b.classList.toggle("on",b.dataset.v===o2.fmt));$("#exQ").style.display=$("#exQw").style.display=o2.fmt==="jpg"?"":"none"});
     $('#spR').onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;o.ratio=b.dataset.v;$$('#spR button').forEach(x=>x.classList.toggle('on',x===b))};
-    $$('[data-so]').forEach(b=>b.onclick=()=>{o[b.dataset.so]=!o[b.dataset.so];b.classList.toggle('on',o[b.dataset.so])});
+    $$('[data-so]').forEach(b=>b.onclick=()=>{o[b.dataset.so]=!o[b.dataset.so];b.classList.toggle('on',o[b.dataset.so]);if(b.dataset.so==='num')$('#spNumOpts').style.display=o.num?'':'none'});
+    $('#spNF').onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;o.numFmt=b.dataset.v;$$('#spNF button').forEach(x=>x.classList.toggle('on',x===b))};
+    $('#spNP').onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;o.numPos=b.dataset.v;$$('#spNP button').forEach(x=>x.classList.toggle('on',x===b))};
     $('#spPb').onclick=()=>{S.splitOpt=o;save();closeModal();pbEdit(true)};
     const clr=$('#spPbClr');if(clr)clr.onclick=()=>{pageUnits().forEach(u=>delete u.dataset.pb);record();splitModal()};
     $('#spGo').onclick=()=>{if(o.ratio==='auto'&&!pageUnits().some(u=>u.dataset.pb)){toast('‘글 길이대로’는 나눌 곳을 먼저 정해주세요');return}S.splitOpt=o;save();closeModal();makePages(o)}})}
@@ -2646,7 +2684,7 @@ async function makePages(o){
   const pages=[];
   try{
     if(document.fonts)await document.fonts.ready;
-    units.forEach(u=>u.style.display='none');pg.textContent='00 / 00';
+    units.forEach(u=>u.style.display='none');pg.textContent='00 / 00';pg.classList.toggle('pr',o.numPos==='r');pg.classList.toggle('pl',o.numPos==='l');pg.classList.toggle('big',o.numFmt==='zero');
     let i=0;
     while(i<units.length){const page=[];setPage(pages.length,false);
       while(i<units.length){const u=units[i];u.style.display=orig[i][1];if(!page.length)u.classList.remove('cont','tlsub');markPage();layoutPhoto();
@@ -2654,12 +2692,12 @@ async function makePages(o){
       page.forEach(k=>units[k].style.display='none');pages.push(page)}
     // last page credit check: if credit only on last page makes it overflow, fine
     const imgs=[];
-    for(let p=0;p<pages.length;p++){const last=p===pages.length-1;setPage(p,last);pg.textContent=`${p+1} / ${pages.length}`;
+    for(let p=0;p<pages.length;p++){const last=p===pages.length-1;setPage(p,last);pg.innerHTML=pgFmtHTML(p+1,pages.length,o);
       units.forEach((u,k)=>{u.style.display=pages[p].includes(k)?orig[k][1]:'none';u.className=orig[k][2]});const f=units[pages[p][0]];f.classList.remove('cont','tlsub');markPage();layoutPhoto();try{updAnnos()}catch(e){}
       const sc2=await snapCanvas();imgs.push(sc2.url);toast(`만드는 중… ${p+1}/${pages.length}`)}
     showPages(imgs);
   }catch(e){console.error('makePages',e&&e.stack||e);toast('여러 장을 만들지 못했어요')}
-  finally{orig.forEach(([u,d,c])=>{u.style.display=d;u.className=c});body.querySelectorAll('.pgfirst,.pglast,.pghide').forEach(x=>x.classList.remove('pgfirst','pglast','pghide'));head.style.display=hD;cr.style.display=cD;if(pic)pic.style.display=picD;pg.style.display='none';
+  finally{orig.forEach(([u,d,c])=>{u.style.display=d;u.className=c});body.querySelectorAll('.pgfirst,.pglast,.pghide').forEach(x=>x.classList.remove('pgfirst','pglast','pghide'));head.style.display=hD;cr.style.display=cD;if(pic)pic.style.display=picD;pg.style.display='none';pg.classList.remove('pr','pl','big');
     window.__paging=false;S.ratio=keepRatio;sheet.classList.remove('capturing');sheet.style.transform=prevT;sc.style.overflow='';stage.style.overflow='';applyStyle();fitSoon();setTimeout(()=>{histLock=false},500)}
 }
 function u8FromDataURL(u){const b=atob(u.split(',')[1]);const a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a}
@@ -2877,6 +2915,68 @@ themeBtnSync();
 
 /* ---------- init ---------- */
 logState();renderList();renderPresets();renderReps();hlPop();tcPop();buildBody();applyStyle();renderStickers();setTimeout(()=>record(true),300);
+
+/* ---------- 글자·말풍선 그림자 · 장면 전환 선 · 쪽 번호 모양 ---------- */
+if(S.shadow==null)S.shadow='none';if(!S.shColor)S.shColor='#000000';if(S.shA==null)S.shA=0.45;
+if(S.dvOn==null)S.dvOn=true;if(!S.dvStyle)S.dvStyle='line';if(S.dvColor==null)S.dvColor='';
+['shadow','shColor','shA','dvOn','dvStyle','dvColor'].forEach(k=>{if(!STYLE_KEYS.includes(k))STYLE_KEYS.push(k)});
+function decoExtra(){
+  ['none','soft','line','band'].forEach(v=>sheet.classList.toggle('sh-'+v,S.shadow===v));
+  sheet.style.setProperty('--shc',rgba(S.shColor||'#000000',Math.max(.05,Math.min(1,+S.shA||.45))));
+  sheet.style.setProperty('--shc2',rgba(S.shColor||'#000000',Math.max(.05,Math.min(1,(+S.shA||.45)*.55))));
+  sheet.style.setProperty('--dvc',S.dvColor||'var(--narrInk)');
+  dividerPass();
+}
+const DV_RE=/^\s*(?:(-{3,}|\*{3,}|={3,}|_{3,}|~{3,}|(?:[✦✧◇◆♡♥☆★❖✿·•]\s*){3,})|(?:-{2,}|={2,}|~{2,})\s*(.+?)\s*(?:-{2,}|={2,}|~{2,}))\s*$/;
+function dividerHTML(sym,label){
+  const st=S.dvStyle||'line';
+  if(label)return `<span class="dvd dv-txt"><i></i><em>${esc(label)}</em><i></i></span>`;
+  if(st==='sym'){const t=/^[-*=_~]+$/.test(sym)?'✦ ✦ ✦':sym.replace(/\s+/g,' ').trim();return `<span class="dvd dv-sym">${esc(t)}</span>`}
+  if(/^[✦✧◇◆♡♥☆★❖✿·•\s]+$/.test(sym))return `<span class="dvd dv-sym">${esc(sym.replace(/\s+/g,' ').trim())}</span>`;
+  if(st==='space')return `<span class="dvd dv-space"><i></i></span>`;
+  return `<span class="dvd dv-${st==='dash'?'dash':st==='double'?'double':'line'}"></span>`;
+}
+function dividerPass(){
+  if(!body)return;
+  body.querySelectorAll('.dvrow').forEach(el=>{if(!S.dvOn&&el.dataset.dvsrc!=null){el.classList.remove('dvrow');el.innerHTML=el.dataset.dvsrc;delete el.dataset.dvsrc}});
+  if(!S.dvOn)return;
+  const cand=[...body.querySelectorAll('p.tb, .bubble, .mixtext > p, .ptext > p')];
+  cand.forEach(el=>{
+    const host=el.classList.contains('bubble')?(el.closest('.row')||el):el;
+    if(host.dataset.dvsrc!=null){const m=DV_RE.exec(host.dataset.dvtxt||'');if(m)host.innerHTML=dividerHTML(m[1]||'',m[2]||'');return}
+    const txt=(el.textContent||'').trim();if(!txt||txt.length>40)return;const m=DV_RE.exec(txt);if(!m)return;
+    host.dataset.dvsrc=host.innerHTML;host.dataset.dvtxt=txt;host.classList.add('dvrow');host.removeAttribute('contenteditable');
+    host.innerHTML=dividerHTML(m[1]||'',m[2]||'');
+  });
+}
+{const __as=applyStyle;applyStyle=function(){const r=__as.apply(this,arguments);try{decoExtra()}catch(e){}return r}}
+{const __bb=buildBody;buildBody=function(){const r=__bb.apply(this,arguments);try{dividerPass()}catch(e){}return r}}
+/* 쪽 번호 모양 */
+const PGF=[['slash','1 / 3'],['zero','01'],['dash','- 1 -'],['dot','● ○ ○']];
+function pgFmtHTML(n,t,o){const f=(o&&o.numFmt)||'slash';
+  if(f==='zero')return String(n).padStart(2,'0');
+  if(f==='dash')return `- ${n} -`;
+  if(f==='dot')return Array.from({length:t},(_,i)=>`<b class="pgd${i===n-1?' on':''}"></b>`).join('');
+  return `${n} / ${t}`}
+/* 로그에 장면 전환 선 넣기 */
+function insertDivider(){const t=$('#raw');if(!t)return;const v=t.value,a=t.selectionStart??v.length,e=t.selectionEnd??a;
+  const before=v.slice(0,a).replace(/\s*$/,''),after=v.slice(e).replace(/^\s*/,'');const ins='---';
+  t.value=(before?before+'\n\n':'')+ins+(after?'\n\n'+after:'\n\n');const pos=(before?before.length+2:0)+ins.length+2;
+  t.focus();try{t.setSelectionRange(pos,pos)}catch(_){}t.dispatchEvent(new Event('input',{bubbles:true}));
+  if(!S.whole&&S.blocks.length){parse(true);selectionChanged(true)}
+  toast('‘---’ 줄을 넣었어요 · 장면 전환 선으로 보여요')}
+$('#dvAdd').onclick=insertDivider;
+const shSet=seg('#shSeg','shadow',()=>{$('#shOpts').style.display=S.shadow==='none'?'none':'';applyStyle()});
+$('#shOpts').style.display=S.shadow==='none'?'none':'';
+$('#shColor').value=S.shColor;$('#shColor').oninput=e=>{S.shColor=e.target.value;save();decoExtra()};
+$('#shA').value=Math.round((+S.shA||.45)*100);$('#shAV').textContent=$('#shA').value+'%';
+$('#shA').oninput=e=>{S.shA=(+e.target.value)/100;$('#shAV').textContent=e.target.value+'%';save();decoExtra()};
+const dvSet=seg('#dvSeg','dvStyle',()=>{body.querySelectorAll('.dvrow').forEach(el=>{const m=DV_RE.exec(el.dataset.dvtxt||'');if(m)el.innerHTML=dividerHTML(m[1]||'',m[2]||'')});fitSoon()});
+$('#dvColor').value=S.dvColor||'#a1a1aa';$('#dvColor').oninput=e=>{S.dvColor=e.target.value;save();decoExtra()};
+$('#dvColorClr').onclick=()=>{S.dvColor='';save();decoExtra();toast('선 색을 테마 색으로 되돌렸어요')};
+$('#tDv').classList.toggle('on',S.dvOn);$('#tDv').onclick=()=>{S.dvOn=!S.dvOn;$('#tDv').classList.toggle('on',S.dvOn);save();decoExtra();fitSoon()};
+setTimeout(()=>{try{decoExtra();fitSoon()}catch(e){}},0);
+
 </script>
 </body>
 </html>
