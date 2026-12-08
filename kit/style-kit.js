@@ -11,7 +11,22 @@ const PALS=[
  {id:"forest",n:"숲과 올리브",c:["#eef1e6","#f8f9f2","#1f2a1b","#6b7560","#4d7c0f","#a3a332","#d9e4c3"]},
  {id:"coffee",n:"커피",c:["#efe6dc","#fbf7f2","#3b2a20","#8a7262","#8b5a3c","#c08457","#d6c2a8"]},
  {id:"wine",n:"와인과 골드",c:["#1d1015","#2b1820","#f1e3d3","#b89a8a","#c9a24d","#a12a42","#e8c9a0"]},
- {id:"neon",n:"미드나잇 네온",c:["#0b0b1a","#15152b","#e7e7ff","#8b8bb8","#22d3ee","#f472b6","#facc15"]}];
+ {id:"neon",n:"미드나잇 네온",c:["#0b0b1a","#15152b","#e7e7ff","#8b8bb8","#22d3ee","#f472b6","#facc15"]},
+ {id:"peach",n:"복숭아 크림",c:["#fff4ec","#ffffff","#4a2c22","#a07a6a","#fb923c","#f9a8d4","#fde3cf"]},
+ {id:"mint",n:"민트 소다",c:["#ecfdf7","#ffffff","#123b34","#5f8f85","#10b981","#22d3ee","#bbf7e0"]},
+ {id:"lemon",n:"레몬 타르트",c:["#fffbea","#ffffff","#3a3212","#8a7d4a","#eab308","#84cc16","#fef08a"]},
+ {id:"strawberry",n:"딸기 우유",c:["#fff1f3","#ffffff","#4c1d2a","#a3687a","#f43f5e","#fda4af","#ffe4e6"]},
+ {id:"sky",n:"하늘 구름",c:["#f0f7ff","#ffffff","#1e2f4a","#6b7f99","#60a5fa","#c4b5fd","#dbeafe"]},
+ {id:"dusk",n:"노을 바다",c:["#1b1f3b","#262b52","#fdeee6","#a9a3c4","#fb7185","#fbbf24","#6366f1"]},
+ {id:"blackred",n:"블랙 앤 레드",c:["#0a0a0a","#171717","#fafafa","#a3a3a3","#dc2626","#f5f5f5","#404040"]},
+ {id:"sepia",n:"빈티지 세피아",c:["#ece0c8","#f7efdf","#3b2f22","#86735c","#a0522d","#6b8e23","#d9c7a3"]},
+ {id:"hanji",n:"한지와 먹",c:["#f3efe6","#fbf8f1","#1f1f1f","#7a7468","#b91c1c","#2f4f4f","#e6dfcf"]},
+ {id:"celadon",n:"청자",c:["#eaf2ee","#f8fbf9","#1e3a34","#6f8c84","#5f9e8f","#b08d57","#cfe3dc"]},
+ {id:"galaxy",n:"달빛 은하",c:["#0f1028","#1a1c3d","#eef0ff","#9aa0d0","#a5b4fc","#f0abfc","#fde68a"]},
+ {id:"nightbloom",n:"밤벚꽃",c:["#1a0f1f","#2a1730","#fbe7f0","#b892a8","#f472b6","#c084fc","#7dd3fc"]},
+ {id:"oldmoney",n:"올드 머니",c:["#f4efe3","#fffaf0","#14213d","#6b7280","#1f3a5f","#b08d57","#e5dcc5"]},
+ {id:"candy",n:"캔디 팝",c:["#fff7fb","#ffffff","#2b1b3d","#7e6a94","#ff4fa3","#3ecbff","#ffe14d"]},
+ {id:"autumn",n:"가을 단풍",c:["#f7ede2","#fffaf4","#3d1f14","#8d6e63","#d9480f","#b45309","#f6c99f"]}];
 const h=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const STY=[
  {id:"swiss",n:"스위스",en:"Swiss Style",d:"격자와 큰 글자만. 장식 없이 깔끔",o:["#fafafa","#ffffff","#111111","#6b6b6b","#e11d48","#111111","#f4f4f4"],
