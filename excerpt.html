@@ -74,6 +74,8 @@ input[type=color]{width:36px;height:32px;border:1px solid var(--line2);border-ra
 .rng{display:flex;align-items:center;gap:10px}.rng input{flex:1;accent-color:var(--ink)}.rng b{font-size:12.5px;min-width:46px;text-align:right;font-weight:400;color:var(--sub)}
 /* log section collapsed state */
 .logbar{display:flex;gap:6px;flex-wrap:wrap;margin:-2px 0 10px}.logbar .chip{flex:1;justify-content:center;text-align:center}
+.logbar .chip{white-space:nowrap}
+html.L-mo .logbar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
 #logInfo{display:none;margin:0 0 8px;font-size:13.5px;color:var(--sub)}#secLog.done #logInfo{display:block}
 #secLog.done #raw,#secLog.done .split-only,#secLog.done .nonameWrap,#secLog.done #logForm>details,#secLog.done .whole-only{display:none}
 #secLog.whole .split-only,body.whole #secPick,body.whole .split-name{display:none}
@@ -1308,7 +1310,7 @@ function parse(quiet){
 }
 $('#goParse').onclick=parse;
 $('#editLog').onclick=()=>{$('#secLog').classList.remove('done');const t=$('#raw');t.scrollIntoView({block:'center',behavior:'smooth'});setTimeout(()=>t.focus({preventScroll:true}),250)};
-$('#resetAll').onclick=()=>modal(`<b>로그와 선택을 비울까요?</b><p class="hint">꾸밈 설정과 프리셋은 그대로 남아요.</p><label class="ckrow"><input type="checkbox" id="rsMemo" ${S.rsMemo===false?'':'checked'}> 메모·필기·스티커도 같이 지우기</label><div class="btns" style="margin-top:14px"><button class="btn ghost" data-close>취소</button><button class="btn" id="doReset">비우기</button></div>`,()=>{$('#doReset').onclick=()=>{const wm=$('#rsMemo').checked;S.rsMemo=wm;S.raw='';S.blocks=[];S.annos=[];if(wm){S.stickers=[];selStk=null;renderStickers()}renderAnnoList();$('#raw').value='';save();logState();renderList();selectionChanged(true);closeModal();toast('비웠어요')}});
+$('#resetAll').onclick=()=>modal(`<b>로그와 선택을 비울까요?</b><p class="hint">꾸밈 설정과 프리셋은 그대로 남아요.</p><label class="ckrow"><input type="checkbox" id="rsMemo" ${S.rsMemo===false?'':'checked'}> 메모·필기·스티커도 같이 지우기</label><div class="btns" style="margin-top:14px"><button class="btn ghost" data-close>취소</button><button class="btn" id="doReset">비우기</button></div>`,()=>{$('#doReset').onclick=()=>{const wm=$('#rsMemo').checked;S.rsMemo=wm;S.raw='';S.blocks=[];S.annos=[];try{localStorage.removeItem('excerpt-last')}catch(_){}const lb=$('#lastBar');if(lb)lb.style.display='none';if(wm){S.stickers=[];selStk=null;renderStickers()}renderAnnoList();$('#raw').value='';save();logState();renderList();selectionChanged(true);closeModal();toast('비웠어요')}});
 
 /* ---------- log cleanup ---------- */
 const CLEAN=[
