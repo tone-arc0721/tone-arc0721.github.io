@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>프롬 서랍</title>
 <script src="../kit/style-kit.js"></script>
+<script src="../kit/archive-kit.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
@@ -270,7 +271,7 @@ html.ui-dark .seg button[aria-pressed="true"]{background:#2d2e34;box-shadow:none
 .colors input[type=color]{border-radius:8px}
 .toast{border-radius:999px;top:70px;bottom:auto;font-family:var(--f-body)}
 
-html.L-mo .top-in{padding:10px 16px;gap:6px}html.L-mo .logo span{display:none}html.L-mo .svc a{padding:6px 7px}@media (max-width:380px){html.L-mo .svc{display:none}}html.L-mo .tbtn{white-space:nowrap;padding:8px 10px}html.L-mo .who h1{font-size:26px}html.L-mo .seg{height:42px}html.L-mo .modal,html.L-mo .modal.narrow{border-radius:0}
+html.L-mo .top-in{padding:10px 16px;gap:6px}html.L-mo .logo span{display:none}html.L-mo .svc a{padding:6px 7px}@media (max-width:480px){html.L-mo .svc{display:none}}html.L-mo .tbtn{white-space:nowrap;padding:8px 10px}html.L-mo .who h1{font-size:26px}html.L-mo .seg{height:42px}html.L-mo .modal,html.L-mo .modal.narrow{border-radius:0}
 /* tag picker + tag manager */
 .tagpick{display:flex;flex-wrap:wrap;gap:6px}
 .tagopt{border:1px solid color-mix(in srgb,var(--tc) 45%,transparent);background:var(--surface);color:var(--ink);border-radius:999px;padding:5px 12px;font-size:13px;min-height:32px}
@@ -372,6 +373,7 @@ html.L-mo .pages-wrap{padding:0 16px;max-width:560px}
 .stc{border:1px solid var(--dash);border-radius:14px;overflow:hidden;background:var(--surface);display:flex;flex-direction:column}
 .stc .pv{height:150px;position:relative;overflow:hidden;background:#f4f4f5}
 .stc .pv>div{position:absolute;left:0;top:0;width:340px;height:224px;transform-origin:0 0;font-family:'Noto Sans KR',system-ui,sans-serif;line-height:1.5}
+.stc .pv>div.akpv{height:auto}
 .stc .pv .none{display:grid;place-items:center;height:100%;color:var(--muted);font-size:12.5px;width:100%;position:static;transform:none}
 .stc .bd{padding:10px 12px;display:flex;flex-direction:column;gap:7px}
 .stc .bd b{font-size:14px}
@@ -680,7 +682,7 @@ html.L-mo .lp-lab{padding-top:0}
 <body>
 <div class="appbar"><div class="top-in">
   <a class="logo" href="../" id="logoLink"><i></i><span>스크랩<small class="logo-sub">프롬 서랍</small></span></a>
-  <nav class="svc" aria-label="서비스 전환"><a href="../excerpt.html">발췌</a><a href="./" aria-current="page">프롬 서랍</a><a href="../html/">HTML</a><a href="../widget/">위젯</a></nav>
+  <nav class="svc" aria-label="서비스 전환"><a href="../excerpt.html">발췌</a><a href="./" aria-current="page">프롬 서랍</a><a href="../html/">HTML</a><a href="../widget/">위젯</a><a href="../archive/">아카이브</a></nav>
   <button class="tbtn" id="authBtn" type="button" hidden>로그인</button>
   <div class="uipop"><button class="tbtn" id="uiBtn" type="button" aria-expanded="false" aria-controls="uiMenu">화면</button>
     <div class="uimenu" id="uiMenu"><small>화면 모드 · 발췌 화면에도 같이 적용돼요</small>
@@ -1799,18 +1801,20 @@ document.addEventListener("change", e=>{
 document.addEventListener("keydown", e=>{ if(e.key==="Enter" && e.target.id==="c-new"){ e.preventDefault(); const x=document.querySelector('[data-nact="cAdd"]'); if(x) x.click(); } });
 
 /* ================= 스타일 (캐릭터별 디자인 스타일 · 팔레트, notes/styleCfg) ================= */
-const SKp = window.SCRAP_STYLE || null;
+const SKp = window.SCRAP_STYLE || null; const AKp = window.SCRAP_ARCHIVE || null;
 function stChars(){ return [].concat((store.mine||chars||[]).filter(c=>!c.example).map(c=>({key:"mine:"+c.id, c, kindLabel:"내 페르소나"})), (store.ai||[]).map(c=>({key:"ai:"+c.id, c, kindLabel:"AI 캐릭터"}))); }
 function styledCount(){ return Object.values(styleCfg.chars||{}).filter(x=>x && (x.sty||x.pal)).length; }
 function cacheStyleCfg(){ if(!SKp) return; const names={}; stChars().forEach(x=>names[x.key]=x.c.name||"이름 없음");
-  const list = Object.entries(styleCfg.chars||{}).filter(([k,v])=>v&&(v.sty||v.pal)&&names[k]).map(([k,v])=>({key:k, name:names[k], sty:v.sty||"", pal:v.pal||""}));
+  const list = Object.entries(styleCfg.chars||{}).filter(([k,v])=>v&&(v.theme||v.sty||v.pal)&&names[k]).map(([k,v])=>({key:k, name:names[k], theme:v.theme||"", sty:v.sty||"", pal:v.pal||""}));
   SKp.setCfg({chars:list, custom:styleCfg.custom||[], at:Date.now()}); }
 async function saveStyleCfg(){
   if(!notesEnabled()){ toast("편집하려면 로그인해 주세요."); return false; }
   try{ await fb.fs.setDoc(fb.fs.doc(fb.db,"notes","styleCfg"), JSON.parse(JSON.stringify({type:"styleCfg", chars:styleCfg.chars||{}, custom:styleCfg.custom||[], updatedAt:Date.now()}))); cacheStyleCfg(); return true; }
   catch(e){ fbFailed(e); return false; }
 }
-function stPreview(c, st){ if(!SKp) return ""; const s = SKp.styById(st.sty); if(!s) return `<div class="none">스타일을 고르면 미리 보여요</div>`;
+function stPreview(c, st){ if(!SKp) return "";
+  if(AKp && st.theme && AKp.TH.some(t=>t[0]===st.theme)){ const S = AKp.defaults(); S.base.name = c.name||"이름"; S.base.en = ""; S.base.title = c.sub || c.platform || S.base.title; const tg=(c.hashtags||"").split(/\s+/).filter(Boolean).slice(0,3).map(x=>x.replace(/^#/,"")); if(tg.length) S.base.tags = tg.join(", "); return `<div class="akpv">${AKp.render(st.theme, null, S)}</div>`; }
+  const s = SKp.styById(st.sty); if(!s) return `<div class="none">스타일을 고르면 미리 보여요</div>`;
   const v = SKp.parseOOC("", c.name||"이름"); v.role = c.sub || c.platform || " "; v.line = (c.hashtags||"").split(/\s+/).filter(Boolean).slice(0,2).join(" ") || "안녕";
   return `<div>${s.r(SKp.colorsFor(st.sty, st.pal), v)}</div>`; }
 function renderStyles(){
@@ -1820,17 +1824,19 @@ function renderStyles(){
   const pals = SKp.allPals.call(null); const custom = styleCfg.custom||[];
   const allP = SKp.PALS.concat(custom.map(x=>({id:x.id,n:x.n,c:x.c,mine:true})));
   const palOpts = sel => `<option value="">스타일 원래 색</option>` + allP.map(p=>`<option value="${esc(p.id)}" ${sel===p.id?"selected":""}>${p.mine?"★ ":""}${esc(p.n)}</option>`).join("");
-  const styOpts = sel => `<option value="">스타일 안 정함 (AI에게)</option>` + SKp.STY.map(s=>`<option value="${s.id}" ${sel===s.id?"selected":""}>${s.n}</option>`).join("");
+  const styOpts = (sel, old) => { if(!AKp) return `<option value="">테마 안 정함 (AI에게)</option>`; const cats = []; AKp.TH.forEach(t=>{ if(!cats.includes(t[2])) cats.push(t[2]); });
+    return `<option value="">테마 안 정함 (AI에게)</option>` + (old&&!sel&&SKp.styById(old)?`<option value="" selected>예전 스타일: ${esc(SKp.styById(old).n)}</option>`:"") + cats.map(cat=>`<optgroup label="${esc(cat)}">${AKp.TH.filter(t=>t[2]===cat).map(t=>`<option value="${t[0]}" ${sel===t[0]?"selected":""}>${esc(t[1])}</option>`).join("")}</optgroup>`).join(""); };
+  const thName = st => st.theme&&AKp ? AKp.themeObj(st.theme).n : ((SKp.styById(st.sty)||{n:"테마 없음"}).n);
   const cs = stChars();
-  let h = `<div class="stbox"><h3>🎨 캐릭터별 스타일</h3><div class="hint">여기서 정해 두면 HTML 미리보기·위젯 만들기의 AI 창에서 <b>캐릭터만 고르면</b> 이 스타일과 팔레트가 들어가요. 서랍을 열면 그 기기에도 자동으로 불러와져요.</div>
+  let h = `<div class="stbox"><h3>🎨 캐릭터별 디자인</h3><div class="hint">디자인 아카이브의 테마와 팔레트를 캐릭터마다 정해 두면 HTML 미리보기·위젯 만들기의 AI 창에서 <b>캐릭터만 고르면</b> 이 테마와 색이 들어가요. 서랍을 열면 그 기기에도 자동으로 불러와져요.</div>
     <div class="stgrid">${cs.length ? cs.map(({key,c,kindLabel})=>{ const st=(styleCfg.chars||{})[key]||{};
       return `<div class="stc"><div class="pv">${stPreview(c,st)}</div><div class="bd"><div><b>${esc(c.name||"이름 없음")}</b> <small>${kindLabel}</small></div>
-        ${canEdit?`<select data-ststy="${esc(key)}" aria-label="${esc(c.name||"")} 스타일">${styOpts(st.sty||"")}</select><select data-stpal="${esc(key)}" aria-label="${esc(c.name||"")} 팔레트">${palOpts(st.pal||"")}</select>`:`<small>${esc((SKp.styById(st.sty)||{n:"스타일 없음"}).n)} · ${esc((allP.find(p=>p.id===st.pal)||{n:"원래 색"}).n)}</small>`}</div></div>`; }).join("") : `<div class="empty">서랍에 캐릭터가 없어요.</div>`}</div></div>`;
+        ${canEdit?`<select data-ststy="${esc(key)}" aria-label="${esc(c.name||"")} 테마">${styOpts(st.theme||"", st.sty||"")}</select><select data-stpal="${esc(key)}" aria-label="${esc(c.name||"")} 팔레트">${palOpts(st.pal||"")}</select>`:`<small>${esc(thName(st))} · ${esc((allP.find(p=>p.id===st.pal)||{n:"원래 색"}).n)}</small>`}</div></div>`; }).join("") : `<div class="empty">서랍에 캐릭터가 없어요.</div>`}</div></div>`;
   h += `<div class="stbox"><h3>★ 내 팔레트</h3><div class="hint">기본 팔레트 말고 내가 만든 7가지 색 조합이에요. HTML 미리보기의 🎨 색 바꾸기와 AI 창에도 같이 나와요.</div>
     <div class="mypals">${custom.map((p,i)=>`<button type="button" class="mypal" data-stpe="${i}"><div class="pbar">${p.c.map(x=>`<i style="background:${x}"></i>`).join("")}</div><span>${esc(p.n)}</span></button>`).join("")}${canEdit?`<button type="button" class="mypal" data-stnew style="display:grid;place-items:center;color:var(--muted)">＋ 새 팔레트</button>`:""}</div>
     ${stPalEdit?stPalEditor():""}</div>`;
   box.innerHTML = h;
-  requestAnimationFrame(()=>document.querySelectorAll(".stc .pv>div:not(.none)").forEach(d=>{ const w=d.parentElement.clientWidth; d.style.transform=`scale(${w/340})`; }));
+  requestAnimationFrame(()=>document.querySelectorAll(".stc .pv>div:not(.none)").forEach(d=>{ const w=d.parentElement.clientWidth, base=d.classList.contains("akpv")?360:340; d.style.width=base+"px"; d.style.transform=`scale(${Math.min(1,w/base)})`; }));
 }
 function stPalEditor(){ const p = stPalEdit; return `<div style="margin-top:12px;border-top:1px dashed var(--dash);padding-top:12px;display:flex;flex-direction:column;gap:10px">
   <div class="f" style="margin:0"><label for="stpn" style="font-size:12.5px">팔레트 이름</label><input type="text" id="stpn" value="${esc(p.n)}" style="border:1px solid var(--rule);border-radius:9px;padding:7px 10px;background:var(--surface);color:var(--ink)"></div>
@@ -1841,7 +1847,7 @@ document.addEventListener("change", async e=>{
   const t = e.target; if(!t.dataset) return;
   if(t.dataset.ststy!==undefined || t.dataset.stpal!==undefined){
     const key = t.dataset.ststy ?? t.dataset.stpal; const cur = Object.assign({}, (styleCfg.chars||{})[key]||{});
-    if(t.dataset.ststy!==undefined) cur.sty = t.value; else cur.pal = t.value;
+    if(t.dataset.ststy!==undefined){ cur.theme = t.value; cur.sty = ""; } else cur.pal = t.value;
     styleCfg.chars = Object.assign({}, styleCfg.chars||{}, {[key]:cur});
     stEditing = true; const ok = await saveStyleCfg(); stEditing = false; if(ok){ renderStyles(); renderBanner(); toast("저장했어요"); }
   }

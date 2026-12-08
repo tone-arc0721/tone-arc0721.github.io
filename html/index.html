@@ -13,6 +13,7 @@ function lay(){var l="auto";try{l=localStorage.getItem("excerpt-layout")||"auto"
 <meta name="theme-color" content="#ffffff">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <script src="../kit/style-kit.js"></script>
+<script src="../kit/archive-kit.js"></script>
 <style>
 /* Layout: 스크랩 app bar; PC = code editor column (left) + large preview stage with device frame (right) and a save bar under the preview; 모바일 = one pane at a time switched by a bottom tab (코드 / 미리보기) with the save bar above it. Same zinc tokens as 발췌 · 프롬 서랍. */
 :root{--page:#f7f7f8;--card:#ffffff;--ink:#18181b;--sub:#71717a;--faint:#a1a1aa;--line:#ececee;--line2:#e2e2e5;--soft:#f4f4f5;--code:#fbfbfc;color-scheme:light}
@@ -144,6 +145,13 @@ html.L-mo #code{font-size:12.5px}
 .busy span{background:var(--card);border-radius:14px;padding:14px 20px;font-size:14px;font-weight:700;box-shadow:0 10px 30px rgba(0,0,0,.2)}
 
 .mbox.wide{width:min(760px,100%)}
+.arcpane{position:absolute;inset:0;overflow:auto;padding:14px 16px;background:var(--card);z-index:2}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;max-height:58vh;overflow:auto;padding:2px}
+.dg{border:2px solid transparent;border-radius:12px;overflow:hidden;background:#3b3049;color:#fff;padding:0;text-align:left;cursor:pointer}
+.dg.on{border-color:#a78bfa}
+.dg .tv{height:150px;overflow:hidden;position:relative;background:#e8e6ee}
+.dg .tv>div{position:absolute;left:0;top:0;width:360px;transform-origin:0 0;pointer-events:none}
+.dg b{display:block;font-size:12px;padding:6px 8px 0}.dg small{display:block;font-size:10.5px;color:#cfc7e6;padding:0 8px 6px}
 .mbox>*{flex-shrink:0}
 .aih{display:flex;justify-content:space-between;align-items:center}
 .aicon{border:1px solid var(--line2);border-radius:12px;padding:10px 12px;background:var(--soft)}
@@ -197,7 +205,7 @@ html.L-mo .sizes>*{flex:none}
 <body>
 <header class="appbar"><div class="top-in">
   <a class="logo" href="../" aria-label="스크랩 첫 화면"><i></i><span>스크랩</span></a>
-  <nav class="svc" aria-label="서비스"><a href="../excerpt.html">발췌</a><a href="../persona/">프롬 서랍</a><a class="on" href="./" aria-current="page">HTML</a><a href="../widget/">위젯</a></nav>
+  <nav class="svc" aria-label="서비스"><a href="../excerpt.html">발췌</a><a href="../persona/">프롬 서랍</a><a class="on" href="./" aria-current="page">HTML</a><a href="../widget/">위젯</a><a href="../archive/">아카이브</a></nav>
   <span class="sp"></span>
   <button class="ib" id="layBtn" type="button" title="PC / 모바일 화면 바꾸기" aria-label="PC / 모바일 화면 바꾸기"></button>
   <button class="ib" id="themeBtn" type="button" title="화면 모드" aria-label="화면 모드 바꾸기"></button>
@@ -208,6 +216,9 @@ html.L-mo .sizes>*{flex:none}
     <div class="edbar">
       <b>HTML 코드</b>
       <button class="chip ai" id="aiBtn" type="button">✨ AI로 만들기</button>
+      <button class="chip" id="arcEdit" type="button" hidden aria-pressed="false" title="코드를 몰라도 칸에서 내용을 고쳐요">✏️ 내용</button>
+      <button class="chip tg" id="liveEdit" type="button" hidden aria-pressed="false" title="미리보기 글자를 눌러 바로 고쳐요">✍️ 바로 고치기</button>
+      <button class="chip" id="arcDesign" type="button" title="디자인 아카이브의 템플릿">🗂 템플릿</button>
       <button class="chip" id="recolorBtn" type="button" title="코드 속 색을 팔레트 색으로 한 번에 바꿔요 (AI 없이)">🎨 색 바꾸기</button>
       <button class="chip" id="openBtn" type="button">📂 파일 열기</button>
       <button class="chip" id="pasteBtn" type="button">📋 붙여넣기</button>
@@ -218,6 +229,7 @@ html.L-mo .sizes>*{flex:none}
     <div class="codewrap">
       <textarea id="code" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="여기에 HTML을 붙여넣거나, .html 파일을 끌어다 놓으세요.&#10;&#10;고치면 오른쪽 미리보기에 바로 보이고, 아래에서 HTML 파일이나 이미지로 저장할 수 있어요.&#10;&#10;(쓰던 코드는 이 브라우저에 자동으로 저장돼요)"></textarea>
       <div class="drop" id="drop" hidden>여기에 놓으면 열려요</div>
+      <div class="arcpane" id="arcPane" hidden><p class="hint" style="margin:0 0 10px;font-size:12px;color:var(--sub)">디자인 아카이브에서 온 HTML이에요. 칸을 고치면 디자인은 그대로, 내용만 바뀌어요. <a href="#" id="arcToCode" style="color:inherit">코드 보기</a></p><div id="arcForm"></div></div>
     </div>
     <div class="edfoot"><span id="stat">0줄 · 0자</span><span id="saved"></span></div>
   </section>
@@ -285,6 +297,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 
 /* ---------- 미리보기: 별도 공간(sandbox)에서 그리기 · 이 사이트의 저장 데이터에는 접근 못 해요 ---------- */
 const BRIDGE=`<script data-scrap-bridge>(function(){var P=parent;
+addEventListener("message",function(ev){var m=ev.data||{};if(m.scrap!=="edit")return;var on=!!m.on,ok=m.fields||[];var s=document.getElementById("scrap-edit-css");if(!s){s=document.createElement("style");s.id="scrap-edit-css";(document.head||document.documentElement).appendChild(s)}s.textContent=on?"[data-f]{outline:1px dashed rgba(91,75,214,.65);outline-offset:2px;cursor:text}[data-f]:focus{outline:2px solid #5b4bd6;background:rgba(91,75,214,.08)}":"";[].forEach.call(document.querySelectorAll("[data-f]"),function(el){var f=el.getAttribute("data-f");var can=on&&ok.indexOf(f)>=0;if(can){el.contentEditable="plaintext-only";if(el.contentEditable!=="plaintext-only")el.contentEditable="true"}else el.contentEditable="false";if(!el._b){el._b=1;el.addEventListener("input",function(){P.postMessage({scrap:"fieldEdit",f:el.getAttribute("data-f"),text:el.textContent},"*")})}})});
 function cbox(){var b=document.body;if(!b)return null;var x1=1e9,y1=1e9,x2=-1e9,y2=-1e9,n=0;[].forEach.call(b.children,function(el){if(/^(SCRIPT|STYLE|LINK|META|TEMPLATE|NOSCRIPT)$/.test(el.tagName))return;var cs=getComputedStyle(el);if(cs.display==="none"||cs.visibility==="hidden")return;var r=el.getBoundingClientRect();if(r.width<1||r.height<1)return;n++;var L=0,T=0,Rr=0,B=0;if(cs.boxShadow&&cs.boxShadow!=="none"){cs.boxShadow.split(/,(?![^(]*\\))/).forEach(function(sh){if(/inset/.test(sh))return;var v=(sh.replace(/rgba?\\([^)]*\\)|#[0-9a-f]{3,8}\\b/gi,"").match(/-?[\\d.]+px/g)||[]).map(parseFloat);var ox=v[0]||0,oy=v[1]||0,bl=v[2]||0,sp=v[3]||0,e=bl+sp;L=Math.max(L,e-ox);Rr=Math.max(Rr,e+ox);T=Math.max(T,e-oy);B=Math.max(B,e+oy)})}x1=Math.min(x1,r.left+scrollX-L);y1=Math.min(y1,r.top+scrollY-T);x2=Math.max(x2,r.right+scrollX+Rr);y2=Math.max(y2,r.bottom+scrollY+B)});if(!n)return null;var de=document.documentElement;x1=Math.max(0,Math.floor(x1));y1=Math.max(0,Math.floor(y1));x2=Math.min(x2,Math.max(de.scrollWidth,innerWidth));y2=Math.min(y2,Math.max(de.scrollHeight,b.scrollHeight,innerHeight));return {x:x1,y:y1,w:Math.ceil(x2)-x1,h:Math.ceil(y2)-y1}}
 function sz(){try{var d=document.documentElement,b=document.body;P.postMessage({scrap:"size",w:Math.max(d.scrollWidth,b?b.scrollWidth:0),h:Math.max(d.scrollHeight,b?b.scrollHeight:0),box:cbox()},"*")}catch(e){}}
 function fontsReady(on){if(!on||!document.fonts)return Promise.resolve();var fam={},els=document.querySelectorAll("body, body *");for(var i=0;i<els.length&&i<3000;i++){var f=getComputedStyle(els[i]);(f.fontFamily||"").split(",").forEach(function(x){x=x.trim().replace(/^["']|["']$/g,"");if(x&&!/^(serif|sans-serif|monospace|cursive|fantasy|system-ui|inherit|initial|-apple-system|BlinkMacSystemFont)$/i.test(x))fam[x+"|"+(f.fontWeight||400)+"|"+(f.fontStyle||"normal")]=1})}
@@ -301,7 +314,7 @@ addEventListener("message",function(ev){var m=ev.data||{};if(m.scrap!=="shot")re
  if(window.html2canvas)return go2();var s=document.createElement("script");s.src="${H2C}";s.onload=go2;s.onerror=function(){P.postMessage({scrap:"shotErr",msg:"lib"},"*")};document.head.appendChild(s)})})();<\/script>`;
 function withBridge(code){if(/<\/body\s*>/i.test(code))return code.replace(/<\/body\s*>(?![\s\S]*<\/body\s*>)/i,BRIDGE+"</body>");if(/<\/html\s*>/i.test(code))return code.replace(/<\/html\s*>(?![\s\S]*<\/html\s*>)/i,BRIDGE+"</html>");return code+BRIDGE}
 let renderT=0;
-function render(){const code=st.code||"";contentH=0;fit();$("#empty").hidden=!!code.trim();$("#pv").srcdoc=code.trim()?withBridge(code):"<!DOCTYPE html><html><body></body></html>";}
+function render(){const code=st.code||"";$("#pv").onload=()=>{if(liveOn)postEdit()};contentH=0;fit();$("#empty").hidden=!!code.trim();$("#pv").srcdoc=code.trim()?withBridge(code):"<!DOCTYPE html><html><body></body></html>";}
 function renderSoon(){clearTimeout(renderT);renderT=setTimeout(render,350)}
 /* 크기 · 화면에 맞게 줄이기 */
 let contentH=0,cardBox=null;
@@ -329,6 +342,7 @@ function dragSize(el,axis){el.addEventListener("pointerdown",e=>{e.preventDefaul
 dragSize($("#rh"),"x");dragSize($("#rv"),"y");
 try{new ResizeObserver(fit).observe($("#stage"))}catch(e){addEventListener("resize",fit)}
 addEventListener("message",e=>{if(e.source!==$("#pv").contentWindow)return;const m=e.data||{};
+  if(m.scrap==="fieldEdit"){arcField(m.f,String(m.text||""));return}
   if(m.scrap==="size"){contentH=Math.round(m.h||0);cardBox=m.box||null;fit();outSize()}
   else if(m.scrap==="shotOk"){if(m.noWebp&&!copyWait)toast("이 브라우저는 WebP 저장이 안 돼서 PNG로 만들었어요");if(copyWait){clearTimeout(shotT);const cw=copyWait;copyWait=null;cw.res(m.url);return}busy(false);showResult(m.url,m.w,m.h)}
   else if(m.scrap==="shotErr"){if(copyWait){copyWait.rej(m.msg);copyWait=null}busy(false);toast(m.msg==="taint"?"다른 사이트의 그림이 섞여 있어서 이미지로 저장할 수 없어요":m.msg==="lib"?"이미지 저장 도구를 불러오지 못했어요 · 인터넷 연결을 확인해 주세요":"이미지를 만들지 못했어요")}});
@@ -336,9 +350,9 @@ addEventListener("message",e=>{if(e.source!==$("#pv").contentWindow)return;const
 /* ---------- 코드 입력 ---------- */
 const code=$("#code");code.value=st.code||"";
 function stat(){const v=code.value;$("#stat").textContent=`${v?v.split("\n").length:0}줄 · ${v.length.toLocaleString()}자`}
-code.addEventListener("input",()=>{st.code=code.value;stat();save();renderSoon()});
+let arcT=0;code.addEventListener("input",()=>{st.code=code.value;stat();save();renderSoon();clearTimeout(arcT);arcT=setTimeout(arcSync,500)});
 code.addEventListener("keydown",e=>{if(e.key==="Tab"&&!e.shiftKey&&!e.metaKey&&!e.ctrlKey){e.preventDefault();const a=code.selectionStart,b=code.selectionEnd;code.setRangeText("  ",a,b,"end");code.dispatchEvent(new Event("input"))}});
-function setCode(v,msg){code.value=v;st.code=v;stat();save();render();if(msg)toast(msg);if(root.classList.contains("L-mo")&&v.trim())setPane("view")}
+function setCode(v,msg){code.value=v;st.code=v;stat();save();render();arcSync();if(msg)toast(msg);if(root.classList.contains("L-mo")&&v.trim())setPane("view")}
 function readFile(f){if(!f)return;if(f.size>8*1024*1024){toast("8MB보다 큰 파일은 열 수 없어요");return}const r=new FileReader();r.onload=()=>setCode(String(r.result||""),`‘${f.name}’을(를) 열었어요`);r.readAsText(f)}
 $("#openBtn").onclick=()=>$("#fileIn").click();
 $("#fileIn").onchange=e=>{readFile(e.target.files[0]);e.target.value=""};
@@ -407,7 +421,7 @@ $("#htmlSave").onclick=()=>{if(!(st.code||"").trim()){toast("저장할 코드가
 $("#htmlCopy").onclick=async()=>{const v=st.code||"";if(!v.trim()){toast("복사할 코드가 없어요");return}
   try{await navigator.clipboard.writeText(v);toast("HTML 코드를 복사했어요")}catch(e){code.focus();code.select();try{document.execCommand("copy");toast("HTML 코드를 복사했어요")}catch(_){toast("복사가 막혀 있어요 · 코드 칸에서 전체 선택 후 복사해 주세요")}}};
 let copyWait=null;
-$("#imgCopy").onclick=()=>{if(!(st.code||"").trim()){toast("먼저 HTML을 넣어 주세요");return}
+$("#imgCopy").onclick=()=>{if(!(st.code||"").trim()){toast("먼저 HTML을 넣어 주세요");return}liveOff(true);
   if(!(window.ClipboardItem&&navigator.clipboard&&navigator.clipboard.write)){toast("이 브라우저에선 이미지 복사가 안 돼요 · ‘이미지 저장’을 써 주세요");return}
   busy(true,"이미지를 만들어 복사하는 중…");
   const p=new Promise((res,rej)=>{copyWait={res,rej}});
@@ -420,7 +434,7 @@ function outBase(){if(st.range==="card"&&cardBox)return [cardBox.w,cardBox.h];if
 function outSize(){const el=$("#outSz");if(!el)return;if(!(st.code||"").trim()){el.textContent="";return}const [w,h]=outBase();const k=h*st.scale>16000?1:st.scale;el.textContent=`${w}×${h} → ${Math.round(w*k)}×${Math.round(h*k)}px`;el.title="저장되는 이미지 크기"+(st.range==="card"&&!cardBox?" (카드를 찾지 못해 전체 길이로 저장해요)":"")}
 function busy(on,tx){$("#busy").classList.toggle("on",!!on);if(tx)$("#busyTx").textContent=tx}
 let shotT=0;
-$("#imgSave").onclick=()=>{if(!(st.code||"").trim()){toast("먼저 HTML을 넣어 주세요");return}
+$("#imgSave").onclick=()=>{if(!(st.code||"").trim()){toast("먼저 HTML을 넣어 주세요");return}liveOff(true);
   const sm=shotMsg(st.fmt);if(sm.big)toast("길이가 아주 길어서 배율을 1배로 낮춰 저장해요");
   busy(true,"이미지를 만드는 중…");clearTimeout(shotT);shotT=setTimeout(()=>{busy(false);toast("시간이 너무 오래 걸려요 · 범위를 ‘보이는 화면’으로 바꾸거나 배율을 낮춰 보세요")},30000);
   try{$("#pv").contentWindow.postMessage(sm.m,"*")}catch(e){busy(false);toast("이미지를 만들지 못했어요")}};
@@ -468,7 +482,7 @@ function aiPrompt(){const st0=AI_STY.find(x=>x[0]===ai.sty);const sz=AI_SIZE.fin
   return `아래 [내용]으로 한 장짜리 HTML 카드를 만들어 줘.
 - 스타일: ${ai.sty==="free"?"내용에 가장 어울리는 걸로 자유롭게":st0[1].replace(/^\S+\s/,"")}
 - 분위기: ${ai.mood}
-${SK&&ai.dpal&&SK.palById(ai.dpal)?"":`- 포인트 색: ${ai.col}\n`}${SK?SK.promptLines(ai.dsty,ai.dpal).map(x=>x+"\n").join(""):""}- 크기: ${size}
+${ai.dpal==="hex"?`- 포인트 색: ${ai.col} (나머지 색은 이 색에 어울리게 골라 줘)\n`:""}${AK&&ai.dtheme?`- 디자인 참고: ${AK.themePrompt(ai.dtheme)}\n`:""}${SK&&ai.dpal&&SK.palById(ai.dpal)?SK.promptLines("",ai.dpal).map(x=>x+"\n").join(""):""}- 크기: ${size}
 ${ai.wish.trim()?`- 더 바라는 점: ${ai.wish.trim()}\n`:""}- 하나의 완성된 HTML 문서(<!DOCTYPE html>부터 </html>까지, <style> 포함)로. 외부 이미지 링크와 <script>는 쓰지 말고, 글꼴은 Google Fonts 링크만 허용
 - 장식은 CSS(그라데이션, 테두리, 도형, 이모지)로 표현
 - [내용]의 글자는 그대로, 빠뜨리지 말 것
@@ -483,6 +497,9 @@ function looksWrapped(t){return /```/.test(t)||(/<!DOCTYPE html|<html[\s>]/i.tes
 code.addEventListener("paste",e=>{const t=e.clipboardData&&e.clipboardData.getData("text/plain");if(!t||!looksWrapped(t))return;const h=extractHtml(t);if(!h||h===t.trim())return;
   e.preventDefault();const a=code.selectionStart,b=code.selectionEnd;code.setRangeText(h,a,b,"end");code.dispatchEvent(new Event("input"));toast("AI 설명 글은 빼고 HTML만 넣었어요")});
 let aiAbort=null;
+function aiDsum(){const t=AK&&ai.dtheme?AK.themeObj(ai.dtheme).n:"";const p=ai.dpal==="hex"?ai.col:(SK&&ai.dpal&&SK.palById(ai.dpal)?SK.palById(ai.dpal).n:"");return (t||p)?`· ${[t,p].filter(Boolean).join(" · ")}`:"(선택) · 안 고르면 AI가 어울리게"}
+function aiPrevS(){const S=AK.defaults();if(SK&&ai.ooc.trim()){const v=SK.parseOOC(ai.ooc);S.base.name=v.name;S.base.quote=v.line;S.base.title=v.role.trim()||S.base.title}return S}
+function aiPalRow(){return SK.palRow(ai.dpal==="hex"?"__x":ai.dpal,`<button type="button" class="sk-pal" data-skpal="hex" aria-pressed="${ai.dpal==="hex"}"><div class="sk-bar"><i style="background:${esc(ai.col)}"></i></div><span>직접 (HEX)</span></button>`).replace("<span>스타일 원래 색</span>","<span>테마 색 · AI에게</span>")}
 function aiModal(){const H=aiHist();const conn=!!curKey();const P=PROV[ai.prov];const mLabel=(P.models.find(m=>m[0]===curModel())||[0,curModel()])[1];
   modal(`<div class="aih"><b>✨ AI로 만들기</b><button class="ib" data-close aria-label="닫기">✕</button></div>
   <details class="aicon" ${conn?"":"open"}><summary>${conn?`🔗 ${P.name} 연결됨 · ${esc(mLabel.split(" · ")[0])}`:"🔌 AI 연결 (바로 만들기를 쓰려면 한 번만)"}</summary>
@@ -494,10 +511,13 @@ function aiModal(){const H=aiHist();const conn=!!curKey();const P=PROV[ai.prov];
   </details>
   <label class="flab">OOC 결과 (AI 채팅방에서 받은 답)</label><textarea id="aiOoc" class="aita" placeholder="예)&#10;제목: 우석의 2026 결산&#10;호감도: 87&#10;한 줄: “…들켰네.”">${esc(ai.ooc)}</textarea>
   <label class="flab">형식</label><div class="aichips" data-k="sty">${AI_STY.map(([v,l])=>`<button type="button" class="chip" data-v="${v}" aria-pressed="${ai.sty===v}">${l}</button>`).join("")}</div>
-  ${SK?`<label class="flab">🎨 디자인 스타일 <span style="font-weight:400">· 위 OOC 내용으로 미리 보여요</span></label>${SK.charSelect(ai.dchar)?`<div class="airow" style="margin-top:0">${SK.charSelect(ai.dchar).replace('class="sk-char"','class="sk-char aiin"')}</div>`:""}<div id="skSt">${SK.styleRow(SK.parseOOC(ai.ooc),ai.dpal,ai.dsty)}</div>
-  <label class="flab">팔레트</label><div id="skPal">${SK.palRow(ai.dpal)}</div>`:""}
   <label class="flab">분위기</label><div class="aichips" data-k="mood">${AI_MOOD.map(v=>`<button type="button" class="chip" data-v="${v}" aria-pressed="${ai.mood===v}">${v}</button>`).join("")}</div>
-  <label class="flab" id="aiColLab" ${SK&&ai.dpal&&SK.palById(ai.dpal)?"hidden":""}>포인트 색</label><div class="aisw" id="aiColRow" ${SK&&ai.dpal&&SK.palById(ai.dpal)?"hidden":""}>${AI_COL.map(c=>`<button type="button" data-col="${c}" aria-pressed="${ai.col===c}" style="background:${c}" aria-label="${c}"></button>`).join("")}<input type="color" id="aiColor" value="${esc(ai.col)}" aria-label="직접 고르기"><input type="text" class="hexin" id="aiHex" value="${esc(ai.col)}" maxlength="9" placeholder="#aaccdd" spellcheck="false" autocomplete="off" aria-label="색상 코드"></div>
+  <details class="aicon" id="aiDesign" ${ai.dtheme||ai.dpal?"open":""}><summary>🎨 디자인 참고 <span style="font-weight:400" id="aiDsum">${aiDsum()}</span></summary>
+  ${SK&&SK.charSelect(ai.dchar)?`<div class="airow" style="margin-top:8px">${SK.charSelect(ai.dchar).replace('class="sk-char"','class="sk-char aiin"')}</div>`:""}
+  ${AK?`<label class="flab" style="display:block;margin:10px 0 6px">아카이브 테마 <span style="font-weight:400">· 이 느낌으로 새로 만들어요 · ★즐겨찾기·최근 먼저</span></label><div id="akTh">${AK.themeRow(ai.dtheme,aiPrevS())}</div>`:""}
+  ${SK?`<label class="flab" style="display:block;margin:10px 0 6px">색</label><div id="skPal">${aiPalRow()}</div>`:""}
+<div class="aisw" id="aiColRow" ${ai.dpal==="hex"?"":"hidden"} style="margin-top:6px">${AI_COL.map(c=>`<button type="button" data-col="${c}" aria-pressed="${ai.col===c}" style="background:${c}" aria-label="${c}"></button>`).join("")}<input type="color" id="aiColor" value="${esc(ai.col)}" aria-label="직접 고르기"><input type="text" class="hexin" id="aiHex" value="${esc(ai.col)}" maxlength="9" placeholder="#aaccdd" spellcheck="false" autocomplete="off" aria-label="색상 코드"></div>
+  </details>
   <label class="flab">크기</label><div class="aichips" data-k="size">${AI_SIZE.map(([v,l])=>`<button type="button" class="chip" data-v="${v}" aria-pressed="${ai.size===v}">${l}</button>`).join("")}</div>
   <label class="flab">더 바라는 점 (선택)</label><input type="text" id="aiWish" class="aiin" value="${esc(ai.wish)}" placeholder="예: 호감도를 하트 게이지로, 글씨는 손글씨 느낌">
   <div class="aibtns"><button class="ib dk" id="aiGo" type="button">✨ 바로 만들기</button><button class="ib" id="aiCopy" type="button">📋 요청문 복사</button><button class="ib" id="aiPaste" type="button">📥 받은 답 붙여넣기</button></div>
@@ -511,10 +531,11 @@ function aiModal(){const H=aiHist();const conn=!!curKey();const P=PROV[ai.prov];
     $("#mbox").querySelector(".aiprov").onclick=e=>{const b=e.target.closest("[data-prov]");if(!b)return;sync();ai.prov=b.dataset.prov;aiSave();const o=$("#aiOoc").value;aiModal();$("#mbox").querySelector(".aicon").open=true};
     $("#aiKeyShow").onclick=()=>{const k=$("#aiKey");k.type=k.type==="password"?"text":"password";$("#aiKeyShow").textContent=k.type==="password"?"보기":"숨기기"};
     if($("#aiKeyDel"))$("#aiKeyDel").onclick=()=>{ai.keys[ai.prov]="";aiSave();aiModal();toast("키를 지웠어요")};
-    if(SK){const redraw=()=>{$("#skSt").innerHTML=SK.styleRow(SK.parseOOC($("#aiOoc").value),ai.dpal,ai.dsty);$("#skPal").innerHTML=SK.palRow(ai.dpal);const hasPal=!!(ai.dpal&&SK.palById(ai.dpal));$("#aiColLab").hidden=hasPal;$("#aiColRow").hidden=hasPal;requestAnimationFrame(()=>SK.reveal($("#mbox")))};requestAnimationFrame(()=>SK.reveal($("#mbox")));
-      let skT=0;$("#aiOoc").addEventListener("input",()=>{clearTimeout(skT);skT=setTimeout(()=>{$("#skSt").innerHTML=SK.styleRow(SK.parseOOC($("#aiOoc").value),ai.dpal,ai.dsty)},400)});
-      const mb=$("#mbox");mb._sk=e=>{const a=e.target.closest("[data-skst]"),b=e.target.closest("[data-skpal]");if(a){ai.dsty=a.dataset.skst;aiSave();redraw()}else if(b){ai.dpal=b.dataset.skpal;aiSave();redraw()}};mb.addEventListener("click",mb._sk);
-      const cs=$("#mbox").querySelector("[data-skchar]");if(cs)cs.onchange=()=>{ai.dchar=cs.value;const c=SK.charByKey(cs.value);if(c){ai.dsty=c.sty||"";ai.dpal=c.pal||"";toast(`‘${c.name}’의 스타일을 불러왔어요`)}aiSave();redraw()}}
+    {const redraw=()=>{if(AK&&$("#akTh"))$("#akTh").innerHTML=AK.themeRow(ai.dtheme,aiPrevS());if(SK&&$("#skPal"))$("#skPal").innerHTML=aiPalRow();$("#aiColRow").hidden=ai.dpal!=="hex";$("#aiDsum").textContent=aiDsum()};
+      let skT=0;$("#aiOoc").addEventListener("input",()=>{clearTimeout(skT);skT=setTimeout(()=>{if(AK&&$("#akTh")&&$("#aiDesign").open)$("#akTh").innerHTML=AK.themeRow(ai.dtheme,aiPrevS())},500)});
+      const mb=$("#mbox");mb._sk=e=>{const a=e.target.closest("[data-akth]"),b=e.target.closest("[data-skpal]");if(a){ai.dtheme=a.dataset.akth;aiSave();redraw()}else if(b){ai.dpal=b.dataset.skpal;aiSave();redraw()}};mb.addEventListener("click",mb._sk);
+      const cs=$("#mbox").querySelector("[data-skchar]");if(cs)cs.onchange=()=>{ai.dchar=cs.value;const c=SK.charByKey(cs.value);if(c){ai.dtheme=c.theme||"";ai.dpal=c.pal||"";toast(`‘${c.name}’의 테마·팔레트를 불러왔어요`)}aiSave();redraw()};
+      const toHex=()=>{if(ai.dpal!=="hex"){ai.dpal="hex";aiSave()}$("#aiDsum").textContent=aiDsum();const sp=$("#skPal");if(sp)sp.innerHTML=aiPalRow()};$("#aiColRow").addEventListener("click",e=>{if(e.target.closest("[data-col]"))setTimeout(toHex,0)});$("#aiColRow").addEventListener("input",()=>setTimeout(toHex,0))}
     $("#mbox").querySelectorAll(".aichips").forEach(g=>g.onclick=e=>{const b=e.target.closest("[data-v]");if(!b)return;ai[g.dataset.k]=b.dataset.v;aiSave();g.querySelectorAll("[data-v]").forEach(x=>x.setAttribute("aria-pressed",x===b))});
     const swSync=()=>$("#mbox").querySelectorAll("[data-col]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.col===ai.col));
     $("#mbox").querySelector(".aisw").onclick=e=>{const b=e.target.closest("[data-col]");if(!b)return;ai.col=b.dataset.col;$("#aiColor").value=ai.col;$("#aiHex").value=ai.col;$("#aiHex").classList.remove("bad");aiSave();swSync()};
@@ -573,6 +594,44 @@ async function aiGenerate(){const prog=$("#aiProg"),tx=$("#aiProgTx");prog.hidde
   }catch(e){if(!$("#aiProg"))return;prog.hidden=true;$("#aiGo").disabled=false;
     if(e.name==="AbortError"){toast("멈췄어요");return}
     const msg=e.message&&!/Failed to fetch|NetworkError|Load failed/i.test(e.message)?e.message:"연결하지 못했어요. 인터넷 연결이나 키를 확인해 주세요";$("#aiHint").textContent="⚠️ "+msg;toast(msg)}}
+
+/* ---------- 🗂 디자인 아카이브 연결: 내용 칸 · 바로 고치기 · 디자인 바꾸기 ---------- */
+const AK=window.SCRAP_ARCHIVE||null;
+let arc=null,arcGen="",arcMode=false,liveOn=false,arcAsked=false,arcRe=null;
+function arcSync(){arc=AK?AK.parseData(st.code):null;arcGen=arc?AK.fullHtml(arc.theme,arc.struct,arc.state):"";arcAsked=false;
+  $("#arcEdit").hidden=!arc;$("#liveEdit").hidden=!arc;$("#arcDesign").textContent=arc?"🗂 디자인 바꾸기":"🗂 템플릿";$("#arcDesign").title=arc?"내용은 그대로, 디자인만 바꿔요":"디자인 아카이브의 템플릿을 넣어요";
+  if(!arc){arcMode=false;if(liveOn)liveOff()}else if(arcMode)arcForm();paneMode()}
+function paneMode(){$("#arcPane").hidden=!arcMode;$("#arcEdit").setAttribute("aria-pressed",arcMode);$("#liveEdit").setAttribute("aria-pressed",liveOn)}
+function arcForm(){const box=$("#arcForm");if(!arcRe||!box._b){box.innerHTML="";const nb=box.cloneNode(false);box.replaceWith(nb);nb._b=1;arcRe=AK.bindForm(nb,()=>arc.state,redraw=>arcApply(false),()=>arc.struct)}else arcRe()}
+function arcCheck(){if(arcAsked||!arcGen||st.code===arcGen)return true;arcAsked=true;
+  if(!confirm("코드를 직접 고친 부분이 있어요.\n내용 칸으로 고치면 직접 고친 부분은 원래 디자인으로 돌아가요. 계속할까요?")){arcSync();return false}return true}
+function arcApply(noRender){if(!arc||!arcCheck())return;const html=AK.fullHtml(arc.theme,arc.struct,arc.state);arcGen=html;code.value=html;st.code=html;stat();save();if(!noRender)renderSoon()}
+function arcField(f,text){if(!arc||!liveOn)return;if(!AK.applyEdit(arc.state,f,text))return;arcApply(true);if(arcMode&&arcRe&&!$("#arcForm").contains(document.activeElement))arcRe()}
+function editFields(){if(!arc)return [];return ["name","title","quote","story"].filter(f=>AK.canEdit(arc.state,f))}
+function postEdit(){try{$("#pv").contentWindow.postMessage({scrap:"edit",on:liveOn,fields:editFields()},"*")}catch(e){}}
+function liveOff(keep){if(!liveOn)return;liveOn=false;postEdit();paneMode();if(!keep)render()}
+$("#arcEdit").onclick=()=>{arcMode=!arcMode;if(arcMode){arcForm();if(root.classList.contains("L-mo"))setPane("code")}paneMode()};
+$("#arcToCode").onclick=e=>{e.preventDefault();arcMode=false;paneMode();code.focus()};
+$("#liveEdit").onclick=()=>{if(!arc)return;if(!liveOn&&!arcCheck())return;liveOn=!liveOn;paneMode();if(liveOn){postEdit();if(root.classList.contains("L-mo"))setPane("view");toast("미리보기의 이름·대사·이야기를 눌러 바로 고쳐 보세요")}else{render();toast("바로 고치기를 껐어요")}};
+let dCat="전체";
+function designModal(){if(!AK){toast("디자인 도구를 불러오지 못했어요 · 새로고침해 주세요");return}
+  const pref=AK.arcPrefs();const S0=arc?arc.state:(pref.S||AK.defaults());
+  const draw=()=>{let ids=AK.TH.map(x=>x[0]);const q=($("#dQ")||{}).value||"";
+    if(dCat==="★ 즐겨찾기")ids=pref.fav.filter(i=>ids.includes(i));else if(dCat==="✨ 특수물 전체")ids=ids.filter(i=>AK.SPECIAL.has(AK.themeObj(i).cat));else if(dCat!=="전체")ids=ids.filter(i=>AK.themeObj(i).cat===dCat);
+    if(q.trim())ids=ids.filter(i=>(AK.themeObj(i).n+AK.themeObj(i).cat).toLowerCase().includes(q.trim().toLowerCase()));
+    $("#dCats").innerHTML=["전체","★ 즐겨찾기",...AK.CATS.slice(1)].map(c=>`<button type="button" class="chip" data-dcat="${esc(c)}" aria-pressed="${dCat===c}">${esc(c)}</button>`).join("");
+    $("#dGrid").innerHTML=ids.length?ids.map(id=>{const t=AK.themeObj(id);return `<button type="button" class="dg${arc&&arc.theme===id?" on":""}" data-dpick="${id}"><div class="tv"><div>${AK.render(id,null,S0)}</div></div><b>${pref.fav.includes(id)?"★ ":""}${esc(t.n)}</b><small>${esc(t.cat)}</small></button>`}).join(""):`<p class="hint">맞는 디자인이 없어요</p>`;
+    requestAnimationFrame(()=>$$("#dGrid .tv").forEach(tv=>{tv.firstElementChild.style.transform=`scale(${tv.clientWidth/360})`}))};
+  modal(`<div class="aih"><b>${arc?"🗂 디자인 바꾸기":"🗂 아카이브 템플릿"}</b><button class="ib" data-close aria-label="닫기">✕</button></div>
+    <p class="hint">${arc?"내용은 그대로 두고 디자인만 바꿔요.":"디자인 아카이브에 적어 둔 내용으로 템플릿을 넣어요. 내용은 넣은 뒤 ✏️ 내용 칸에서 고칠 수 있어요."} <a href="../archive/">아카이브 열기 →</a></p>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center"><input class="aiin" id="dQ" placeholder="디자인 이름 찾기" style="flex:1;min-width:150px;height:34px"></div>
+    <div class="aichips" id="dCats" style="max-height:76px;overflow:auto"></div>
+    <div class="dgrid" id="dGrid"></div>`,()=>{$("#mbox").classList.add("wide");draw();
+    $("#dQ").oninput=draw;$("#dCats").onclick=e=>{const b=e.target.closest("[data-dcat]");if(b){dCat=b.dataset.dcat;draw()}};
+    $("#dGrid").onclick=e=>{const b=e.target.closest("[data-dpick]");if(!b)return;const id=b.dataset.dpick;closeModal();
+      if(arc){if(!arcCheck())return;arc.theme=id;const ts=AK.themeObj(id).st;if(arc.struct.startsWith("g_")||ts.startsWith("g_"))arc.struct=ts;arcApply(false);toast(`‘${AK.themeObj(id).n}’로 바꿨어요 · 내용은 그대로예요`)}
+      else{if(st.code&&st.code.trim()&&!confirm("지금 코드 대신 템플릿을 넣을까요? (지금 코드는 사라져요)"))return;st.dev="custom";st.w=390;st.h=844;st.autoH=true;st.range="card";setCode(AK.fullHtml(id,null,S0),`‘${AK.themeObj(id).n}’ 템플릿을 넣었어요 · ✏️ 내용에서 고쳐 보세요`);sizeSync();fit();transSync()}}})}
+$("#arcDesign").onclick=designModal;
 $("#aiBtn").onclick=aiModal;
 /* ---------- 🎨 색 바꾸기 (AI 없이 코드 속 색을 팔레트로) ---------- */
 function recolorModal(){if(!SK){toast("스타일 도구를 불러오지 못했어요 · 새로고침해 주세요");return}const src=st.code||"";if(!src.trim()){toast("먼저 HTML을 넣어 주세요");return}
@@ -597,7 +656,7 @@ function recolorModal(){if(!SK){toast("스타일 도구를 불러오지 못했�
     $("#rcGo").onclick=()=>{const old=st.code;const nw=out();closeModal();if(nw===old){toast("바뀐 색이 없어요");return}setCode(nw);undoBar(old,"색을 바꿨어요")}})}
 $("#recolorBtn").onclick=recolorModal;
 
-stat();setDev(st.dev||"mo");if(st.dev==="custom"){st.w=st.w||390;st.h=st.h||844;fit()}th();lay();render();
+stat();setTimeout(arcSync,0);setDev(st.dev||"mo");if(st.dev==="custom"){st.w=st.w||390;st.h=st.h||844;fit()}th();lay();render();
 }
 </script>
 </body>
