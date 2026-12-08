@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>페르소나 서랍</title>
+<title>프롬 서랍</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
@@ -269,7 +269,7 @@ html.ui-dark .seg button[aria-pressed="true"]{background:#2d2e34;box-shadow:none
 .colors input[type=color]{border-radius:8px}
 .toast{border-radius:999px;top:70px;bottom:auto;font-family:var(--f-body)}
 
-html.L-mo .top-in{padding:10px 16px;gap:6px}html.L-mo .logo span{display:none}html.L-mo .svc a{padding:6px 10px}html.L-mo .who h1{font-size:26px}html.L-mo .seg{height:42px}html.L-mo .modal,html.L-mo .modal.narrow{border-radius:0}
+html.L-mo .top-in{padding:10px 16px;gap:6px}html.L-mo .logo span{display:none}html.L-mo .svc a{padding:6px 7px}@media (max-width:380px){html.L-mo .svc{display:none}}html.L-mo .tbtn{white-space:nowrap;padding:8px 10px}html.L-mo .who h1{font-size:26px}html.L-mo .seg{height:42px}html.L-mo .modal,html.L-mo .modal.narrow{border-radius:0}
 /* tag picker + tag manager */
 .tagpick{display:flex;flex-wrap:wrap;gap:6px}
 .tagopt{border:1px solid color-mix(in srgb,var(--tc) 45%,transparent);background:var(--surface);color:var(--ink);border-radius:999px;padding:5px 12px;font-size:13px;min-height:32px}
@@ -362,6 +362,22 @@ html.ui-dark .pg-lock{color:#c4b5fd}
 .pg-pub{font-size:11.5px;font-weight:700;color:var(--muted);background:var(--soft);border-radius:999px;padding:1px 8px}
 html.L-mo .pages-wrap{padding:0 16px;max-width:560px}
 
+/* ---- HTML 디자인 ---- */
+#designsView .nmain{flex:1 1 100%}
+#designsView{padding-bottom:80px}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.pdesign{background:var(--surface);border:1px solid var(--dash);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.dthumb{position:relative;height:220px;overflow:hidden;background:repeating-conic-gradient(var(--chip,#f4f4f5) 0 25%,transparent 0 50%) 0 0/14px 14px;border-bottom:1px solid var(--dash);cursor:zoom-in;border:0;padding:0;width:100%;display:block}
+.dthumb iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0;pointer-events:none;background:#fff}
+.dthumb .dw{position:absolute;right:8px;bottom:8px;font:11px var(--f-mono);background:rgba(0,0,0,.6);color:#fff;border-radius:6px;padding:1px 6px}
+.d-info{padding:12px 14px 14px;display:flex;flex-direction:column;gap:8px}
+.d-info h3{margin:0;font-size:15px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.d-info .memo{font-size:12.5px;color:var(--muted);line-height:1.6}
+.dview{width:100%;height:min(70vh,760px);border:1px solid var(--rule);border-radius:12px;background:#fff;display:block}
+.dcode{width:100%;min-height:220px;font:12.5px/1.55 var(--f-mono);border:1px solid var(--rule);border-radius:10px;padding:10px;background:var(--surface);white-space:pre;tab-size:2}
+.dsize{font-size:12px;color:var(--muted)}
+html.L-mo .dgrid{grid-template-columns:1fr}
+html.L-mo #dCatSeg{order:9;width:100%;overflow-x:auto}
 /* ---- notes view ---- */
 .nwrap{max-width:1360px;margin:0 auto;padding:20px 40px 220px;display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start}
 .nrail{flex:0 0 210px;display:flex;flex-direction:column;gap:2px;position:sticky;top:76px}
@@ -637,8 +653,8 @@ html.L-mo .lp-lab{padding-top:0}
 </head>
 <body>
 <div class="appbar"><div class="top-in">
-  <a class="logo" href="../" id="logoLink"><i></i><span>스크랩<small class="logo-sub">페르소나 서랍</small></span></a>
-  <nav class="svc" aria-label="서비스 전환"><a href="../excerpt.html">발췌</a><a href="./" aria-current="page">페르소나</a><a href="../html/">HTML</a><a href="../widget/">위젯</a></nav>
+  <a class="logo" href="../" id="logoLink"><i></i><span>스크랩<small class="logo-sub">프롬 서랍</small></span></a>
+  <nav class="svc" aria-label="서비스 전환"><a href="../excerpt.html">발췌</a><a href="./" aria-current="page">프롬 서랍</a><a href="../html/">HTML</a><a href="../widget/">위젯</a></nav>
   <button class="tbtn" id="authBtn" type="button" hidden>로그인</button>
   <div class="uipop"><button class="tbtn" id="uiBtn" type="button" aria-expanded="false" aria-controls="uiMenu">화면</button>
     <div class="uimenu" id="uiMenu"><small>화면 모드 · 발췌 화면에도 같이 적용돼요</small>
@@ -683,6 +699,16 @@ html.L-mo .lp-lab{padding-top:0}
       <button class="add-btn" id="nAddBtn" type="button">+ 새 프롬</button>
     </div>
     <div class="ngrid" id="nGrid"></div>
+  </div>
+</div>
+<div class="nwrap" id="designsView" hidden>
+  <div class="nmain">
+    <div class="bar">
+      <label class="search" for="dq"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="dq" type="search" placeholder="제목, 메모, 해시태그로 찾기"></label>
+      <div class="seg" id="dCatSeg" role="group" aria-label="분류"></div>
+      <button class="add-btn" id="dAddBtn" type="button">+ 새 디자인</button>
+    </div>
+    <div class="dgrid" id="dGrid"></div>
   </div>
 </div>
 <div class="mixbar" id="mixBar" hidden><div class="mix-in">
@@ -1195,12 +1221,13 @@ const KINDS = {
   ai:    {label:"AI 캐릭터",   coll:"aiChars",     img:"aiImages",     prefix:"ai:", defVis:"public"},
   friend:{label:"친구 페르소나", coll:"friendChars", img:"friendImages", prefix:"fr:", defVis:"private"}
 };
-const PAGE_ORDER = ["mine","ai","friend","notes"];
+const PAGE_ORDER = ["mine","ai","friend","notes","designs"];
+const isSpecial = p => p==="notes" || p==="designs";
 const IMG_PREFIX = {"fs:":"images","ai:":"aiImages","fr:":"friendImages","np:":"noteImages","si:":"siteImages"};
 const LOCK_SVG = `<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>`;
 const AI_STATUS = [["on","진행 중","#16a34a"],["done","완결","#71717a"],["keep","보관","#ca8a04"]];
 let kind = "mine", store = {mine:null, ai:null, friend:null}, vis = {}, visLoaded = false, kindSubs = {}, visDraft = null, migratedSite = false;
-function visOf(k){ const d = k==="notes" ? "private" : KINDS[k].defVis; return (vis && (vis[k]==="public"||vis[k]==="private")) ? vis[k] : d; }
+function visOf(k){ if(k==="designs") return visOf("notes"); const d = k==="notes" ? "private" : KINDS[k].defVis; return (vis && (vis[k]==="public"||vis[k]==="private")) ? vis[k] : d; }
 function multiKind(){ return mode==="firebase" && !!fb; }
 function canSee(k){ return canEdit ? true : visOf(k)==="public"; }
 function notesVisible(){ return multiKind() && canSee("notes"); }
@@ -1211,7 +1238,7 @@ function pageOrder(){
 }
 function visiblePages(){
   if(!multiKind()) return ["mine"];
-  return pageOrder().filter(k=> k==="notes" ? notesVisible() : canSee(k));
+  return pageOrder().filter(k=> isSpecial(k) ? notesVisible() : canSee(k));
 }
 function imgTarget(){ const k = KINDS[kind] || KINDS.mine; return {coll:k.img, prefix:k.prefix}; }
 
@@ -1221,14 +1248,14 @@ function subKind(k){
   kindSubs[k] = fb.fs.onSnapshot(fb.fs.collection(fb.db, KINDS[k].coll), snap=>{
     store[k] = snap.docs.map(d=>Object.assign({}, d.data(), {id:d.id}));
     if(k==="mine" && localReason) localReason = "";
-    if(k===kind && page!=="notes"){ chars = store[k]; cache(); render(); refreshOpenChar(); }
+    if(k===kind && !isSpecial(page)){ chars = store[k]; cache(); render(); refreshOpenChar(); }
     renderTabs();
   }, err=>{
     kindSubs[k] = null; store[k] = [];
     if(err && err.code==="permission-denied" && visLoaded && canSee(k)){
       localReason = canEdit ? "Firestore 규칙이 예전 버전이에요. 안내받은 새 규칙을 붙여넣고 게시해 주세요." : "";
     }
-    if(k===kind && page!=="notes"){ chars = []; render(); }
+    if(k===kind && !isSpecial(page)){ chars = []; render(); }
     renderTabs();
   });
 }
@@ -1260,8 +1287,8 @@ function renderTabs(){
   $("pageTabs").hidden = !show;
   if(!show) return;
   $("pageTabsIn").innerHTML = vp.map(k=>{
-    const n = k==="notes" ? notes.length : (store[k] ? store[k].length : (k==="mine" ? chars.length : 0));
-    const label = k==="notes" ? "프롬 노트" : KINDS[k].label;
+    const n = k==="notes" ? notes.length : k==="designs" ? designs.length : (store[k] ? store[k].length : (k==="mine" ? chars.length : 0));
+    const label = k==="notes" ? "프롬 노트" : k==="designs" ? "HTML 디자인" : KINDS[k].label;
     const badge = !canEdit ? "" : visOf(k)==="public" ? `<span class="pg-pub">공개</span>` : `<span class="pg-lock">${LOCK_SVG}나만</span>`;
     return `<button type="button" role="tab" data-page="${k}" aria-selected="${page===k}">${label} <span class="n">${String(n).padStart(2,"0")}</span>${badge}</button>`;
   }).join("");
@@ -1272,19 +1299,20 @@ function setPage(p, fromHash){
   const closed = multiKind() && visLoaded && !vp.length;
   if(!vp.includes(p)) p = vp[0] || "mine";
   page = p;
-  if(p!=="notes"){
+  if(!isSpecial(p)){
     if(kind!==p) { kind = p; filt.tag = null; filt.platform = null; filt.reorder = false; }
     if(store[p]) chars = store[p]; else if(p!=="mine") chars = [];
   }
   if(canEdit){ try{ localStorage.setItem("persona-page", page); }catch(e){} }
   if(!fromHash){ try{ history.replaceState(null, "", page==="mine" ? location.pathname+location.search : "#"+page); }catch(e){} }
   $("closedView").hidden = !closed; document.body.classList.toggle("is-closed", closed);
-  $("charsView").hidden = closed || page==="notes";
+  $("charsView").hidden = closed || isSpecial(page);
   $("notesView").hidden = closed || page!=="notes";
+  $("designsView").hidden = closed || page!=="designs";
   $("mixBar").hidden = closed || page!=="notes";
   document.body.classList.toggle("on-notes", page==="notes");
   renderTabs(); renderBanner();
-  if(page==="notes") renderNotes(); else render();
+  if(page==="notes") renderNotes(); else if(page==="designs") renderDesigns(); else render();
 }
 window.addEventListener("hashchange", ()=>{ const h=location.hash.replace("#",""); if(PAGE_ORDER.includes(h)) setPage(h, true); });
 
@@ -1393,14 +1421,14 @@ function kindEditorHtml(d){
     <div class="f"><span class="lab">진행 상태</span><div class="seg" role="group" aria-label="진행 상태" style="width:fit-content">${AI_STATUS.map(([v,n])=>`<button type="button" data-kstatus="${v}" aria-pressed="${d.status===v}">${n}</button>`).join("")}</div></div>
     ${withPick}</div>`;
 }
-const PAGE_NAMES = {mine:"내 페르소나", ai:"AI 캐릭터", friend:"친구 페르소나", notes:"프롬 노트"};
+const PAGE_NAMES = {mine:"내 페르소나", ai:"AI 캐릭터", friend:"친구 페르소나", notes:"프롬 노트", designs:"HTML 디자인"};
 function visSettingsHtml(){
   if(!multiKind() || !canEdit) return "";
   if(!visDraft) visDraft = {mine:visOf("mine"), ai:visOf("ai"), friend:visOf("friend"), notes:visOf("notes"), order:pageOrder()};
   return `<div class="f" id="visBox"><span class="lab">탭 순서와 공개 범위 <span class="hint">· 위에서부터 탭 순서예요. 나만 보기 탭은 방문자에게 탭도 내용도 보이지 않아요</span></span>
     <div class="visrows">${visDraft.order.map((k,i)=>`<div class="visrow">
       <div class="vis-name"><button class="icon-btn" type="button" data-vmove="${i}|-1" aria-label="${PAGE_NAMES[k]} 위로" ${i===0?"disabled":""}>↑</button><button class="icon-btn" type="button" data-vmove="${i}|1" aria-label="${PAGE_NAMES[k]} 아래로" ${i===visDraft.order.length-1?"disabled":""}>↓</button><span>${PAGE_NAMES[k]}</span></div>
-      <div class="seg" role="group" aria-label="${PAGE_NAMES[k]} 공개 범위"><button type="button" data-vis="${k}|public" aria-pressed="${visDraft[k]==="public"}">공개</button><button type="button" data-vis="${k}|private" aria-pressed="${visDraft[k]==="private"}">나만 보기</button></div></div>`).join("")}</div></div>`;
+      ${k==="designs"?`<span class="hint" style="font-size:12px">프롬 노트와 같은 공개 범위</span>`:`<div class="seg" role="group" aria-label="${PAGE_NAMES[k]} 공개 범위"><button type="button" data-vis="${k}|public" aria-pressed="${visDraft[k]==="public"}">공개</button><button type="button" data-vis="${k}|private" aria-pressed="${visDraft[k]==="private"}">나만 보기</button></div>`}</div>`).join("")}</div></div>`;
 }
 async function saveVis(){
   if(!visDraft || !multiKind() || !canEdit) return true;
@@ -1430,6 +1458,7 @@ const DEFAULT_CATS = [
   {id:"pose",name:"구도·포즈",color:"#2563eb"},{id:"bg",name:"배경·조명",color:"#0d9488"},
   {id:"outfit",name:"의상",color:"#ea580c"},{id:"neg",name:"네거티브",color:"#dc2626"},{id:"memo",name:"메모",color:"#71717a"}
 ];
+let designs = [], dFilt = {cat:"all", q:""}, designDraft = null;
 let page = "mine", notes = [], noteCfg = null, notesSubs = [], nFilt = {cat:"all", q:"", sort:"recent"};
 let noteDraft = null, catDraft = null, mixList = [];
 try{ mixList = JSON.parse(localStorage.getItem("persona-mix")||"[]")||[]; }catch(e){ mixList=[]; }
@@ -1442,11 +1471,13 @@ function weighted(text, w){ const r=Math.round(w*10)/10; return r===1 ? text : `
 function startNotes(){
   if(notesSubs.length || !fb) return;
   notesSubs.push(fb.fs.onSnapshot(fb.fs.collection(fb.db,"notes"), snap=>{
-    notes = snap.docs.map(d=>Object.assign({}, d.data(), {id:d.id}));
+    const all = snap.docs.map(d=>Object.assign({}, d.data(), {id:d.id}));
+    notes = all.filter(x=>x.type!=="design"); designs = all.filter(x=>x.type==="design");
+    if(page==="designs"){ renderBanner(); renderDesigns(); } else renderTabs();
     mixList = mixList.filter(m=>notes.some(n=>n.id===m.id));
     if(page==="notes"){ renderBanner(); renderNotes(); }
     if(openId && !draft && !editingSettings && $("ov").classList.contains("open")) viewChar(openId);
-  }, err=>{ if(err && err.code==="permission-denied"){ notesDenied = true; if(page==="notes") renderNotes(); } }));
+  }, err=>{ if(err && err.code==="permission-denied"){ notesDenied = true; if(page==="notes") renderNotes(); if(page==="designs") renderDesigns(); } }));
   notesSubs.push(fb.fs.onSnapshot(fb.fs.doc(fb.db,"private","notes"), snap=>{
     if(catDraft) return;
     noteCfg = snap.exists() ? Object.assign({}, snap.data()) : null;
@@ -1454,7 +1485,7 @@ function startNotes(){
   }, ()=>{}));
 }
 let notesDenied = false;
-function stopNotes(){ notesSubs.forEach(u=>{ try{ u(); }catch(e){} }); notesSubs = []; notes = []; noteCfg = null; notesDenied = false; }
+function stopNotes(){ notesSubs.forEach(u=>{ try{ u(); }catch(e){} }); notesSubs = []; notes = []; designs = []; noteCfg = null; notesDenied = false; }
 
 /* ---------- render ---------- */
 function noteCats(){
@@ -1738,6 +1769,128 @@ document.addEventListener("change", e=>{
 });
 document.addEventListener("keydown", e=>{ if(e.key==="Enter" && e.target.id==="c-new"){ e.preventDefault(); const x=document.querySelector('[data-nact="cAdd"]'); if(x) x.click(); } });
 
+/* ================= HTML 디자인 (프롬 노트와 같은 저장소·공개 범위, type:"design") ================= */
+const D_CATS = [["card","카드"],["widget","위젯·상태창"],["page","페이지"],["etc","기타"]];
+const D_WIDTHS = [[390,"모바일 390"],[640,"채팅 640"],[1080,"카드 1080"],[1280,"PC 1280"]];
+const dCatName = id => (D_CATS.find(c=>c[0]===id)||D_CATS[3])[1];
+function designDoc(h){ h = String(h||""); return /<html[\s>]|<!doctype/i.test(h) ? h : `<!DOCTYPE html><html><head><meta charset="utf-8"><style>body{margin:0;padding:12px;font:15px/1.7 'Noto Sans KR',system-ui,sans-serif}summary::-webkit-details-marker{display:none}</style></head><body>${h}</body></html>`; }
+function renderDesigns(){
+  renderTabs(); $("dAddBtn").hidden = !canEdit;
+  if(notesDenied){ $("dGrid").innerHTML = `<div class="empty">HTML 디자인을 읽을 권한이 없어요. Firebase 규칙에 프롬 노트 부분이 있는지 확인해 주세요.</div>`; $("dCatSeg").innerHTML=""; return; }
+  const cnt = id => id==="all" ? designs.length : designs.filter(x=>(x.cat||"etc")===id).length;
+  $("dCatSeg").innerHTML = [["all","전체"],...D_CATS].map(([id,nm])=>`<button type="button" data-dcat="${id}" aria-pressed="${dFilt.cat===id}">${nm} ${cnt(id)}</button>`).join("");
+  const q = dFilt.q.toLowerCase();
+  const l = designs.filter(x=>(dFilt.cat==="all" || (x.cat||"etc")===dFilt.cat) && (!q || `${x.title||""} ${x.memo||""} ${(x.tags||[]).join(" ")}`.toLowerCase().includes(q)))
+    .sort((a,b)=>(b.fav?1:0)-(a.fav?1:0) || (b.updatedAt||0)-(a.updatedAt||0));
+  $("dGrid").innerHTML = l.length ? l.map(designCard).join("") :
+    `<div class="empty">${designs.length ? "조건에 맞는 디자인이 없어요." : `아직 보관한 HTML 디자인이 없어요.${canEdit?` <button class="add-btn" type="button" data-dact="new" style="height:34px;margin-left:8px">+ 새 디자인</button>`:""}`}</div>`;
+  requestAnimationFrame(fitThumbs);
+}
+function designCard(x){
+  const w = +x.w || 390;
+  return `<article class="pdesign">
+    <button class="dthumb" type="button" data-dview="${esc(x.id)}" aria-label="${esc(x.title||"디자인")} 크게 보기"><iframe sandbox="" loading="lazy" tabindex="-1" aria-hidden="true" data-w="${w}" style="width:${w}px;height:${Math.round(w*2)}px" srcdoc="${esc(designDoc(x.html))}"></iframe><span class="dw">${w}px</span></button>
+    <div class="d-info">
+      <h3><span class="cchip" style="--c:#7c3aed">${esc(dCatName(x.cat))}</span>${esc(x.title||"제목 없음")}${x.fav?` <span aria-label="즐겨찾기" style="color:#eab308">★</span>`:""}</h3>
+      ${x.memo?`<div class="memo">${richText(x.memo)}</div>`:""}
+      ${(x.tags||[]).length?`<div class="n-tags">${x.tags.map(t=>`<span>#${esc(t)}</span>`).join("")}</div>`:""}
+      <div class="n-acts"><button class="copy" type="button" data-dcopy="${esc(x.id)}">HTML COPY</button><button class="copy" type="button" data-dopen="${esc(x.id)}">미리보기에서 열기</button>${canEdit?`<button class="copy" type="button" data-dedit="${esc(x.id)}" style="margin-left:auto">수정</button>`:""}</div>
+    </div></article>`;
+}
+function fitThumbs(){ document.querySelectorAll(".dthumb iframe").forEach(f=>{ const box=f.parentElement; const bw=box.clientWidth||260; const w=+f.dataset.w||390; f.style.transform=`scale(${bw/w})`; }); }
+window.addEventListener("resize", ()=>{ if(page==="designs") fitThumbs(); });
+function viewDesign(id){
+  const x = designs.find(d=>d.id===id); if(!x) return;
+  const w = +x.w || 390;
+  openModal(`<div class="mtop"><span>HTML 디자인</span><div class="acts"><button class="mbtn x" type="button" data-dact="close" aria-label="닫기">✕</button></div></div>
+    <div class="form">
+      <h3 style="margin:0">${esc(x.title||"제목 없음")} <span class="dsize">· ${dCatName(x.cat)} · ${w}px</span></h3>
+      <div class="seg" role="group" aria-label="보기 폭" id="dvSeg">${D_WIDTHS.map(([v,l])=>`<button type="button" data-dvw="${v}" aria-pressed="${v===w}">${l}</button>`).join("")}</div>
+      <div style="overflow:auto;border-radius:12px"><iframe class="dview" id="dvFrame" sandbox="allow-scripts allow-popups" title="디자인 미리보기" style="width:${Math.max(w,0)}px;max-width:none" srcdoc="${esc(designDoc(x.html))}"></iframe></div>
+      ${x.memo?`<div class="busy">${richText(x.memo)}</div>`:""}
+      <div class="foot"><button class="btn left" type="button" data-ddl="${esc(x.id)}">파일 저장</button><button class="btn" type="button" data-dopen="${esc(x.id)}">HTML 미리보기에서 열기</button><button class="btn dark" type="button" data-dcopy="${esc(x.id)}">HTML COPY</button></div>
+    </div>`, true);
+  fitView(w);
+}
+function fitView(w){ const f=$("dvFrame"); if(!f) return; const box=f.parentElement; const bw=box.clientWidth; if(w>bw){ f.style.width=w+"px"; f.style.transform=`scale(${bw/w})`; f.style.transformOrigin="0 0"; f.style.height=(Math.min(innerHeight*.7,760)/(bw/w))+"px"; box.style.height=Math.min(innerHeight*.7,760)+"px"; box.style.overflow="hidden"; } else { f.style.width=w+"px"; f.style.transform=""; f.style.height=""; box.style.height=""; box.style.overflow="auto"; } }
+function openInViewer(x){
+  const w = +x.w || 390;
+  try{ const k="html-viewer-v1"; const st=JSON.parse(localStorage.getItem(k)||"{}"); st.code=designDoc(x.html); st.dev="custom"; st.w=w; st.h=w>=1000?Math.round(w*4/3):(w<=400?844:Math.round(w*1.3)); st.autoH=true; st.pane="view"; localStorage.setItem(k, JSON.stringify(st)); }catch(e){ toast("열지 못했어요"); return; }
+  location.href = "../html/";
+}
+function downloadDesign(x){ const b=new Blob([designDoc(x.html)],{type:"text/html;charset=utf-8"}); const u=URL.createObjectURL(b); const a=document.createElement("a"); a.href=u; a.download=(x.title||"design").replace(/[\\/:*?"<>|\s]+/g,"_").slice(0,40)+".html"; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(u),3000); toast("파일로 저장했어요"); }
+/* editor */
+function openDesignEditor(id){
+  editingSettings = true;
+  const base = id ? designs.find(x=>x.id===id) : null;
+  designDraft = base ? JSON.parse(JSON.stringify(base)) : {id:newId(), type:"design", title:"", html:"", memo:"", tags:[], cat:(dFilt.cat!=="all"?dFilt.cat:"card"), w:390, fav:false, _new:true};
+  renderDesignEditor(false);
+}
+function readDesignEditor(){ if(!designDraft) return; const g=id=>$(id)?$(id).value:""; designDraft.title=g("de-title").trim(); designDraft.html=g("de-html"); designDraft.memo=g("de-memo").trim(); designDraft.tags=splitTags(g("de-tags")).map(t=>t.replace(/^#/,"")).filter((v,i,a)=>a.indexOf(v)===i); const fv=$("de-fav"); if(fv) designDraft.fav=fv.checked; }
+function renderDesignEditor(keep){
+  const m=$("modal"), y=m.scrollTop, d=designDraft;
+  let hv=null; try{ hv=JSON.parse(localStorage.getItem("html-viewer-v1")||"null"); }catch(e){}
+  const hasViewer = hv && (hv.code||"").trim();
+  openModal(`<div class="mtop"><span>HTML 디자인</span><div class="acts"><button class="mbtn x" type="button" data-dact="close" aria-label="닫기">✕</button></div></div>
+  <div class="form">
+    <h3>${d._new?"새 디자인":"디자인 수정"}</h3>
+    <div class="f"><label for="de-title">제목</label><input type="text" id="de-title" value="${esc(d.title||"")}" placeholder="연말 결산 영수증 카드"></div>
+    <div class="f"><span class="lab">분류</span><div class="tagpick">${D_CATS.map(([v,l])=>`<button type="button" class="tagopt" data-decat="${v}" aria-pressed="${(d.cat||"etc")===v}" style="--tc:#7c3aed">${l}</button>`).join("")}</div></div>
+    <div class="f"><span class="lab">HTML <span class="hint">· 붙여넣거나 불러오기</span></span>
+      <div class="addrow">${hasViewer?`<button class="btn" type="button" data-dact="fromViewer">HTML 미리보기에서 가져오기</button>`:""}<button class="btn" type="button" data-dact="fromFile">파일 열기</button><span class="busy" id="de-size"></span></div>
+      <textarea class="dcode" id="de-html" rows="12" spellcheck="false" placeholder="<!DOCTYPE html> …">${esc(d.html||"")}</textarea></div>
+    <div class="f"><span class="lab">보는 폭 <span class="hint">· 썸네일과 미리보기에서 이 폭으로 보여요</span></span><div class="seg" role="group" aria-label="보는 폭">${D_WIDTHS.map(([v,l])=>`<button type="button" data-dew="${v}" aria-pressed="${(+d.w||390)===v}">${l}</button>`).join("")}</div></div>
+    <div class="f"><label for="de-memo">메모 <span class="hint">· 쓰는 곳, 바꿀 점 등</span></label><textarea id="de-memo" rows="2">${esc(d.memo||"")}</textarea></div>
+    <div class="f"><label for="de-tags">해시태그 <span class="hint">· 쉼표로 구분</span></label><input type="text" id="de-tags" value="${esc((d.tags||[]).join(", "))}" placeholder="영수증, 결산"></div>
+    <label style="font-size:13px;display:flex;gap:6px;align-items:center"><input type="checkbox" id="de-fav" ${d.fav?"checked":""}> 즐겨찾기 (맨 앞에 보여요)</label>
+    <div class="foot">${d._new?"":`<button class="btn danger left" type="button" data-dact="delAsk">삭제</button>`}
+      <button class="btn" type="button" data-dact="close">취소</button><button class="btn dark" type="button" data-dact="save">저장</button></div>
+  </div>`);
+  if(keep) m.scrollTop=y;
+  sizeHint();
+}
+function sizeHint(){ const t=$("de-html"), s=$("de-size"); if(!t||!s) return; const n=new Blob([t.value]).size; s.textContent = n ? `${n>1024?(n/1024).toFixed(0)+"KB":n+"B"}${n>900000?" · 너무 커요 (900KB까지)":""}` : ""; s.style.color = n>900000 ? "var(--danger)" : ""; }
+async function saveDesign(x){
+  if(!notesEnabled()){ toast("편집하려면 로그인해 주세요."); return false; }
+  try{ x=JSON.parse(JSON.stringify(x)); Object.keys(x).forEach(k=>{ if(x[k]===undefined) delete x[k]; });
+    await fb.fs.setDoc(fb.fs.doc(fb.db,"notes",x.id), x);
+    const i=designs.findIndex(d=>d.id===x.id); if(i>=0) designs[i]=x; else designs.push(x); return true;
+  }catch(e){ fbFailed(e); return false; }
+}
+document.addEventListener("click", async e=>{
+  const b = e.target.closest("button"); if(!b) return; const d = b.dataset;
+  if(d.dcat){ dFilt.cat=d.dcat; renderDesigns(); return; }
+  if(d.dview){ viewDesign(d.dview); return; }
+  if(d.dvw){ b.parentElement.querySelectorAll("[data-dvw]").forEach(x=>x.setAttribute("aria-pressed", x===b)); fitView(+d.dvw); return; }
+  if(d.dcopy){ const x=designs.find(y=>y.id===d.dcopy); if(x) copy(x.html||""); return; }
+  if(d.dopen){ const x=designs.find(y=>y.id===d.dopen); if(x) openInViewer(x); return; }
+  if(d.ddl){ const x=designs.find(y=>y.id===d.ddl); if(x) downloadDesign(x); return; }
+  if(d.dedit){ openDesignEditor(d.dedit); return; }
+  if(d.decat && designDraft){ designDraft.cat=d.decat; b.parentElement.querySelectorAll("[data-decat]").forEach(x=>x.setAttribute("aria-pressed", x===b)); return; }
+  if(d.dew && designDraft){ designDraft.w=+d.dew; b.parentElement.querySelectorAll("[data-dew]").forEach(x=>x.setAttribute("aria-pressed", x===b)); return; }
+  if(b.id==="dAddBtn"){ openDesignEditor(null); return; }
+  switch(d.dact){
+    case "new": openDesignEditor(null); break;
+    case "close": designDraft=null; closeModal(); break;
+    case "fromViewer": { readDesignEditor(); let hv=null; try{ hv=JSON.parse(localStorage.getItem("html-viewer-v1")||"null"); }catch(_){} if(hv && hv.code){ designDraft.html=hv.code; if(!designDraft.title){ const t=/<title[^>]*>([\s\S]*?)<\/title>/i.exec(hv.code); if(t) designDraft.title=t[1].replace(/<[^>]+>/g,"").trim().slice(0,40); } if(hv.w){ const near=D_WIDTHS.map(x=>x[0]).reduce((a,c)=>Math.abs(c-hv.w)<Math.abs(a-hv.w)?c:a); designDraft.w=near; } renderDesignEditor(true); toast("HTML 미리보기의 코드를 가져왔어요"); } break; }
+    case "fromFile": { readDesignEditor(); const inp=document.createElement("input"); inp.type="file"; inp.accept=".html,.htm,text/html,.txt"; inp.onchange=async()=>{ const f=inp.files[0]; if(!f) return; designDraft.html=await f.text(); if(!designDraft.title) designDraft.title=f.name.replace(/\.[^.]+$/,"").slice(0,40); renderDesignEditor(true); }; inp.click(); break; }
+    case "delAsk": b.parentElement.innerHTML = `<span class="busy" style="margin-right:auto">“${esc(designDraft.title||"제목 없음")}” 삭제할까요?</span><button class="btn" type="button" data-dact="delNo">취소</button><button class="btn dark" type="button" data-dact="delOk" style="background:var(--danger);border-color:var(--danger)">삭제</button>`; break;
+    case "delNo": readDesignEditor(); renderDesignEditor(true); break;
+    case "delOk": { const id=designDraft.id; designDraft=null; closeModal(); try{ await fb.fs.deleteDoc(fb.fs.doc(fb.db,"notes",id)); designs=designs.filter(x=>x.id!==id); toast("삭제했어요"); renderBanner(); renderDesigns(); }catch(err){ fbFailed(err); } break; }
+    case "save": {
+      readDesignEditor(); const x=Object.assign({}, designDraft); delete x._new;
+      if(!(x.html||"").trim()){ toast("HTML을 넣어 주세요"); return; }
+      if(new Blob([x.html]).size>900000){ toast("HTML이 너무 커요 (900KB까지). 안에 넣은 이미지를 줄여 주세요"); return; }
+      if(!x.title){ const t=/<title[^>]*>([\s\S]*?)<\/title>/i.exec(x.html); x.title=(t?t[1].replace(/<[^>]+>/g,"").trim():"")||"제목 없음"; }
+      x.type="design"; x.createdAt=x.createdAt||Date.now(); x.updatedAt=Date.now();
+      b.disabled=true;
+      if(await saveDesign(x)){ designDraft=null; closeModal(); renderBanner(); renderDesigns(); toast("저장했어요"); } else b.disabled=false;
+      break;
+    }
+  }
+});
+document.addEventListener("input", e=>{ if(e.target.id==="dq"){ dFilt.q=e.target.value.trim(); renderDesigns(); } if(e.target.id==="de-html") sizeHint(); });
+
 /* ---------- derived ---------- */
 function list(){ if(chars.length || kind!=="mine") return chars; const hid = settings.hiddenExamples||[]; return EXAMPLES.filter(e=>!hid.includes(e.id)); }
 function allTags(){
@@ -1783,8 +1936,8 @@ function filtered(){
 /* ---------- render: banner ---------- */
 function renderBanner(){
   const s = settings;
-  const title = s.title || "페르소나 서랍";
-  const subtitle = s.subtitle || "페르소나 · 프롬 백업";
+  const title = s.title || "프롬 서랍";
+  const subtitle = s.subtitle || "페르소나 · 프롬 · 디자인 백업";
   const av = s.avatar ? `<img src="${esc(src(s.avatar))}" alt="">` : "";
   const l = list();
   const last = chars.reduce((m,c)=>Math.max(m,c.updatedAt||0),0);
@@ -1793,8 +1946,11 @@ function renderBanner(){
   $("banner").innerHTML = `${s.banner?`<div class="strip"><img src="${esc(src(s.banner))}" alt=""></div>`:""}
     <div class="head"><div class="head-in">
       <div class="who">${av?`<div class="av">${av}</div>`:""}
-        <div style="min-width:0"><div class="eyebrow">PERSONA INDEX</div><h1>${esc(title)}</h1><div class="desc">${linkify(esc(subtitle))}</div></div></div>
-      <div class="stats">${page==="notes" ? `
+        <div style="min-width:0"><div class="eyebrow">PROMPT DRAWER</div><h1>${esc(title)}</h1><div class="desc">${linkify(esc(subtitle))}</div></div></div>
+      <div class="stats">${page==="designs" ? `
+        <div class="stat"><span>DESIGNS</span><b>${String(designs.length).padStart(3,"0")}</b></div>
+        <div class="stat"><span>KINDS</span><b>${String(new Set(designs.map(x=>x.cat||"etc")).size).padStart(3,"0")}</b></div>
+        <div class="stat"><span>UPDATED</span><b>${(()=>{ const t=designs.reduce((m,n)=>Math.max(m,n.updatedAt||0),0); if(!t) return "—"; const d=new Date(t); return String(d.getMonth()+1).padStart(2,"0")+"."+String(d.getDate()).padStart(2,"0"); })()}</b></div>` : page==="notes" ? `
         <div class="stat"><span>PROMPTS</span><b>${String(notes.length).padStart(3,"0")}</b></div>
         <div class="stat"><span>CATEGORIES</span><b>${String(cats().length).padStart(3,"0")}</b></div>
         <div class="stat"><span>UPDATED</span><b>${(()=>{ const t=notes.reduce((m,n)=>Math.max(m,n.updatedAt||0),0); if(!t) return "—"; const d=new Date(t); return String(d.getMonth()+1).padStart(2,"0")+"."+String(d.getDate()).padStart(2,"0"); })()}</b></div>` : `
@@ -1884,7 +2040,7 @@ function listRow(c){
 /* ---------- modal: view ---------- */
 function findChar(id){ return chars.find(x=>x.id===id) || EXAMPLES.find(x=>x.id===id); }
 function openModal(html, wide){ const m=$("modal"); m.className="modal"+(wide?"":" narrow"); m.innerHTML=html; $("ov").classList.add("open"); m.scrollTop=0; }
-function closeModal(){ lkOpen = null; lkFor = null; drawLinkPanel(); visDraft = null; platDraft = null; $("ov").classList.remove("open"); openId=null; draft=null; editingSettings=false; tagDraft=null; if(typeof noteDraft!=="undefined"){ noteDraft=null; catDraft=null; } }
+function closeModal(){ lkOpen = null; lkFor = null; drawLinkPanel(); visDraft = null; platDraft = null; $("ov").classList.remove("open"); openId=null; draft=null; editingSettings=false; tagDraft=null; if(typeof noteDraft!=="undefined"){ noteDraft=null; catDraft=null; } if(typeof designDraft!=="undefined") designDraft=null; }
 /* ---------- 함께하는 캐릭터: 모바일 = 그 자리에서 펼치기, PC = 옆 서랍 ---------- */
 let lkOpen = null, lkFor = null;
 const isMo = ()=>document.documentElement.classList.contains("L-mo");
@@ -2116,7 +2272,7 @@ function openSettings(){
   openModal(`<div class="mtop"><span></span><button class="mbtn x" type="button" data-act="close" aria-label="닫기">×</button></div>
   <div class="mbody"><div class="form">
     <h3>사이트 설정</h3>
-    <div class="f"><label for="s-title">사이트 이름</label><input type="text" id="s-title" value="${esc(s.title||"")}" placeholder="페르소나 서랍"></div>
+    <div class="f"><label for="s-title">사이트 이름</label><input type="text" id="s-title" value="${esc(s.title||"")}" placeholder="프롬 서랍"></div>
     <div class="f"><label for="s-sub">소개 한 줄 <span class="hint">· 링크도 넣을 수 있어요</span></label><input type="text" id="s-sub" value="${esc(s.subtitle||"")}" placeholder="페르소나 · 프롬 백업 / https://..."></div>
     <div class="two">
       <div class="f"><span class="lab">배너 이미지</span><div class="imgpick"><div class="pv" style="width:120px;height:60px">${s.banner?`<img src="${esc(src(s.banner))}" alt="">`:"없음"}</div>

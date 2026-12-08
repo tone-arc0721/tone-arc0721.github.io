@@ -767,7 +767,7 @@ html.dockb.L-pc .stkbar,html.dockb.L-pc .hlpop{bottom:12px!important}
 <body>
 <div class="appbar"><div class="top-in">
   <div class="logo"><a href="./" title="첫 화면"><i></i><span>스크랩<small class="logo-sub">AI 채팅 발췌</small></span></a></div>
-  <nav class="svc" aria-label="서비스 전환"><a href="excerpt.html" aria-current="page">발췌</a><a href="persona/">페르소나</a><a href="html/">HTML</a><a href="widget/">위젯</a></nav>
+  <nav class="svc" aria-label="서비스 전환"><a href="excerpt.html" aria-current="page">발췌</a><a href="persona/">프롬 서랍</a><a href="html/">HTML</a><a href="widget/">위젯</a></nav>
   <button class="tbtn" id="undoBtn" title="실행 취소 (Ctrl+Z)" disabled>↶</button><button class="tbtn" id="redoBtn" title="다시 실행 (Ctrl+Shift+Z)" disabled>↷</button>
   <button class="tbtn" id="layoutBtn" title="PC / 모바일 화면 바로 전환">💻/📱</button><button class="tbtn" id="themeBtn" type="button" title="화면 색" aria-label="화면 색"></button>
   <button class="tbtn" id="archBtn" title="작업 보관함 · 백업">🗂</button>
@@ -1791,7 +1791,7 @@ function cropAvatar(src,cb){const img=new Image();img.onload=()=>{
     $('#acZ').oninput=e=>{const nz=+e.target.value/100;const cx=V/2,cy=V/2;x=cx-(cx-x)*nz/z;y=cy-(cy-y)*nz/z;z=nz;draw()};
     $('#acOk').onclick=()=>{const c=document.createElement('canvas');c.width=c.height=160;const k=base*z;c.getContext('2d').drawImage(img,-x/k,-y/k,V/k,V/k,0,0,160,160);closeModal();cb(c.toDataURL('image/jpeg',.88))}})};
   img.onerror=()=>toast('사진을 읽지 못했어요');img.src=src}
-/* 페르소나 서랍에서 불러오기 (내 페르소나 · AI 캐릭터) */
+/* 프롬 서랍에서 불러오기 (내 페르소나 · AI 캐릭터) */
 const DRW_CFG={apiKey:"AIzaSyDVjWCNlbF5d0U2UsdUbksxb3wSA_OB_I0",authDomain:"scrap-persona.firebaseapp.com",projectId:"scrap-persona",storageBucket:"scrap-persona.firebasestorage.app",messagingSenderId:"955927462056",appId:"1:955927462056:web:5aa0c9969399f102cb829d"};
 const DRW_IMG={"fs:":"images","ai:":"aiImages","fr:":"friendImages","si:":"siteImages"};
 const DRW_BASE=window.__DRW_BASE||"https://www.gstatic.com/firebasejs/10.12.2/";
@@ -1810,12 +1810,12 @@ const DRW_HEART_OLD={"#5fd0c4":"#a8e6dc","#f06aa4":"#f8b4cf","#f0b429":"#fbe08c"
 function drwHeart(c){const h=(c&&c.heart)||'';return DRW_HEART_OLD[String(h).toLowerCase()]||h}
 function squareFrom(src){return new Promise(res=>{if(!src)return res('');const img=new Image();img.onload=()=>{const c=document.createElement('canvas');c.width=c.height=160;const m=Math.min(img.width,img.height);c.getContext('2d').drawImage(img,(img.width-m)/2,img.height>m?(img.height-m)*0.15:0,m,m,0,0,160,160);try{res(c.toDataURL('image/jpeg',.88))}catch(e){res('')}};img.onerror=()=>res('');img.src=src})}
 async function drawerModal(){
-  modal(`<b>📚 페르소나 서랍에서 불러오기</b><div id="drwBody" style="margin-top:12px"><p class="hint">서랍을 여는 중…</p></div>`);
+  modal(`<b>📚 프롬 서랍에서 불러오기</b><div id="drwBody" style="margin-top:12px"><p class="hint">서랍을 여는 중…</p></div>`);
   try{await drwLoad()}catch(e){const b=$('#drwBody');if(b)b.innerHTML='<p class="hint">서랍에 연결하지 못했어요. 인터넷 연결을 확인해 주세요.</p><div class="btns"><button class="btn" data-close>닫기</button></div>';return}
   drwRender()}
 function drwRender(){const box=$('#drwBody');if(!box)return;const list=drwData[drwTab];
   box.innerHTML=`<div class="seg" id="drwSeg"><button data-v="mine" class="${drwTab==='mine'?'on':''}">내 페르소나</button><button data-v="ai" class="${drwTab==='ai'?'on':''}">AI 캐릭터</button></div>
-    ${list===null?`<p class="hint" style="margin-top:12px">이 칸은 ‘나만 보기’로 되어 있어서 열 수 없어요. 페르소나 서랍에 로그인한 브라우저에서 다시 열어 주세요.</p>`:!list.length?`<p class="hint" style="margin-top:12px">아직 캐릭터가 없어요.</p>`:`<div class="drwgrid">${list.map(c=>`<button class="drwc" data-drw="${esc(c.id)}"><span class="drw-th" data-ref="${esc(c.cover||'')}">${esc((c.name||'?')[0])}</span><b>${esc(c.name||'이름 없음')}</b><small>${esc(drwTab==='ai'?(c.platform||'AI 캐릭터'):(c.sub||'내 페르소나'))}</small></button>`).join('')}</div>`}
+    ${list===null?`<p class="hint" style="margin-top:12px">이 칸은 ‘나만 보기’로 되어 있어서 열 수 없어요. 프롬 서랍에 로그인한 브라우저에서 다시 열어 주세요.</p>`:!list.length?`<p class="hint" style="margin-top:12px">아직 캐릭터가 없어요.</p>`:`<div class="drwgrid">${list.map(c=>`<button class="drwc" data-drw="${esc(c.id)}"><span class="drw-th" data-ref="${esc(c.cover||'')}">${esc((c.name||'?')[0])}</span><b>${esc(c.name||'이름 없음')}</b><small>${esc(drwTab==='ai'?(c.platform||'AI 캐릭터'):(c.sub||'내 페르소나'))}</small></button>`).join('')}</div>`}
     <p class="hint" style="margin-top:10px">이름 · 대표 이미지 · 하트 색을 그대로 가져오고, 저장한 인물에도 들어가요.</p><div class="btns" style="margin-top:10px"><button class="btn ghost" data-close>닫기</button></div>`;
   box.querySelectorAll('.drw-th[data-ref]').forEach(async el=>{const r=el.dataset.ref;if(!r)return;const d=await drwImg(r);if(d&&el.isConnected){el.innerHTML='';const im=document.createElement('img');im.src=d;im.alt='';el.appendChild(im)}});
   $('#drwSeg').onclick=e=>{const b=e.target.closest('[data-v]');if(b){drwTab=b.dataset.v;drwRender()}};
