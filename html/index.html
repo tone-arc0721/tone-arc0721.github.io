@@ -148,9 +148,11 @@ html.L-mo #code{font-size:12.5px}
 .aita{width:100%;min-height:120px;border:1px solid var(--line2);border-radius:12px;background:var(--code);padding:10px 12px;font:12.5px/1.65 ui-monospace,Menlo,Consolas,'Noto Sans KR',monospace;resize:vertical}
 .aichips{display:flex;flex-wrap:wrap;gap:6px}
 .aichips .chip[aria-pressed="true"]{background:var(--ink);color:var(--card);border-color:var(--ink);font-weight:700}
-.aisw{display:flex;gap:6px;align-items:center}
+.aisw{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
 .aisw button{width:30px;height:30px;border-radius:50%;border:2px solid var(--card);box-shadow:0 0 0 1px var(--line2);padding:0}
 .aisw button[aria-pressed="true"]{box-shadow:0 0 0 2px var(--ink)}
+.aisw .hexin{width:96px;height:30px;border:1px solid var(--line2);border-radius:8px;background:var(--card);color:var(--ink);padding:0 8px;font:13px ui-monospace,monospace;text-transform:lowercase}
+.aisw .hexin.bad{border-color:#ef4444}
 .aisw input[type=color]{width:36px;height:30px;border:1px solid var(--line2);border-radius:8px;background:var(--card);padding:2px}
 .aibtns{display:flex;gap:8px;flex-wrap:wrap}
 .aibtns .ib{flex:1;height:42px}
@@ -452,7 +454,7 @@ function aiModal(){const H=aiHist();const conn=!!curKey();const P=PROV[ai.prov];
   <label class="flab">OOC 결과 (AI 채팅방에서 받은 답)</label><textarea id="aiOoc" class="aita" placeholder="예)&#10;제목: 우석의 2026 결산&#10;호감도: 87&#10;한 줄: “…들켰네.”">${esc(ai.ooc)}</textarea>
   <label class="flab">스타일</label><div class="aichips" data-k="sty">${AI_STY.map(([v,l])=>`<button type="button" class="chip" data-v="${v}" aria-pressed="${ai.sty===v}">${l}</button>`).join("")}</div>
   <label class="flab">분위기</label><div class="aichips" data-k="mood">${AI_MOOD.map(v=>`<button type="button" class="chip" data-v="${v}" aria-pressed="${ai.mood===v}">${v}</button>`).join("")}</div>
-  <label class="flab">포인트 색</label><div class="aisw">${AI_COL.map(c=>`<button type="button" data-col="${c}" aria-pressed="${ai.col===c}" style="background:${c}" aria-label="${c}"></button>`).join("")}<input type="color" id="aiColor" value="${esc(ai.col)}" aria-label="직접 고르기"></div>
+  <label class="flab">포인트 색</label><div class="aisw">${AI_COL.map(c=>`<button type="button" data-col="${c}" aria-pressed="${ai.col===c}" style="background:${c}" aria-label="${c}"></button>`).join("")}<input type="color" id="aiColor" value="${esc(ai.col)}" aria-label="직접 고르기"><input type="text" class="hexin" id="aiHex" value="${esc(ai.col)}" maxlength="7" placeholder="#aaccdd" spellcheck="false" autocomplete="off" aria-label="색상 코드"></div>
   <label class="flab">크기</label><div class="aichips" data-k="size">${AI_SIZE.map(([v,l])=>`<button type="button" class="chip" data-v="${v}" aria-pressed="${ai.size===v}">${l}</button>`).join("")}</div>
   <label class="flab">더 바라는 점 (선택)</label><input type="text" id="aiWish" class="aiin" value="${esc(ai.wish)}" placeholder="예: 호감도를 하트 게이지로, 글씨는 손글씨 느낌">
   <div class="aibtns"><button class="ib dk" id="aiGo" type="button">✨ 바로 만들기</button><button class="ib" id="aiCopy" type="button">📋 요청문 복사</button><button class="ib" id="aiPaste" type="button">📥 받은 답 붙여넣기</button></div>
@@ -468,8 +470,12 @@ function aiModal(){const H=aiHist();const conn=!!curKey();const P=PROV[ai.prov];
     if($("#aiKeyDel"))$("#aiKeyDel").onclick=()=>{ai.keys[ai.prov]="";aiSave();aiModal();toast("키를 지웠어요")};
     $("#mbox").querySelectorAll(".aichips").forEach(g=>g.onclick=e=>{const b=e.target.closest("[data-v]");if(!b)return;ai[g.dataset.k]=b.dataset.v;aiSave();g.querySelectorAll("[data-v]").forEach(x=>x.setAttribute("aria-pressed",x===b))});
     const swSync=()=>$("#mbox").querySelectorAll("[data-col]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.col===ai.col));
-    $("#mbox").querySelector(".aisw").onclick=e=>{const b=e.target.closest("[data-col]");if(!b)return;ai.col=b.dataset.col;$("#aiColor").value=ai.col;aiSave();swSync()};
-    $("#aiColor").oninput=e=>{ai.col=e.target.value;aiSave();swSync()};
+    $("#mbox").querySelector(".aisw").onclick=e=>{const b=e.target.closest("[data-col]");if(!b)return;ai.col=b.dataset.col;$("#aiColor").value=ai.col;$("#aiHex").value=ai.col;$("#aiHex").classList.remove("bad");aiSave();swSync()};
+    $("#aiColor").oninput=e=>{ai.col=e.target.value;$("#aiHex").value=ai.col;$("#aiHex").classList.remove("bad");aiSave();swSync()};
+    const hexNorm=v=>{v=v.trim().toLowerCase();if(v&&v[0]!=="#")v="#"+v;if(/^#[0-9a-f]{3}$/.test(v))v="#"+v.slice(1).split("").map(c=>c+c).join("");return /^#[0-9a-f]{6}$/.test(v)?v:null};
+    $("#aiHex").oninput=e=>{const h=hexNorm(e.target.value);e.target.classList.toggle("bad",!h&&e.target.value.trim().length>0);if(!h)return;ai.col=h;$("#aiColor").value=h;aiSave();swSync()};
+    $("#aiHex").onblur=e=>{const h=hexNorm(e.target.value);e.target.value=h||ai.col;e.target.classList.remove("bad")};
+    $("#aiHex").onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();e.target.blur()}};
     $("#aiCopy").onclick=async()=>{sync();if(!ai.ooc.trim()){toast("OOC 결과를 먼저 넣어 주세요");$("#aiOoc").focus();return}try{await navigator.clipboard.writeText(aiPrompt());toast("요청문을 복사했어요 · AI 채팅(Claude·ChatGPT·Gemini)에 붙여넣어 보내세요")}catch(e){toast("복사가 막혀 있어요")}};
     $("#aiPaste").onclick=async()=>{let t="";try{t=await navigator.clipboard.readText()}catch(e){}if(!t||!/<[a-z!]/i.test(t)){closeModal();if(root.classList.contains("L-mo"))setPane("code");code.focus();toast("코드 칸에 붙여넣어 주세요 · 설명 글은 알아서 빼요");return}
       const h=extractHtml(t);aiHistAdd(h,"paste");closeModal();aiApply(h,"받은 HTML을 넣었어요")};
