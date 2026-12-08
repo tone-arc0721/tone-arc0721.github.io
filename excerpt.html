@@ -57,6 +57,8 @@ label.f{display:block;font-size:12.5px;color:var(--sub);margin:14px 0 7px;font-w
 textarea,input[type=text],select{width:100%;font:inherit;font-size:14.5px;color:var(--ink);background:#fff;border:1px solid var(--line2);border-radius:10px;padding:10px 12px;outline:none}
 textarea:focus,input[type=text]:focus,select:focus{border-color:#a1a1aa}
 textarea{min-height:180px;resize:vertical;line-height:1.6}
+.hexin{width:84px!important;height:32px;flex:none;border:1px solid var(--line2);border-radius:8px;padding:0 8px!important;font:12.5px ui-monospace,SFMono-Regular,Menlo,monospace!important;text-transform:lowercase;background:#fff;color:inherit}
+.hexin.bad{border-color:#ef4444!important}
 input[type=color]{width:36px;height:32px;border:1px solid var(--line2);border-radius:8px;padding:2px;background:#fff;flex:none;cursor:pointer}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .seg{display:flex;background:var(--soft);border-radius:10px;padding:3px;gap:2px;flex-wrap:wrap}
@@ -3127,6 +3129,26 @@ if(window.__panel||window.parent!==window){
     toast(fresh?'보낸 글로 새로 시작했어요 · ↶로 되돌릴 수 있어요':'보낸 글을 로그 끝에 덧붙였어요 · ↶로 되돌릴 수 있어요')});
   try{window.parent.postMessage({scrapExt:'ready'},'*')}catch(_){}
 }
+</script>
+<script>
+/* 색 고르기 옆 HEX 코드 입력칸 */
+(function(){
+  const norm=v=>{v=String(v||'').trim().toLowerCase();if(v&&v[0]!=='#')v='#'+v;if(/^#[0-9a-f]{3}$/.test(v))v='#'+v.slice(1).split('').map(c=>c+c).join('');return /^#[0-9a-f]{6}$/.test(v)?v:null};
+  const desc=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value');
+  Object.defineProperty(HTMLInputElement.prototype,'value',{configurable:true,enumerable:desc.enumerable,get(){return desc.get.call(this)},set(v){desc.set.call(this,v);if(this._hex&&document.activeElement!==this._hex){this._hex.value=desc.get.call(this);this._hex.classList.remove('bad')}}});
+  function vis(c){const h=c._hex;if(!h)return;h.style.display=(c.hidden||c.style.display==='none')?'none':'';h.disabled=c.disabled}
+  function add(c){if(c._hex||c.closest('#sheet,.sheet'))return;const h=document.createElement('input');h.type='text';h.className='hexin';h.maxLength=9;h.placeholder='#aaccdd';h.spellcheck=false;h.autocomplete='off';h.setAttribute('aria-label','색상 코드');h.value=desc.get.call(c);c._hex=h;c.after(h);vis(c);
+    const upd=()=>{if(document.activeElement!==h){h.value=desc.get.call(c);h.classList.remove('bad')}};c.addEventListener('input',upd);c.addEventListener('change',upd);
+    const apply=v=>{if(!v||v===desc.get.call(c))return;desc.set.call(c,v);c.dispatchEvent(new Event('input',{bubbles:true}));c.dispatchEvent(new Event('change',{bubbles:true}))};
+    h.addEventListener('input',()=>{const t=h.value.trim();const v=norm(t);h.classList.toggle('bad',!v&&t.replace('#','').length>=6);if(!v||t.replace('#','').length<6||v===desc.get.call(c))return;desc.set.call(c,v);c.dispatchEvent(new Event('input',{bubbles:true}));c.dispatchEvent(new Event('change',{bubbles:true}))});
+    h.addEventListener('focus',()=>setTimeout(()=>h.select(),0));
+    h.addEventListener('blur',()=>{apply(norm(h.value));h.value=desc.get.call(c);h.classList.remove('bad')});
+    h.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();h.blur()}e.stopPropagation()});
+    h.addEventListener('paste',e=>e.stopPropagation())}
+  function scan(r){(r||document).querySelectorAll('input[type=color]').forEach(add)}
+  scan();
+  new MutationObserver(ms=>{for(const m of ms){if(m.type==='attributes'){if(m.target._hex)vis(m.target)}else m.addedNodes.forEach(n=>{if(n.nodeType!==1)return;if(n.matches('input[type=color]'))add(n);else if(n.querySelector)scan(n)})}}).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['style','hidden','disabled']});
+})();
 </script>
 </body>
 </html>
