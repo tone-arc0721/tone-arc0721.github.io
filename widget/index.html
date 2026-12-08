@@ -12,6 +12,7 @@ function lay(){var l="auto";try{l=localStorage.getItem("excerpt-layout")||"auto"
 <link rel="manifest" href="../manifest.webmanifest">
 <meta name="theme-color" content="#ffffff">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<script src="../kit/style-kit.js"></script>
 <style>
 /* Layout: 스크랩 app bar; PC = 작업대 3단 (설정 | 미리보기 | 코드·넣을 정보), 좁은 PC는 미리보기 아래로 코드가 내려감; 모바일 = 아래 탭 3개(설정/미리보기/코드·넣기). 📚 보관함은 PC 오른쪽 패널, 모바일 아래에서 올라오는 창. 같은 zinc 토큰. */
 :root{--page:#f7f7f8;--card:#ffffff;--ink:#18181b;--sub:#71717a;--faint:#a1a1aa;--line:#ececee;--line2:#e2e2e5;--soft:#f4f4f5;--code:#fbfbfc;--ok:#16a34a;--bad:#dc2626;--warn:#b45309;color-scheme:light}
@@ -210,7 +211,14 @@ html.L-mo #code{height:52vh}
     <div class="chips" id="motionChips"></div>
     <label class="flab">분위기</label>
     <div class="chips" id="moodChips"></div>
-    <label class="flab">포인트 색</label>
+    <div id="skBox" hidden>
+      <label class="flab">🎨 디자인 스타일 <small>· 캐릭터 이름으로 미리 보여요</small></label>
+      <div id="skChar"></div>
+      <div id="skSt"></div>
+      <label class="flab">팔레트</label>
+      <div id="skPal"></div>
+    </div>
+    <label class="flab" id="colLab">포인트 색</label>
     <div class="sw" id="sw"></div>
     <label class="flab" for="memoIn">캐릭터·세계관 메모 <small>· 선택</small></label>
     <input class="in" id="memoIn" placeholder="예: 현대 오피스물, 무뚝뚝한 상사 캐릭터">
@@ -293,7 +301,7 @@ const KICON={status:"📊",love:"💗",choice:"🔀",rel:"🕸",msg:"💬",inv:"
 
 /* ---------- 상태 ---------- */
 const KEY="widget-v1",LIBKEY="widget-lib-v1";
-let w={mode:"jsx",plat:"tp",kind:"status",items:["장소","시간","의상","호감도","속마음"],custom:[],motion:"fold",mood:"설렘",col:"#f472b6",memo:"",wish:"",code:"",disp:"",desc:"",pdesc:{},char:"",curId:null,dirty:false,cw:"390",bg:"light",pane:"set",otab:"code",vals:{}};
+let w={dsty:"",dpal:"",dchar:"",mode:"jsx",plat:"tp",kind:"status",items:["장소","시간","의상","호감도","속마음"],custom:[],motion:"fold",mood:"설렘",col:"#f472b6",memo:"",wish:"",code:"",disp:"",desc:"",pdesc:{},char:"",curId:null,dirty:false,cw:"390",bg:"light",pane:"set",otab:"code",vals:{}};
 try{Object.assign(w,JSON.parse(localStorage.getItem(KEY)||"{}"))}catch(e){}
 if(!PLAT[w.plat])w.plat="tp";
 let saveT=0;function save(){clearTimeout(saveT);saveT=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify(w))}catch(e){}},250)}
@@ -313,7 +321,12 @@ function drawSet(){
   $("#moodChips").innerHTML=MOODS.map(v=>`<button type="button" class="chip" data-v="${v}" aria-pressed="${w.mood===v}">${v}</button>`).join("");
   $("#sw").innerHTML=COLS.map(c=>`<button type="button" class="dot" data-c="${c}" style="background:${c}" aria-pressed="${w.col===c}" aria-label="${c}"></button>`).join("")+`<input type="color" id="colP" value="${esc(w.col)}" aria-label="직접 고르기"><input type="text" class="hexin" id="colH" value="${esc(w.col)}" maxlength="9" placeholder="#aaccdd" spellcheck="false" autocomplete="off" aria-label="색상 코드">`;
   $("#memoIn").value=w.memo;$("#wishIn").value=w.wish;
-  bindColor();connText()}
+  bindColor();connText();drawSk()}
+const SK=window.SCRAP_STYLE||null;
+function skV(){const c=SK&&w.dchar?SK.charByKey(w.dchar):null;return SK.parseOOC(w.memo||"",(c&&c.name)||w.char||"캐릭터")}
+function drawSk(){if(!SK)return;$("#skBox").hidden=false;const cs=SK.charSelect(w.dchar);$("#skChar").innerHTML=cs?cs.replace('class="sk-char"','class="in sk-char" style="margin-bottom:8px"'):"";$("#skSt").innerHTML=SK.styleRow(skV(),w.dpal,w.dsty);$("#skPal").innerHTML=SK.palRow(w.dpal);const hp=!!(w.dpal&&SK.palById(w.dpal));$("#colLab").hidden=hp;$("#sw").hidden=hp;requestAnimationFrame(()=>SK.reveal($("#skBox")))}
+$("#skBox").addEventListener("click",e=>{const a=e.target.closest("[data-skst]"),b=e.target.closest("[data-skpal]");if(a){w.dsty=a.dataset.skst;save();drawSk()}else if(b){w.dpal=b.dataset.skpal;save();drawSk()}});
+$("#skBox").addEventListener("change",e=>{const t=e.target.closest("[data-skchar]");if(!t)return;w.dchar=t.value;const c=SK.charByKey(t.value);if(c){w.dsty=c.sty||"";w.dpal=c.pal||"";if(!w.char)w.char=c.name;toast(`‘${c.name}’의 스타일을 불러왔어요`)}save();drawSk()});
 $("#modeSeg").onclick=e=>{const b=e.target.closest("[data-v]");if(!b||b.dataset.v===w.mode)return;const P=PLAT[w.plat];
   if(P.f&&!P.f.includes(b.dataset.v))toast(`${P.n}는 ${b.dataset.v==="jsx"?"JSX":"HTML"} 지원이 확인되지 않았어요`);
   if(w.code.trim()&&w.dirty){if(!confirm("형식을 바꾸면 지금 코드는 미리보기에 맞지 않아요. 바꿀까요? (보관함에 저장하지 않은 코드는 그대로 남아 있어요)"))return}
@@ -325,7 +338,7 @@ function addItem(){const v=$("#itemIn").value.trim().slice(0,20);if(!v)return;if
 $("#itemOk").onclick=addItem;$("#itemIn").onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();addItem()}if(e.key==="Escape")$("#itemAdd").hidden=true};
 $("#motionChips").onclick=e=>{const b=e.target.closest("[data-v]");if(!b)return;w.motion=b.dataset.v;save();$$("#motionChips [data-v]").forEach(x=>x.setAttribute("aria-pressed",x===b))};
 $("#moodChips").onclick=e=>{const b=e.target.closest("[data-v]");if(!b)return;w.mood=b.dataset.v;save();$$("#moodChips [data-v]").forEach(x=>x.setAttribute("aria-pressed",x===b))};
-$("#memoIn").oninput=e=>{w.memo=e.target.value;save()};$("#wishIn").oninput=e=>{w.wish=e.target.value;save()};
+let skT=0;$("#memoIn").oninput=e=>{w.memo=e.target.value;save();clearTimeout(skT);skT=setTimeout(()=>{if(SK)$("#skSt").innerHTML=SK.styleRow(skV(),w.dpal,w.dsty)},400)};$("#wishIn").oninput=e=>{w.wish=e.target.value;save()};
 const hexNorm=v=>{v=String(v||"").trim().toLowerCase();if(v&&v[0]!=="#")v="#"+v;if(/^#[0-9a-f]{3}$/.test(v))v="#"+v.slice(1).split("").map(c=>c+c).join("");return /^#[0-9a-f]{6}$/.test(v)?v:null};
 function setCol(c){w.col=c;save();$("#colP").value=c;if(document.activeElement!==$("#colH")){$("#colH").value=c;$("#colH").classList.remove("bad")}$$("#sw .dot").forEach(d=>d.setAttribute("aria-pressed",d.dataset.c===c))}
 function bindColor(){$("#sw").onclick=e=>{const d=e.target.closest(".dot");if(d)setCol(d.dataset.c)};$("#colP").oninput=e=>setCol(e.target.value);
@@ -603,8 +616,7 @@ function aiPrompt(){const P=PLAT[w.plat];const items=w.items.length?w.items.join
 - 보여 줄 항목: ${items}
 - 움직임: ${mo?mo[1]:"없음"}
 - 분위기: ${mood}
-- 포인트 색: ${w.col}
-${w.memo.trim()?`- 캐릭터·세계관: ${w.memo.trim()}\n`:""}${w.wish.trim()?`- 더 바라는 점: ${w.wish.trim()}\n`:""}- 폭은 부모에 꽉 차게(최대 640px), 휴대폰 폭 390px에서도 잘 보이게. 글씨는 13~15px 정도`;
+${SK&&w.dpal&&SK.palById(w.dpal)?"":`- 포인트 색: ${w.col}\n`}${SK?SK.promptLines(w.dsty,w.dpal).map(x=>x+"\n").join(""):""}${w.memo.trim()?`- 캐릭터·세계관: ${w.memo.trim()}\n`:""}${w.wish.trim()?`- 더 바라는 점: ${w.wish.trim()}\n`:""}- 폭은 부모에 꽉 차게(최대 640px), 휴대폰 폭 390px에서도 잘 보이게. 글씨는 13~15px 정도`;
   if(w.mode==="jsx")return `${P.n} 채팅 화면에 들어갈 JSX 컴포넌트(상태창 같은 위젯)를 만들어 줘.
 ${common}
 
