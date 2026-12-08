@@ -13,6 +13,7 @@ function lay(){var l="auto";try{l=localStorage.getItem("excerpt-layout")||"auto"
 <meta name="theme-color" content="#ffffff">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <script src="../kit/style-kit.js"></script>
+<script src="../kit/archive-kit.js"></script>
 <style>
 /* Layout: 스크랩 app bar; PC = 작업대 3단 (설정 | 미리보기 | 코드·넣을 정보), 좁은 PC는 미리보기 아래로 코드가 내려감; 모바일 = 아래 탭 3개(설정/미리보기/코드·넣기). 📚 보관함은 PC 오른쪽 패널, 모바일 아래에서 올라오는 창. 같은 zinc 토큰. */
 :root{--page:#f7f7f8;--card:#ffffff;--ink:#18181b;--sub:#71717a;--faint:#a1a1aa;--line:#ececee;--line2:#e2e2e5;--soft:#f4f4f5;--code:#fbfbfc;--ok:#16a34a;--bad:#dc2626;--warn:#b45309;color-scheme:light}
@@ -170,6 +171,8 @@ html.L-mo .svc{display:none}
 html.L-mo .lg{display:none}
 html.L-mo #code{height:52vh}
 /* 모달 · 토스트 */
+#arcTh .ak-row{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));overflow:visible;max-height:min(52vh,460px);overflow-y:auto;padding:2px}#arcTh .ak-th{width:auto}
+.wdes{margin-top:12px;border:1px solid var(--line,#e4e4e7);border-radius:12px;padding:10px 12px}.wdes>summary{cursor:pointer;font-weight:700;font-size:13px}.wdes>summary small{font-weight:400;opacity:.7}.wdes[open]>summary{margin-bottom:8px}
 .ov{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;padding:16px}
 .ov.on{display:flex}
 .mbox{background:var(--card);border-radius:18px;padding:18px;width:min(520px,100%);max-height:calc(100vh - 32px);overflow:auto;display:flex;flex-direction:column;gap:10px;box-shadow:0 20px 50px rgba(0,0,0,.3)}
@@ -186,7 +189,7 @@ html.L-mo #code{height:52vh}
 <body>
 <header class="appbar"><div class="top-in">
   <a class="logo" href="../" aria-label="스크랩 첫 화면"><i></i><span>스크랩</span></a>
-  <nav class="svc" aria-label="서비스"><a href="../excerpt.html">발췌</a><a href="../persona/">프롬 서랍</a><a href="../html/">HTML</a><a class="on" href="./" aria-current="page">위젯</a></nav>
+  <nav class="svc" aria-label="서비스"><a href="../excerpt.html">발췌</a><a href="../persona/">프롬 서랍</a><a href="../html/">HTML</a><a class="on" href="./" aria-current="page">위젯</a><a href="../archive/">아카이브</a></nav>
   <span class="sp"></span>
   <button class="ib" id="libBtn" type="button" aria-label="보관함 열기">📚<span class="lg">&nbsp;보관함</span><span class="n" id="libN">0</span></button>
   <button class="ib" id="layBtn" type="button" title="PC / 모바일 화면 바꾸기" aria-label="PC / 모바일 화면 바꾸기"></button>
@@ -196,7 +199,7 @@ html.L-mo #code{height:52vh}
 <div class="work" id="work" data-pane="set">
   <!-- ① 설정 -->
   <aside class="set" aria-label="무엇을 만들까">
-    <div class="h"><b>⚙ 무엇을 만들까</b><select class="in" id="tplSel" style="width:auto;height:32px;font-size:12px" aria-label="예시로 시작"><option value="">예시로 시작…</option><option value="status">📊 상태창</option><option value="choice">🔀 추천 선택지</option><option value="msg">💬 메신저</option></select></div>
+    <div class="h"><b>⚙ 무엇을 만들까</b><select class="in" id="tplSel" style="width:auto;height:32px;font-size:12px" aria-label="예시로 시작"><option value="">예시로 시작…</option><option value="status">📊 상태창</option><option value="choice">🔀 추천 선택지</option><option value="msg">💬 메신저</option></select><button class="ib" id="arcIn" type="button" style="flex:none;height:32px;font-size:12px;padding:0 10px" hidden>🗂 아카이브</button></div>
     <label class="flab">형식</label>
     <div class="seg" id="modeSeg" role="group" aria-label="형식"><button type="button" data-v="jsx">⚛️ JSX 컴포넌트</button><button type="button" data-v="html">🧱 HTML 위젯</button></div>
     <label class="flab">플랫폼 <small>· 규칙 검사 기준</small></label>
@@ -211,15 +214,15 @@ html.L-mo #code{height:52vh}
     <div class="chips" id="motionChips"></div>
     <label class="flab">분위기</label>
     <div class="chips" id="moodChips"></div>
-    <div id="skBox" hidden>
-      <label class="flab">🎨 디자인 스타일 <small>· 캐릭터 이름으로 미리 보여요</small></label>
+    <details class="wdes" id="skBox">
+      <summary>🎨 디자인 참고 <small id="skSum"></small></summary>
       <div id="skChar"></div>
-      <div id="skSt"></div>
-      <label class="flab">팔레트</label>
+      <label class="flab" id="akLab" hidden>아카이브 테마 <small>· 이 느낌으로 새로 만들어요 · ★즐겨찾기·최근 먼저</small></label>
+      <div id="akTh"></div>
+      <label class="flab">색</label>
       <div id="skPal"></div>
-    </div>
-    <label class="flab" id="colLab">포인트 색</label>
-    <div class="sw" id="sw"></div>
+      <div class="sw" id="sw" style="margin-top:8px"></div>
+    </details>
     <label class="flab" for="memoIn">캐릭터·세계관 메모 <small>· 선택</small></label>
     <input class="in" id="memoIn" placeholder="예: 현대 오피스물, 무뚝뚝한 상사 캐릭터">
     <label class="flab" for="wishIn">더 바라는 점 <small>· 선택</small></label>
@@ -301,7 +304,7 @@ const KICON={status:"📊",love:"💗",choice:"🔀",rel:"🕸",msg:"💬",inv:"
 
 /* ---------- 상태 ---------- */
 const KEY="widget-v1",LIBKEY="widget-lib-v1";
-let w={dsty:"",dpal:"",dchar:"",mode:"jsx",plat:"tp",kind:"status",items:["장소","시간","의상","호감도","속마음"],custom:[],motion:"fold",mood:"설렘",col:"#f472b6",memo:"",wish:"",code:"",disp:"",desc:"",pdesc:{},char:"",curId:null,dirty:false,cw:"390",bg:"light",pane:"set",otab:"code",vals:{}};
+let w={dsty:"",dtheme:"",dpal:"",dchar:"",mode:"jsx",plat:"tp",kind:"status",items:["장소","시간","의상","호감도","속마음"],custom:[],motion:"fold",mood:"설렘",col:"#f472b6",memo:"",wish:"",code:"",disp:"",desc:"",pdesc:{},char:"",curId:null,dirty:false,cw:"390",bg:"light",pane:"set",otab:"code",vals:{}};
 try{Object.assign(w,JSON.parse(localStorage.getItem(KEY)||"{}"))}catch(e){}
 if(!PLAT[w.plat])w.plat="tp";
 let saveT=0;function save(){clearTimeout(saveT);saveT=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify(w))}catch(e){}},250)}
@@ -323,10 +326,19 @@ function drawSet(){
   $("#memoIn").value=w.memo;$("#wishIn").value=w.wish;
   bindColor();connText();drawSk()}
 const SK=window.SCRAP_STYLE||null;
+const AK=window.SCRAP_ARCHIVE||null;
 function skV(){const c=SK&&w.dchar?SK.charByKey(w.dchar):null;return SK.parseOOC(w.memo||"",(c&&c.name)||w.char||"캐릭터")}
-function drawSk(){if(!SK)return;$("#skBox").hidden=false;const cs=SK.charSelect(w.dchar);$("#skChar").innerHTML=cs?cs.replace('class="sk-char"','class="in sk-char" style="margin-bottom:8px"'):"";$("#skSt").innerHTML=SK.styleRow(skV(),w.dpal,w.dsty);$("#skPal").innerHTML=SK.palRow(w.dpal);const hp=!!(w.dpal&&SK.palById(w.dpal));$("#colLab").hidden=hp;$("#sw").hidden=hp;requestAnimationFrame(()=>SK.reveal($("#skBox")))}
-$("#skBox").addEventListener("click",e=>{const a=e.target.closest("[data-skst]"),b=e.target.closest("[data-skpal]");if(a){w.dsty=a.dataset.skst;save();drawSk()}else if(b){w.dpal=b.dataset.skpal;save();drawSk()}});
-$("#skBox").addEventListener("change",e=>{const t=e.target.closest("[data-skchar]");if(!t)return;w.dchar=t.value;const c=SK.charByKey(t.value);if(c){w.dsty=c.sty||"";w.dpal=c.pal||"";if(!w.char)w.char=c.name;toast(`‘${c.name}’의 스타일을 불러왔어요`)}save();drawSk()});
+function skPrevS(){const S=AK.defaults();if(SK){const v=skV();S.base.name=v.name;S.base.quote=v.line||S.base.quote;if(v.role&&v.role.trim())S.base.title=v.role.trim()}return S}
+function skSum(){const t=AK&&w.dtheme?AK.themeObj(w.dtheme).n:"";const p=w.dpal==="hex"?w.col:(SK&&w.dpal&&SK.palById(w.dpal)?SK.palById(w.dpal).n:"");return (t||p)?"· "+[t,p].filter(Boolean).join(" · "):"(선택) · 안 고르면 AI가 어울리게"}
+function skPalRow(){return SK.palRow(w.dpal==="hex"?"__x":w.dpal,`<button type="button" class="sk-pal" data-skpal="hex" aria-pressed="${w.dpal==="hex"}"><div class="sk-bar"><i style="background:${esc(w.col)}"></i></div><span>직접 (HEX)</span></button>`).replace("<span>스타일 원래 색</span>","<span>테마 색 · AI에게</span>")}
+function drawSk(){if(w.dpal&&w.dpal!=="hex"&&!(SK&&SK.palById(w.dpal)))w.dpal="";
+  if(SK){const cs=SK.charSelect(w.dchar);$("#skChar").innerHTML=cs?cs.replace('class="sk-char"','class="in sk-char" style="margin-bottom:8px"'):"";$("#skPal").innerHTML=skPalRow()}
+  if(AK){$("#akLab").hidden=false;if($("#skBox").open)$("#akTh").innerHTML=AK.themeRow(w.dtheme,skPrevS())}
+  $("#sw").hidden=!!SK&&w.dpal!=="hex";$("#skSum").textContent=skSum();if(SK)requestAnimationFrame(()=>SK.reveal($("#skBox")))}
+if(w.dtheme||w.dpal==="hex")$("#skBox").open=true;
+$("#skBox").addEventListener("toggle",()=>{if($("#skBox").open)drawSk()});
+$("#skBox").addEventListener("click",e=>{const a=e.target.closest("[data-akth]"),b=e.target.closest("[data-skpal]");if(a){w.dtheme=a.dataset.akth;save();drawSk()}else if(b){w.dpal=b.dataset.skpal;save();drawSk()}});
+$("#skBox").addEventListener("change",e=>{const t=e.target.closest("[data-skchar]");if(!t)return;w.dchar=t.value;const c=SK.charByKey(t.value);if(c){w.dtheme=c.theme||"";w.dpal=c.pal||"";if(!w.char)w.char=c.name;toast(`‘${c.name}’의 디자인을 불러왔어요`)}save();drawSk()});
 $("#modeSeg").onclick=e=>{const b=e.target.closest("[data-v]");if(!b||b.dataset.v===w.mode)return;const P=PLAT[w.plat];
   if(P.f&&!P.f.includes(b.dataset.v))toast(`${P.n}는 ${b.dataset.v==="jsx"?"JSX":"HTML"} 지원이 확인되지 않았어요`);
   if(w.code.trim()&&w.dirty){if(!confirm("형식을 바꾸면 지금 코드는 미리보기에 맞지 않아요. 바꿀까요? (보관함에 저장하지 않은 코드는 그대로 남아 있어요)"))return}
@@ -338,9 +350,9 @@ function addItem(){const v=$("#itemIn").value.trim().slice(0,20);if(!v)return;if
 $("#itemOk").onclick=addItem;$("#itemIn").onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();addItem()}if(e.key==="Escape")$("#itemAdd").hidden=true};
 $("#motionChips").onclick=e=>{const b=e.target.closest("[data-v]");if(!b)return;w.motion=b.dataset.v;save();$$("#motionChips [data-v]").forEach(x=>x.setAttribute("aria-pressed",x===b))};
 $("#moodChips").onclick=e=>{const b=e.target.closest("[data-v]");if(!b)return;w.mood=b.dataset.v;save();$$("#moodChips [data-v]").forEach(x=>x.setAttribute("aria-pressed",x===b))};
-let skT=0;$("#memoIn").oninput=e=>{w.memo=e.target.value;save();clearTimeout(skT);skT=setTimeout(()=>{if(SK)$("#skSt").innerHTML=SK.styleRow(skV(),w.dpal,w.dsty)},400)};$("#wishIn").oninput=e=>{w.wish=e.target.value;save()};
+let skT=0;$("#memoIn").oninput=e=>{w.memo=e.target.value;save();clearTimeout(skT);skT=setTimeout(()=>{if(AK&&$("#skBox").open)$("#akTh").innerHTML=AK.themeRow(w.dtheme,skPrevS())},400)};$("#wishIn").oninput=e=>{w.wish=e.target.value;save()};
 const hexNorm=v=>{v=String(v||"").trim().toLowerCase();if(v&&v[0]!=="#")v="#"+v;if(/^#[0-9a-f]{3}$/.test(v))v="#"+v.slice(1).split("").map(c=>c+c).join("");return /^#[0-9a-f]{6}$/.test(v)?v:null};
-function setCol(c){w.col=c;save();$("#colP").value=c;if(document.activeElement!==$("#colH")){$("#colH").value=c;$("#colH").classList.remove("bad")}$$("#sw .dot").forEach(d=>d.setAttribute("aria-pressed",d.dataset.c===c))}
+function setCol(c){w.col=c;if(w.dpal==="hex"){const sp=$("#skPal");if(sp)sp.innerHTML=skPalRow();$("#skSum").textContent=skSum()}save();$("#colP").value=c;if(document.activeElement!==$("#colH")){$("#colH").value=c;$("#colH").classList.remove("bad")}$$("#sw .dot").forEach(d=>d.setAttribute("aria-pressed",d.dataset.c===c))}
 function bindColor(){$("#sw").onclick=e=>{const d=e.target.closest(".dot");if(d)setCol(d.dataset.c)};$("#colP").oninput=e=>setCol(e.target.value);
   const h=$("#colH");h.onfocus=()=>setTimeout(()=>h.select(),0);h.oninput=()=>{const t=h.value.trim().replace("#","");const v=hexNorm(t);h.classList.toggle("bad",!v&&t.length>=6);if(v&&t.length>=6)setCol(v)};
   h.onblur=()=>{const v=hexNorm(h.value);if(v)setCol(v);h.value=w.col;h.classList.remove("bad")};h.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();h.blur()}}}
@@ -440,6 +452,17 @@ msg:`<div style="border-radius:18px;overflow:hidden;background:#eef2f7;font-size
 const TPL_INFO={status:["캐릭터 상태창","매 답변 맨 끝에 지금 장소·시간·의상·호감도·속마음을 보여 줄 때 호출",{place:"현재 장소",time:"현재 시각",outfit:"캐릭터의 지금 옷차림",love:"호감도 0~100 숫자",thought:"캐릭터의 속마음 한 줄"}],
   choice:["추천 선택지","유저가 고를 만한 다음 행동 3가지를 제안할 때 호출",{title:"선택지 위 질문",a:"선택지 1",b:"선택지 2",c:"선택지 3"}],
   msg:["메신저 화면","캐릭터가 휴대폰 메시지를 보낼 때 호출",{name:"보낸 사람",time:"보낸 시각",msg1:"첫 메시지",msg2:"두 번째 메시지"}]};
+function arcS(){let S=null;try{S=(JSON.parse(localStorage.getItem("archive-v1")||"{}")).S}catch(e){}S=AK.fix(S?JSON.parse(JSON.stringify(S)):null);if(!localStorage.getItem("archive-v1")&&w.char)S.base.name=w.char;return S}
+function arcModal(){if(!AK)return;let S=arcS();if(S.pur==="profile")S.pur="status";
+  const draw=()=>{$("#arcPur").innerHTML=Object.entries(AK.PUR).map(([k,v])=>`<button type="button" class="chip" data-apur="${k}" aria-pressed="${S.pur===k}">${esc(v.n)}</button>`).join("");$("#arcTh").innerHTML=AK.themeRow("",S,{limit:60}).replace(/<button type="button" class="ak-th ak-none"[\s\S]*?<\/button>/,"")};
+  modal(`<b class="t">🗂 아카이브 디자인 가져오기</b><div style="font-size:12.5px;opacity:.75;line-height:1.5">디자인 아카이브에 적어 둔 내용으로 HTML 위젯을 만들어요. 값은 AI가 바꿔 쓸 <b>[칸]</b>으로 바뀌어요.</div><div class="chips" id="arcPur"></div><div id="arcTh"></div><div class="row"><a class="ib" href="../archive/" style="text-decoration:none;display:inline-flex;align-items:center;justify-content:center">아카이브에서 내용 고치기 ↗</a><button class="ib" type="button" data-close>닫기</button></div>`,()=>{draw();
+    $("#mbox").onclick=e=>{const p=e.target.closest("[data-apur]"),t=e.target.closest("[data-akth]");if(p){S.pur=p.dataset.apur;draw();return}
+      if(t&&t.dataset.akth){if(w.dirty&&w.code.trim()&&!confirm("지금 코드 대신 아카이브 디자인을 넣을까요? (저장하지 않은 코드는 사라져요)"))return;
+        const id=t.dataset.akth,th=AK.themeObj(id),code=AK.widgetHtml(id,null,S);
+        if(w.mode!=="html"){w.mode="html";if(w.motion==="send")w.motion="pick";buildFrame()}
+        w.kind={status:"status",relation:"rel"}[S.pur]||"free";w.items=[...kindOf()[2]];w.curId=null;w.disp=`${S.base.name} ${AK.PUR[S.pur].n.replace(/^\S+\s/,"")} · ${th.n}`;w.desc="";w.pdesc={};w.vals={};
+        $("#mbox").onclick=null;closeModal();setCode(code,`‘${th.n}’ 디자인을 넣었어요 · [칸] 값을 바꿔 보세요`);w.dirty=false;drawSet()}}})}
+if(AK){$("#arcIn").hidden=false;$("#arcIn").onclick=arcModal}
 $("#tplSel").onchange=e=>{const k=e.target.value;e.target.value="";if(!k)return;
   if(w.dirty&&w.code.trim()&&!confirm("지금 코드 대신 예시를 넣을까요? (저장하지 않은 코드는 사라져요)"))return;
   const c=TPL[w.mode][k].split("#f472b6").join(w.col);const inf=TPL_INFO[k];
@@ -616,7 +639,7 @@ function aiPrompt(){const P=PLAT[w.plat];const items=w.items.length?w.items.join
 - 보여 줄 항목: ${items}
 - 움직임: ${mo?mo[1]:"없음"}
 - 분위기: ${mood}
-${SK&&w.dpal&&SK.palById(w.dpal)?"":`- 포인트 색: ${w.col}\n`}${SK?SK.promptLines(w.dsty,w.dpal).map(x=>x+"\n").join(""):""}${w.memo.trim()?`- 캐릭터·세계관: ${w.memo.trim()}\n`:""}${w.wish.trim()?`- 더 바라는 점: ${w.wish.trim()}\n`:""}- 폭은 부모에 꽉 차게(최대 640px), 휴대폰 폭 390px에서도 잘 보이게. 글씨는 13~15px 정도`;
+${w.dpal==="hex"||!SK?`- 포인트 색: ${w.col} (나머지 색은 이 색에 어울리게 골라 줘)\n`:""}${AK&&w.dtheme?`- 디자인 참고: ${AK.themePrompt(w.dtheme)}\n`:""}${SK&&w.dpal&&SK.palById(w.dpal)?SK.promptLines("",w.dpal).map(x=>x+"\n").join(""):""}${w.memo.trim()?`- 캐릭터·세계관: ${w.memo.trim()}\n`:""}${w.wish.trim()?`- 더 바라는 점: ${w.wish.trim()}\n`:""}- 폭은 부모에 꽉 차게(최대 640px), 휴대폰 폭 390px에서도 잘 보이게. 글씨는 13~15px 정도`;
   if(w.mode==="jsx")return `${P.n} 채팅 화면에 들어갈 JSX 컴포넌트(상태창 같은 위젯)를 만들어 줘.
 ${common}
 
