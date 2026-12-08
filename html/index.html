@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>(function(){var d=document.documentElement;function ap(){var u="system";try{u=localStorage.getItem("excerpt-ui")||"system"}catch(e){}var dk=u==="dark"||(u==="system"&&!!(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches));d.classList.toggle("ui-dark",dk)}window.__applyUI=ap;ap();try{matchMedia("(prefers-color-scheme: dark)").addEventListener("change",ap)}catch(e){}
+function lay(){var l="auto";try{l=localStorage.getItem("excerpt-layout")||"auto"}catch(e){}var mo=l==="mo"||(l!=="pc"&&innerWidth<820);d.classList.toggle("L-mo",mo);d.classList.toggle("L-pc",!mo)}window.__lay=lay;lay();addEventListener("resize",lay)})();</script>
+<title>HTML 미리보기 · 스크랩</title>
+<link rel="icon" type="image/svg+xml" href="../icon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<meta name="theme-color" content="#ffffff">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* Layout: 스크랩 app bar; PC = code editor column (left) + large preview stage with device frame (right) and a save bar under the preview; 모바일 = one pane at a time switched by a bottom tab (코드 / 미리보기) with the save bar above it. Same zinc tokens as 발췌 · 페르소나 서랍. */
+:root{--page:#f7f7f8;--card:#ffffff;--ink:#18181b;--sub:#71717a;--faint:#a1a1aa;--line:#ececee;--line2:#e2e2e5;--soft:#f4f4f5;--code:#fbfbfc;color-scheme:light}
+html.ui-dark{--page:#0f1012;--card:#18191c;--ink:#ececf1;--sub:#a3a3ad;--faint:#6e6e78;--line:#26272c;--line2:#35363d;--soft:#232428;--code:#141518;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:var(--page);color:var(--ink);font-family:'Noto Sans KR',system-ui,sans-serif;font-size:15px;-webkit-text-size-adjust:100%}
+body{display:flex;flex-direction:column;overflow:hidden}
+button,input,select,textarea{font-family:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.appbar{flex:none;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);z-index:5}
+html.ui-dark .appbar{background:rgba(15,16,18,.9)}
+.top-in{display:flex;align-items:center;gap:8px;padding:10px 16px}
+.logo{font-weight:700;font-size:16px;letter-spacing:-.4px;display:flex;align-items:center;gap:8px;color:var(--ink);text-decoration:none}
+.logo i{width:22px;height:22px;border-radius:7px;background:var(--ink);display:inline-block;position:relative}
+.logo i::after{content:'';position:absolute;left:5px;right:5px;top:7px;height:2px;background:var(--card);box-shadow:0 4px 0 var(--card)}
+.svc{display:flex;gap:4px;margin-left:6px}
+.svc a{font-size:13px;color:var(--sub);text-decoration:none;padding:6px 10px;border-radius:9px;white-space:nowrap}
+.svc a:hover{background:var(--soft);color:var(--ink)}
+.svc a.on{color:var(--ink);font-weight:700;background:var(--soft)}
+.sp{flex:1}
+.ib{height:36px;min-width:36px;padding:0 11px;border-radius:10px;border:1px solid var(--line2);background:var(--card);font-size:13px;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap}
+.ib:hover{border-color:var(--ink)}
+.ib.dk{background:var(--ink);color:var(--card);border-color:var(--ink);font-weight:700}
+.ib svg{width:16px;height:16px}
+.work{flex:1;min-height:0;display:grid;grid-template-columns:minmax(320px,38%) 1fr}
+/* editor */
+.ed{display:flex;flex-direction:column;min-height:0;border-right:1px solid var(--line);background:var(--card)}
+.edbar{flex:none;display:flex;gap:6px;flex-wrap:wrap;padding:10px 12px;border-bottom:1px solid var(--line);align-items:center}
+.edbar b{font-size:14px;margin-right:auto}
+.chip{height:32px;padding:0 11px;border-radius:999px;border:1px solid var(--line2);background:var(--card);font-size:12.5px;white-space:nowrap}
+.chip:hover{border-color:var(--ink)}
+.codewrap{flex:1;min-height:0;position:relative}
+#code{position:absolute;inset:0;width:100%;height:100%;border:0;resize:none;padding:14px 16px;background:var(--code);color:var(--ink);font:13px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,'Noto Sans KR',monospace;tab-size:2;outline:none;white-space:pre;overflow:auto}
+#code::placeholder{color:var(--faint);white-space:pre-wrap}
+.drop{position:absolute;inset:10px;border:2px dashed var(--ink);border-radius:14px;background:color-mix(in srgb,var(--card) 85%,transparent);display:grid;place-items:center;font-weight:700;pointer-events:none}
+.edfoot{flex:none;display:flex;justify-content:space-between;gap:8px;padding:7px 14px;border-top:1px solid var(--line);font-size:12px;color:var(--faint)}
+/* preview */
+.pv{display:flex;flex-direction:column;min-height:0}
+.pvbar{flex:none;display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--card)}
+.seg{display:flex;background:var(--soft);border-radius:10px;padding:3px;gap:2px}
+.seg button{border:0;background:transparent;padding:6px 10px;border-radius:8px;font-size:12.5px;color:var(--sub);white-space:nowrap}
+.seg button[aria-pressed="true"]{background:var(--card);color:var(--ink);font-weight:700;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+html.ui-dark .seg button[aria-pressed="true"]{background:#2d2e34;box-shadow:none}
+.sz{display:flex;align-items:center;gap:4px;font-size:12px;color:var(--sub)}
+.sz input{width:64px;height:30px;border:1px solid var(--line2);border-radius:8px;background:var(--card);padding:0 6px;font-size:12.5px;text-align:center;font-variant-numeric:tabular-nums}
+.zoom{font-size:12px;color:var(--faint);font-variant-numeric:tabular-nums;margin-left:auto}
+.stage{flex:1;min-height:0;overflow:auto;display:flex;justify-content:center;align-items:flex-start;padding:24px;background:radial-gradient(circle,var(--line2) 1px,transparent 1.3px) 0 0/16px 16px}
+.frame{flex:none;position:relative;background:#fff;border-radius:10px;box-shadow:0 0 0 1px var(--line2),0 12px 34px rgba(0,0,0,.12);overflow:hidden}
+.frame iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0;background:#fff}
+.empty{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:#71717a;font-size:13.5px;line-height:1.7;padding:20px;background:#fff}
+.savebar{flex:none;display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:10px 14px;border-top:1px solid var(--line);background:var(--card)}
+.sopt{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+#soptBtn{display:none}
+html.L-mo #soptBtn{display:inline-flex}
+html.L-mo .savebar .sopt{display:none;order:9;flex-basis:100%;padding-top:4px}
+html.L-mo .savebar.open .sopt{display:flex}
+html.L-mo .savebar .ib{flex:1}
+html.L-mo .savebar .sp{display:none}
+.savebar .lab{font-size:12px;color:var(--sub);font-weight:700}
+.savebar .sp{flex:1}
+.chk{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--sub);cursor:pointer;white-space:nowrap}
+.chk input{width:16px;height:16px;accent-color:var(--ink)}
+/* mobile */
+.mtabs{display:none}
+html.L-mo .work{grid-template-columns:1fr}
+html.L-mo .ed{border-right:0}
+html.L-mo .work[data-pane="code"] .pv{display:none}
+html.L-mo .work[data-pane="view"] .ed{display:none}
+html.L-mo .mtabs{display:flex;flex:none;border-top:1px solid var(--line);background:var(--card);padding:4px 6px calc(4px + env(safe-area-inset-bottom))}
+.mtabs button{flex:1;border:0;background:none;border-radius:12px;padding:8px 4px;font-size:12.5px;color:var(--sub);display:flex;flex-direction:column;align-items:center;gap:2px}
+.mtabs button svg{width:20px;height:20px}
+.mtabs button[aria-pressed="true"]{background:var(--soft);color:var(--ink);font-weight:700}
+html.L-mo .svc{display:none}
+html.L-mo .stage{padding:14px}
+html.L-mo .pvbar,html.L-mo .savebar{padding:8px 10px;gap:6px}
+html.L-mo .zoom{display:none}
+html.L-mo #code{font-size:12.5px}
+/* modal & toast */
+.ov{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;padding:16px}
+.ov.on{display:flex}
+.mbox{background:var(--card);border-radius:18px;padding:18px;width:min(560px,100%);max-height:calc(100vh - 32px);overflow:auto;display:flex;flex-direction:column;gap:12px;box-shadow:0 20px 50px rgba(0,0,0,.3)}
+.mbox b{font-size:16px}
+.mbox .hint{margin:0;font-size:12.5px;color:var(--sub);line-height:1.6}
+.res{max-height:56vh;overflow:auto;border:1px solid var(--line);border-radius:12px;background:repeating-conic-gradient(var(--soft) 0 25%,var(--card) 0 50%) 0 0/16px 16px;text-align:center}
+.res img{max-width:100%;display:block;margin:0 auto}
+.btns{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);z-index:70;background:var(--ink);color:var(--card);font-size:13px;padding:9px 16px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .2s;max-width:calc(100vw - 32px);text-align:center}
+.toast.on{opacity:1}
+.L-mo .toast{bottom:150px}
+.busy{position:fixed;inset:0;z-index:60;display:none;place-items:center;background:rgba(0,0,0,.25)}
+.busy.on{display:grid}
+.busy span{background:var(--card);border-radius:14px;padding:14px 20px;font-size:14px;font-weight:700;box-shadow:0 10px 30px rgba(0,0,0,.2)}
+</style>
+</head>
+<body>
+<header class="appbar"><div class="top-in">
+  <a class="logo" href="../" aria-label="스크랩 첫 화면"><i></i><span>스크랩</span></a>
+  <nav class="svc" aria-label="서비스"><a href="../excerpt.html">발췌</a><a href="../persona/">페르소나</a><a class="on" href="./" aria-current="page">HTML</a></nav>
+  <span class="sp"></span>
+  <button class="ib" id="layBtn" type="button" title="PC / 모바일 화면 바꾸기" aria-label="PC / 모바일 화면 바꾸기"></button>
+  <button class="ib" id="themeBtn" type="button" title="화면 모드" aria-label="화면 모드 바꾸기"></button>
+</div></header>
+
+<div class="work" id="work" data-pane="code">
+  <section class="ed" aria-label="HTML 코드">
+    <div class="edbar">
+      <b>HTML 코드</b>
+      <button class="chip" id="openBtn" type="button">📂 파일 열기</button>
+      <button class="chip" id="pasteBtn" type="button">📋 붙여넣기</button>
+      <button class="chip" id="sampleBtn" type="button">예시</button>
+      <button class="chip" id="clearBtn" type="button">지우기</button>
+      <input type="file" id="fileIn" accept=".html,.htm,text/html,.svg,.txt" hidden>
+    </div>
+    <div class="codewrap">
+      <textarea id="code" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="여기에 HTML을 붙여넣거나, .html 파일을 끌어다 놓으세요.&#10;&#10;고치면 오른쪽 미리보기에 바로 보이고, 아래에서 HTML 파일이나 이미지로 저장할 수 있어요.&#10;&#10;(쓰던 코드는 이 브라우저에 자동으로 저장돼요)"></textarea>
+      <div class="drop" id="drop" hidden>여기에 놓으면 열려요</div>
+    </div>
+    <div class="edfoot"><span id="stat">0줄 · 0자</span><span id="saved"></span></div>
+  </section>
+
+  <section class="pv" aria-label="미리보기">
+    <div class="pvbar">
+      <div class="seg" id="devSeg" role="group" aria-label="미리보기 크기">
+        <button type="button" data-dev="mo">📱 모바일</button><button type="button" data-dev="tab">태블릿</button><button type="button" data-dev="pc">💻 PC</button><button type="button" data-dev="custom">직접</button>
+      </div>
+      <div class="sz" id="szBox"><input id="wIn" type="number" min="200" max="3000" inputmode="numeric" aria-label="가로(px)"><span>×</span><input id="hIn" type="number" min="200" max="6000" inputmode="numeric" aria-label="세로(px)"></div>
+      <button class="chip" id="reloadBtn" type="button" title="미리보기 다시 그리기">↻ 새로 그리기</button>
+      <span class="zoom" id="zoomTx"></span>
+    </div>
+    <div class="stage" id="stage">
+      <div class="frame" id="frame"><iframe id="pv" title="HTML 미리보기" sandbox="allow-scripts allow-popups allow-forms allow-modals"></iframe><div class="empty" id="empty">HTML을 넣으면 여기에 보여요.<br>왼쪽에 붙여넣거나 ‘예시’를 눌러 보세요.</div></div>
+    </div>
+    <div class="savebar">
+      <button class="ib" id="soptBtn" type="button" aria-expanded="false">⚙ 저장 설정</button>
+      <div class="sopt"><span class="lab">이미지</span>
+      <div class="seg" id="rangeSeg" role="group" aria-label="저장 범위"><button type="button" data-v="full">전체 길이</button><button type="button" data-v="view">보이는 화면</button></div>
+      <div class="seg" id="scaleSeg" role="group" aria-label="배율"><button type="button" data-v="1">1배</button><button type="button" data-v="2">2배</button><button type="button" data-v="3">3배</button></div>
+      <div class="seg" id="fmtSeg" role="group" aria-label="이미지 형식"><button type="button" data-v="png">PNG</button><button type="button" data-v="jpg">JPG</button></div>
+      <label class="chk"><input type="checkbox" id="transIn">배경 투명</label></div>
+      <span class="sp"></span>
+      <button class="ib" id="htmlSave" type="button">HTML 파일 저장</button>
+      <button class="ib dk" id="imgSave" type="button">이미지 저장</button>
+    </div>
+  </section>
+</div>
+<nav class="mtabs" id="mtabs" aria-label="화면 바꾸기">
+  <button type="button" data-pane="code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg>코드</button>
+  <button type="button" data-pane="view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8"/></svg>미리보기</button>
+</nav>
+
+<div class="ov" id="ov" role="dialog" aria-modal="true"><div class="mbox" id="mbox"></div></div>
+<div class="busy" id="busy"><span id="busyTx">이미지를 만드는 중…</span></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const root=document.documentElement;
+try{localStorage.setItem("scrap-last","html")}catch(e){}
+const H2C="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js";
+const DEV={mo:[390,844],tab:[768,1024],pc:[1280,800]};
+const KEY="html-viewer-v1";
+let st={code:"",dev:"mo",w:390,h:844,range:"full",scale:2,fmt:"png",trans:false,pane:"code"};
+try{Object.assign(st,JSON.parse(localStorage.getItem(KEY)||"{}"))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st));$("#saved").textContent="자동 저장됨"}catch(e){$("#saved").textContent="저장 공간이 부족해 자동 저장을 못 했어요"}};
+let tT=0;const toast=m=>{const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(tT);tT=setTimeout(()=>t.classList.remove("on"),2400)};
+const modal=(html,after)=>{$("#mbox").innerHTML=html;$("#ov").classList.add("on");after&&after()};
+const closeModal=()=>{$("#ov").classList.remove("on");$("#mbox").innerHTML=""};
+$("#ov").addEventListener("click",e=>{if(e.target.id==="ov"||e.target.closest("[data-close]"))closeModal()});
+addEventListener("keydown",e=>{if(e.key==="Escape"&&$("#ov").classList.contains("on"))closeModal()});
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+/* ---------- 미리보기: 별도 공간(sandbox)에서 그리기 · 이 사이트의 저장 데이터에는 접근 못 해요 ---------- */
+const BRIDGE=`<script data-scrap-bridge>(function(){var P=parent;function sz(){try{var d=document.documentElement,b=document.body;P.postMessage({scrap:"size",w:Math.max(d.scrollWidth,b?b.scrollWidth:0),h:Math.max(d.scrollHeight,b?b.scrollHeight:0)},"*")}catch(e){}}
+addEventListener("load",function(){sz();setTimeout(sz,400);setTimeout(sz,1500)});try{new ResizeObserver(sz).observe(document.documentElement)}catch(e){}
+addEventListener("message",function(ev){var m=ev.data||{};if(m.scrap!=="shot")return;function go(){var d=document.documentElement;var full=m.range==="full";var W=full?Math.max(d.scrollWidth,innerWidth):innerWidth,H=full?Math.max(d.scrollHeight,document.body?document.body.scrollHeight:0,innerHeight):innerHeight;
+ var bg=m.trans?null:(getComputedStyle(document.body||d).backgroundColor||"");if(!m.trans&&(/rgba\\(0, 0, 0, 0\\)|transparent/.test(bg)||!bg)){var b2=getComputedStyle(d).backgroundColor;bg=/rgba\\(0, 0, 0, 0\\)|transparent/.test(b2)?"#ffffff":b2}
+ var o={scale:m.scale,useCORS:true,allowTaint:false,backgroundColor:bg,logging:false,width:W,height:H,windowWidth:innerWidth,windowHeight:full?H:innerHeight};if(!full){o.x=scrollX;o.y=scrollY;o.scrollX=0;o.scrollY=0}else{o.x=0;o.y=0;o.scrollX=0;o.scrollY=0}
+ html2canvas(full?d:d,o).then(function(c){var url;try{url=m.fmt==="jpg"?c.toDataURL("image/jpeg",.92):c.toDataURL("image/png")}catch(e){P.postMessage({scrap:"shotErr",msg:"taint"},"*");return}P.postMessage({scrap:"shotOk",url:url,w:c.width,h:c.height},"*")}).catch(function(e){P.postMessage({scrap:"shotErr",msg:String(e&&e.message||e)},"*")})}
+ if(window.html2canvas)return go();var s=document.createElement("script");s.src="${H2C}";s.onload=go;s.onerror=function(){P.postMessage({scrap:"shotErr",msg:"lib"},"*")};document.head.appendChild(s)})})();<\/script>`;
+function withBridge(code){if(/<\/body\s*>/i.test(code))return code.replace(/<\/body\s*>(?![\s\S]*<\/body\s*>)/i,BRIDGE+"</body>");if(/<\/html\s*>/i.test(code))return code.replace(/<\/html\s*>(?![\s\S]*<\/html\s*>)/i,BRIDGE+"</html>");return code+BRIDGE}
+let renderT=0;
+function render(){const code=st.code||"";$("#empty").hidden=!!code.trim();$("#pv").srcdoc=code.trim()?withBridge(code):"<!DOCTYPE html><html><body></body></html>";}
+function renderSoon(){clearTimeout(renderT);renderT=setTimeout(render,350)}
+/* 크기 · 화면에 맞게 줄이기 */
+let contentH=0;
+function fit(){const w=st.w,h=st.h,stage=$("#stage");const pad=root.classList.contains("L-mo")?28:48;const avail=Math.max(160,stage.clientWidth-pad);const k=Math.min(1,avail/w);
+  const f=$("#frame"),ifr=$("#pv");ifr.style.width=w+"px";ifr.style.height=h+"px";ifr.style.transform=`scale(${k})`;f.style.width=Math.round(w*k)+"px";f.style.height=Math.round(h*k)+"px";
+  $("#zoomTx").textContent=`${w} × ${h}px · ${Math.round(k*100)}%${contentH>h+2?` · 전체 길이 ${contentH}px`:""}`;$("#wIn").value=w;$("#hIn").value=h}
+try{new ResizeObserver(fit).observe($("#stage"))}catch(e){addEventListener("resize",fit)}
+addEventListener("message",e=>{if(e.source!==$("#pv").contentWindow)return;const m=e.data||{};
+  if(m.scrap==="size"){contentH=Math.round(m.h||0);fit()}
+  else if(m.scrap==="shotOk"){busy(false);showResult(m.url,m.w,m.h)}
+  else if(m.scrap==="shotErr"){busy(false);toast(m.msg==="taint"?"다른 사이트의 그림이 섞여 있어서 이미지로 저장할 수 없어요":m.msg==="lib"?"이미지 저장 도구를 불러오지 못했어요 · 인터넷 연결을 확인해 주세요":"이미지를 만들지 못했어요")}});
+
+/* ---------- 코드 입력 ---------- */
+const code=$("#code");code.value=st.code||"";
+function stat(){const v=code.value;$("#stat").textContent=`${v?v.split("\n").length:0}줄 · ${v.length.toLocaleString()}자`}
+code.addEventListener("input",()=>{st.code=code.value;stat();save();renderSoon()});
+code.addEventListener("keydown",e=>{if(e.key==="Tab"&&!e.shiftKey&&!e.metaKey&&!e.ctrlKey){e.preventDefault();const a=code.selectionStart,b=code.selectionEnd;code.setRangeText("  ",a,b,"end");code.dispatchEvent(new Event("input"))}});
+function setCode(v,msg){code.value=v;st.code=v;stat();save();render();if(msg)toast(msg);if(root.classList.contains("L-mo")&&v.trim())setPane("view")}
+function readFile(f){if(!f)return;if(f.size>8*1024*1024){toast("8MB보다 큰 파일은 열 수 없어요");return}const r=new FileReader();r.onload=()=>setCode(String(r.result||""),`‘${f.name}’을(를) 열었어요`);r.readAsText(f)}
+$("#openBtn").onclick=()=>$("#fileIn").click();
+$("#fileIn").onchange=e=>{readFile(e.target.files[0]);e.target.value=""};
+$("#pasteBtn").onclick=async()=>{try{const t=await navigator.clipboard.readText();if(!t.trim()){toast("클립보드가 비어 있어요");return}setCode(t,"붙여넣었어요")}catch(e){code.focus();toast("코드 칸을 길게 눌러(또는 Ctrl+V) 붙여넣어 주세요")}};
+$("#clearBtn").onclick=()=>{if(!code.value.trim())return;modal(`<b>코드를 지울까요?</b><p class="hint">지운 뒤에도 바로 ‘되돌리기’로 살릴 수 있어요.</p><div class="btns"><button class="ib" data-close>취소</button><button class="ib dk" id="clrGo">지우기</button></div>`,()=>{$("#clrGo").onclick=()=>{const old=code.value;closeModal();setCode("");undoBar(old)}})};
+let undoT=0;function undoBar(old){const t=$("#toast");t.innerHTML=`지웠어요 · <u style="cursor:pointer;pointer-events:auto" id="undoGo">되돌리기</u>`;t.classList.add("on");t.style.pointerEvents="auto";clearTimeout(tT);clearTimeout(undoT);
+  $("#undoGo").onclick=()=>{setCode(old,"되돌렸어요");t.style.pointerEvents=""};undoT=setTimeout(()=>{t.classList.remove("on");t.style.pointerEvents=""},6000)}
+const SAMPLE=`<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>예시 카드</title>
+<style>
+  body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f4efe8;font-family:'Noto Sans KR',sans-serif}
+  .card{width:300px;background:#fff;border-radius:20px;padding:24px;box-shadow:0 12px 30px rgba(0,0,0,.08)}
+  .card h1{margin:0 0 6px;font-size:22px}
+  .card p{margin:0;color:#6b6b6b;line-height:1.7}
+  .tag{display:inline-block;margin-top:14px;background:#18181b;color:#fff;border-radius:999px;padding:4px 12px;font-size:12px}
+</style>
+</head>
+<body>
+  <div class="card">
+    <h1>우석</h1>
+    <p>창밖을 보다가 천천히 돌아본다.<br>“이제 와?”</p>
+    <span class="tag">ROFAN AI</span>
+  </div>
+</body>
+</html>`;
+$("#sampleBtn").onclick=()=>{if(code.value.trim()&&code.value!==SAMPLE){modal(`<b>예시로 바꿀까요?</b><p class="hint">지금 코드는 지워져요.</p><div class="btns"><button class="ib" data-close>취소</button><button class="ib dk" id="smpGo">예시 넣기</button></div>`,()=>{$("#smpGo").onclick=()=>{closeModal();setCode(SAMPLE,"예시를 넣었어요")}});return}setCode(SAMPLE,"예시를 넣었어요")};
+/* 끌어다 놓기 */
+let dragN=0;
+addEventListener("dragenter",e=>{if([...(e.dataTransfer&&e.dataTransfer.types||[])].includes("Files")){dragN++;$("#drop").hidden=false}});
+addEventListener("dragleave",()=>{dragN=Math.max(0,dragN-1);if(!dragN)$("#drop").hidden=true});
+addEventListener("dragover",e=>{if([...(e.dataTransfer&&e.dataTransfer.types||[])].includes("Files"))e.preventDefault()});
+addEventListener("drop",e=>{const f=e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files[0];dragN=0;$("#drop").hidden=true;if(!f)return;e.preventDefault();readFile(f)});
+
+/* ---------- 미리보기 크기 ---------- */
+function setDev(d){st.dev=d;if(DEV[d]){st.w=DEV[d][0];st.h=DEV[d][1]}$$("#devSeg [data-dev]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.dev===d));$("#szBox").style.display=d==="custom"?"":"none";save();fit()}
+$("#devSeg").onclick=e=>{const b=e.target.closest("[data-dev]");if(b)setDev(b.dataset.dev)};
+const clampN=(v,a,b,d)=>{v=parseInt(v,10);return isFinite(v)?Math.max(a,Math.min(b,v)):d};
+$("#wIn").onchange=e=>{st.w=clampN(e.target.value,200,3000,st.w);save();fit()};
+$("#hIn").onchange=e=>{st.h=clampN(e.target.value,200,6000,st.h);save();fit()};
+$("#reloadBtn").onclick=()=>{render();toast("다시 그렸어요")};
+function segBind(id,key,conv){const el=$(id);const sync=()=>$$(id+" [data-v]").forEach(b=>b.setAttribute("aria-pressed",String(st[key])===b.dataset.v));el.onclick=e=>{const b=e.target.closest("[data-v]");if(!b)return;st[key]=conv?conv(b.dataset.v):b.dataset.v;sync();save();if(key==="fmt")transSync()};sync()}
+segBind("#rangeSeg","range");segBind("#scaleSeg","scale",Number);segBind("#fmtSeg","fmt");
+function transSync(){const t=$("#transIn");t.disabled=st.fmt==="jpg";t.checked=st.trans&&st.fmt!=="jpg";t.parentElement.style.opacity=st.fmt==="jpg"?.45:1;t.parentElement.title=st.fmt==="jpg"?"JPG는 투명 배경을 지원하지 않아요":""}
+$("#transIn").onchange=e=>{st.trans=e.target.checked;save()};transSync();
+$("#soptBtn").onclick=()=>{const sb=$("#soptBtn").closest(".savebar"),on=!sb.classList.contains("open");sb.classList.toggle("open",on);$("#soptBtn").setAttribute("aria-expanded",on);setTimeout(fit,20)};
+
+/* ---------- 저장 ---------- */
+function fileBase(){const m=/<title[^>]*>([\s\S]*?)<\/title>/i.exec(st.code||"");let t=(m?m[1]:"").replace(/<[^>]+>/g,"").trim();t=t.replace(/[\\/:*?"<>|]+/g," ").replace(/\s+/g," ").trim().slice(0,60);
+  const d=new Date(),p=n=>String(n).padStart(2,"0");return (t||"스크랩_HTML")+`_${d.getFullYear()}${p(d.getMonth()+1)}${p(d.getDate())}_${p(d.getHours())}${p(d.getMinutes())}`}
+function download(url,name){const a=document.createElement("a");a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove()}
+$("#htmlSave").onclick=()=>{if(!(st.code||"").trim()){toast("저장할 코드가 없어요");return}const blob=new Blob([st.code],{type:"text/html;charset=utf-8"});const url=URL.createObjectURL(blob);download(url,fileBase()+".html");setTimeout(()=>URL.revokeObjectURL(url),4000);toast("HTML 파일을 저장했어요")};
+function busy(on,tx){$("#busy").classList.toggle("on",!!on);if(tx)$("#busyTx").textContent=tx}
+let shotT=0;
+$("#imgSave").onclick=()=>{if(!(st.code||"").trim()){toast("먼저 HTML을 넣어 주세요");return}
+  const big=st.range==="full"&&contentH*st.scale>16000;if(big)toast("길이가 아주 길어서 배율을 1배로 낮춰 저장해요");
+  busy(true,"이미지를 만드는 중…");clearTimeout(shotT);shotT=setTimeout(()=>{busy(false);toast("시간이 너무 오래 걸려요 · 범위를 ‘보이는 화면’으로 바꾸거나 배율을 낮춰 보세요")},30000);
+  try{$("#pv").contentWindow.postMessage({scrap:"shot",range:st.range,scale:big?1:st.scale,fmt:st.fmt,trans:st.trans&&st.fmt!=="jpg"},"*")}catch(e){busy(false);toast("이미지를 만들지 못했어요")}};
+function dataToBlob(url){const [h,b]=url.split(",");const bin=atob(b),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return new Blob([u],{type:(/data:([^;]+)/.exec(h)||[])[1]||"image/png"})}
+function showResult(url,w,h){clearTimeout(shotT);const ext=st.fmt==="jpg"?"jpg":"png";const name=fileBase()+"."+ext;
+  modal(`<b>이미지가 준비됐어요</b><p class="hint">${w} × ${h}px · 휴대폰에서는 이미지를 길게 눌러 사진에 저장할 수도 있어요.</p><div class="res"><img src="${url}" alt="저장할 이미지 미리보기"></div><div class="btns"><button class="ib" data-close>닫기</button><button class="ib" id="cpImg">이미지 복사</button><button class="ib dk" id="dlImg">파일로 저장</button></div>`,()=>{
+    $("#dlImg").onclick=()=>{const blob=dataToBlob(url),u=URL.createObjectURL(blob);download(u,name);setTimeout(()=>URL.revokeObjectURL(u),4000);toast("이미지를 저장했어요")};
+    $("#cpImg").onclick=async()=>{try{let blob=dataToBlob(url);if(blob.type!=="image/png"){const im=new Image();im.src=url;await im.decode();const c=document.createElement("canvas");c.width=im.naturalWidth;c.height=im.naturalHeight;c.getContext("2d").drawImage(im,0,0);blob=await new Promise(r=>c.toBlob(r,"image/png"))}await navigator.clipboard.write([new ClipboardItem({"image/png":blob})]);toast("이미지를 복사했어요")}catch(e){toast("이 브라우저에선 이미지 복사가 안 돼요 · 파일로 저장해 주세요")}}})}
+
+/* ---------- 화면 모드 · PC/모바일 · 모바일 탭 ---------- */
+const THEMES=["system","light","dark"],TH_LABEL={system:"시스템",light:"라이트",dark:"다크"};
+const TH_ICON={system:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4v16" /><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg>',light:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',dark:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>'};
+function th(){let u="system";try{u=localStorage.getItem("excerpt-ui")||"system"}catch(e){}$("#themeBtn").innerHTML=TH_ICON[u]||TH_ICON.system;$("#themeBtn").title="화면 모드: "+(TH_LABEL[u]||"시스템")}
+$("#themeBtn").onclick=()=>{let u="system";try{u=localStorage.getItem("excerpt-ui")||"system"}catch(e){}const n=THEMES[(THEMES.indexOf(u)+1)%3];try{localStorage.setItem("excerpt-ui",n)}catch(e){}window.__applyUI();th();toast("화면 모드: "+TH_LABEL[n])};
+function lay(){const mo=root.classList.contains("L-mo");$("#layBtn").textContent=mo?"📱":"💻";$("#layBtn").title=mo?"지금 모바일 화면 · 눌러서 PC 화면으로":"지금 PC 화면 · 눌러서 모바일 화면으로";setPane(st.pane||"code",true);setTimeout(fit,30)}
+$("#layBtn").onclick=()=>{const mo=root.classList.contains("L-mo");try{localStorage.setItem("excerpt-layout",mo?"pc":"mo")}catch(e){}window.__lay();lay();toast(mo?"PC 화면으로 바꿨어요":"모바일 화면으로 바꿨어요")};
+addEventListener("resize",()=>{lay()});
+function setPane(p,quiet){st.pane=p;$("#work").dataset.pane=p;$$("#mtabs [data-pane]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.pane===p));if(!quiet)save();if(p==="view")setTimeout(fit,20)}
+$("#mtabs").onclick=e=>{const b=e.target.closest("[data-pane]");if(b)setPane(b.dataset.pane)};
+
+stat();setDev(st.dev||"mo");if(st.dev==="custom"){st.w=st.w||390;st.h=st.h||844;fit()}th();lay();render();
+}
+</script>
+</body>
+</html>
