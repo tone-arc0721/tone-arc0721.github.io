@@ -661,6 +661,35 @@ html.dockb #secPrev .zoombar{position:absolute;right:14px;bottom:10px;z-index:6;
 html.dockb #secPrev .zoombar .zb{width:28px;height:28px}
 html.dockb.L-mo #secPrev .zoombar{right:8px;bottom:8px}
 html.dockb.L-mo #secPrev .zoombar #zoomSeg{display:none}
+
+/* 저장한 인물 · 서랍 · 프로필 자르기 */
+.castrow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 8px}
+.castrow:empty{display:none}
+.cr-l{font-size:11.5px;font-weight:700;color:var(--faint);margin-right:2px}
+.chip.cr{display:inline-flex;align-items:center;gap:6px;padding-left:5px}
+.chip.cr img,.chip.cr i{width:20px;height:20px;border-radius:50%;object-fit:cover;display:block;flex:none}
+.chip.cr-m{border-style:dashed}
+.prof .side.keep{min-width:32px;color:var(--faint);font-size:15px}
+.prof .side.keep.on{color:#e0a100}
+.cmlist{display:flex;flex-direction:column;margin-top:10px;max-height:52vh;overflow:auto}
+.cm{display:flex;align-items:center;gap:8px;padding:7px 0;border-top:1px solid var(--line)}
+.cm:first-child{border-top:0}
+.cm .pav{width:34px;height:34px;border-radius:10px;cursor:default}
+.cm .pav img{width:100%;height:100%;object-fit:cover}
+.cm-n{flex:1;min-width:0;border:0;background:none;text-align:left;cursor:pointer;color:var(--ink);font:inherit;font-weight:700;font-size:13.5px;padding:0;display:flex;flex-direction:column}
+.cm-n small{font-weight:400;color:var(--faint);font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cm .side{border:1px solid var(--line2);background:var(--card);border-radius:8px;height:32px;min-width:32px;cursor:pointer;color:var(--ink)}
+.drwgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;margin-top:12px;max-height:46vh;overflow:auto;padding:2px}
+.drwc{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:8px 6px;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;color:var(--ink);font:inherit;min-width:0}
+.drwc:hover{border-color:var(--ink)}
+.drwc b{font-size:12.5px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.drwc small{font-size:10.5px;color:var(--faint);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.drw-th{width:56px;height:56px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-weight:700;overflow:hidden}
+.drw-th img{width:100%;height:100%;object-fit:cover}
+.avcrop{position:relative;margin:12px auto 0;overflow:hidden;border-radius:14px;background:#111;touch-action:none;cursor:grab;max-width:100%}
+.avcrop img{position:absolute;left:0;top:0;max-width:none;user-select:none;pointer-events:none}
+.avring{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 50% 50%,transparent 0 calc(50% - 1px),rgba(0,0,0,.5) 50%)}
+.avring::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid rgba(255,255,255,.9)}
 </style>
 </head>
 <body>
@@ -777,8 +806,8 @@ html.dockb.L-mo #secPrev .zoombar #zoomSeg{display:none}
       </div>
       <div data-for="chat mix" id="pplWrap">
         <label class="f">참여자 <span id="pplCount" style="font-weight:400;color:var(--faint)"></span></label>
-        <div id="profList"></div>
-        <div class="line" style="margin-top:8px"><button class="chip" id="addPerson">＋ 인물 추가</button><button class="chip" id="tShowMe">내 프로필 보이기</button></div>
+        <div id="castRow" class="castrow"></div><div id="profList"></div>
+        <div class="line" style="margin-top:8px"><button class="chip" id="addPerson">＋ 인물 추가</button><button class="chip" id="drawerBtn">📚 서랍에서</button><button class="chip" id="tShowMe">내 프로필 보이기</button></div>
         <p class="hint">사진 탭 = 프로필 사진 · 이름 탭 = 이름 바꾸기 · 색 = 말풍선/글자 · 화살표 = 왼쪽/오른쪽. 나를 포함해 최대 6명까지 넣을 수 있어요.</p>
       </div>
       <div data-for="chat">
@@ -1144,7 +1173,7 @@ function mixTog(id,key){const b=$(id);const set=()=>b.classList.toggle('on',!!S.
 function tog(id,key,cb){const b=$(id);const set=()=>b.classList.toggle('on',!!S[key]);set();b.onclick=()=>{S[key]=!S[key];set();save();cb?cb():applyStyle()};return set}
 let pickCb=null;$('#fileIn').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f&&pickCb)pickCb(f)};
 function pickImage(max,q,cb){pickCb=f=>{const r=new FileReader();r.onload=()=>{const img=new Image();img.onload=()=>{const k=Math.min(1,max/Math.max(img.width,img.height));const c=document.createElement('canvas');c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);c.getContext('2d').drawImage(img,0,0,c.width,c.height);cb(c.toDataURL('image/jpeg',q),c.width,c.height)};img.onerror=()=>toast('사진을 읽지 못했어요');img.src=r.result};r.readAsDataURL(f)};$('#fileIn').click()}
-function pickSquare(cb){pickCb=f=>{const r=new FileReader();r.onload=()=>{const img=new Image();img.onload=()=>{const c=document.createElement('canvas');c.width=c.height=160;const m=Math.min(img.width,img.height);c.getContext('2d').drawImage(img,(img.width-m)/2,(img.height-m)/2,m,m,0,0,160,160);cb(c.toDataURL('image/jpeg',.88))};img.src=r.result};r.readAsDataURL(f)};$('#fileIn').click()}
+function pickSquare(cb){pickCb=f=>{const r=new FileReader();r.onload=()=>cropAvatar(r.result,cb);r.readAsDataURL(f)};$('#fileIn').click()}
 
 /* ---------- 1. log ---------- */
 $('#raw').value=S.raw;$('#meName').value=S.me==='나'?'':S.me;$('#aiName').value=S.ai==='캐릭터'?'':S.ai;
@@ -1194,7 +1223,7 @@ function parse(quiet){
   function mk(p,i){
     let sp,name='',text=p;const m=p.match(NAME_RE);
     if(/^\s*>/.test(p))return{id:i,text:p.replace(/^\s*>\s?/gm,''),sp:'narr',name:'',sel:true,quote:true};
-    if(m&&!/^https?$/i.test(m[1])){name=m[1].trim();text=p.slice(m[0].length);
+    if(m&&!/^https?$/i.test(m[1])){name=castCanon(m[1].trim());text=p.slice(m[0].length);
       sp=(name===S.me||name==='나'||name.toLowerCase()==='user'||name==='유저')?'me':'ai'}
     else if(/^\s*[*＊][^*＊]+[*＊]\s*$/.test(p))sp='narr';
     else if(S.noname==='alt')sp=lastSp==='ai'?'me':'ai';
@@ -1204,8 +1233,10 @@ function parse(quiet){
     return{id:i,text,sp,name:sp==='ai'?name:'',sel:true}
   }
   syncPeople(true);
-  save();logState();renderList();if(quiet)return;selectionChanged(true);
-  toast(S.blocks.length+'개 메시지로 나눴어요 · 전부 선택돼 있어요');
+  const castN=castApply();
+  save();logState();renderList();if(quiet){setTimeout(castSuggest,700);return}selectionChanged(true);
+  toast(S.blocks.length+'개 메시지로 나눴어요'+(castN?` · 저장한 인물 ${castN}명 설정을 입혔어요`:' · 전부 선택돼 있어요'));
+  setTimeout(castSuggest,700);
   $('#secPick').scrollIntoView({behavior:'smooth',block:'start'});
 }
 $('#goParse').onclick=parse;
@@ -1267,7 +1298,7 @@ async function archModal(){
     <div id="pjList" style="margin-top:12px;max-height:46vh;overflow:auto">${list.length?list.map(p=>`<div class="prof" style="align-items:flex-start"><div style="flex:1;min-width:0"><b style="font-size:14px">${esc(p.name)}</b> <span class="hint" style="margin:0">${MODE_L[p.mode]||''} · ${fmtD(p.date)}</span><div class="hint" style="margin:2px 0 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(p.preview||'')}</div></div><button class="chip" data-pjopen="${p.id}">열기</button><button class="chip" data-pjover="${p.id}">덮어쓰기</button><button class="chip" data-pjdel="${p.id}" style="color:#b42318">✕</button></div>`).join(''):'<p class="hint">아직 저장한 작업이 없어요.</p>'}</div>
     <label class="f">백업 파일</label>
     <div class="line"><button class="chip" id="bkOut">⬇ 전체 백업 내보내기 (.json)</button><button class="chip" id="bkIn">⬆ 백업 불러오기</button></div>
-    <p class="hint">백업 파일에는 지금 작업, 보관함, 프리셋, 스티커가 모두 들어가요. 다른 기기나 GitHub 사이트로 옮길 때 쓰세요. (claude.ai 화면에서는 파일 다운로드가 막혀 있어요)</p>
+    <p class="hint">백업 파일에는 지금 작업, 보관함, 프리셋, 스티커, 저장한 인물이 모두 들어가요. 다른 기기나 GitHub 사이트로 옮길 때 쓰세요. (claude.ai 화면에서는 파일 다운로드가 막혀 있어요)</p>
     <button class="btn ghost" style="margin-top:10px" data-close>닫기</button>`,()=>{
     $('#pjSave').onclick=async()=>{const name=$('#pjName').value.trim()||('작업 '+fmtD(Date.now()));try{await projPut({id:'p'+Date.now().toString(36),name,date:Date.now(),mode:S.mode,preview:previewText(),data:curWork()});toast('‘'+name+'’ 저장했어요');archModal()}catch(e){toast('저장하지 못했어요')}};
     const L=$('#pjList');L.onclick=async e=>{const o=e.target.closest('[data-pjopen]'),w=e.target.closest('[data-pjover]'),d=e.target.closest('[data-pjdel]');const id=(o||w||d||{}).dataset;if(!id)return;
@@ -1276,7 +1307,7 @@ async function archModal(){
       if(w){const p=all.find(x=>x.id===id.pjover);if(!p)return;p.data=curWork();p.date=Date.now();p.mode=S.mode;p.preview=previewText();await projPut(p);toast('덮어썼어요');archModal()}
       if(d){await projDel(id.pjdel);archModal()}};
     $('#bkOut').onclick=async()=>{try{localStorage.setItem('excerpt-lastbk',String(Date.now()))}catch(e){}let projects=[];try{projects=await projAll()}catch(e){}
-      const data={app:'log-excerpt-note',v:1,date:Date.now(),work:curWork(),presets:getPresets(),projects};
+      const data={app:'log-excerpt-note',v:1,date:Date.now(),work:curWork(),presets:getPresets(),cast:castAll(),projects};
       const blob=new Blob([JSON.stringify(data)],{type:'application/json'});const d=new Date(),pp=n=>String(n).padStart(2,'0');
       const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`스크랩_백업_${d.getFullYear()}${pp(d.getMonth()+1)}${pp(d.getDate())}.json`;document.body.appendChild(a);a.click();a.remove();
       setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast(`백업 파일을 만들었어요 (${(blob.size/1048576).toFixed(1)}MB)`)};
@@ -1298,7 +1329,7 @@ $('#archBtn').onclick=archModal;
 $('#bkFile').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const rd=new FileReader();rd.onload=async()=>{
   try{const d=JSON.parse(rd.result);if(d.app!=='log-excerpt-note'||!d.work)throw 0;
     modal(`<b>백업을 불러올까요?</b><p class="hint">${fmtD(d.date)}에 만든 백업이에요. 지금 작업이 백업 내용으로 바뀌고, 보관함 ${(d.projects||[]).length}개와 프리셋이 추가돼요.</p><div class="btns" style="margin-top:12px"><button class="btn ghost" data-close>취소</button><button class="btn" id="bkGo">불러오기</button></div>`,()=>{
-      $('#bkGo').onclick=async()=>{record(true);if(d.presets){const p=Object.assign(getPresets(),d.presets);setPresets(p)}
+      $('#bkGo').onclick=async()=>{record(true);if(d.presets){const p=Object.assign(getPresets(),d.presets);setPresets(p)}if(Array.isArray(d.cast)){const cur=castAll();d.cast.forEach(c=>{if(c&&c.name&&!cur.some(x=>x.name===c.name))cur.push(c)});castWrite(cur)}
         try{for(const p of (d.projects||[]))await projPut(p)}catch(e){}
         loadWork(d.work);closeModal();toast('백업을 불러왔어요')}})}
   catch(e){toast('이 파일은 백업 파일이 아니에요')}};rd.readAsText(f)};
@@ -1508,7 +1539,7 @@ function swapOn(k){return S.charAccent!==false&&!NOSWAP.includes(String(k).repla
 function thm(k){const t=THEMES[k]||THEMES.paper;return swapOn(k)?Object.assign({},t,{ai:t.me,aiInk:t.meInk,me:t.ai,meInk:t.aiInk}):t}
 function prof(k){const p=S.prof[k]||{};const t=thm(S.theme);const isMe=k===S.me;
   return{av:p.av||'',side:p.side||(isMe?'R':'L'),bub:p.bub||(isMe?t.me:t.ai),ink:p.ink||(isMe?t.meInk:t.aiInk)}}
-function setProf(k,patch){S.prof[k]=Object.assign({},S.prof[k]||{},patch);save()}
+function setProf(k,patch){S.prof[k]=Object.assign({},S.prof[k]||{},patch);save();castSync(k)}
 function names(){const seen=[...S.people.filter(k=>k!==S.me)];S.blocks.filter(b=>b.sel&&b.sp!=='narr').forEach(b=>{const k=nameOf(b);if(!seen.includes(k))seen.push(k)});body.querySelectorAll('.row[data-k]').forEach(r=>{if(!seen.includes(r.dataset.k))seen.push(r.dataset.k)});if(!seen.includes(S.me))seen.push(S.me);return seen}
 const MAXP=6;
 const NT={join:['들어옴',(a)=>`${a}님이 들어왔습니다.`],leave:['나감',(a)=>`${a}님이 나갔습니다.`],invite:['초대',(a,b)=>`${a}님이 ${b}님을 초대했습니다.`],kick:['내보냄',(a,b)=>`${a}님이 ${b}님을 내보냈습니다.`],custom:['직접 입력',()=>'']};
@@ -1582,13 +1613,14 @@ function onSkin(){const wasDark=isDarkT(S.theme);
   if(wasDark&&!isDarkT(S.theme)&&THEMES[S.theme+'D'])S.theme=S.theme+'D';
   renderThemes();save();applyStyle()}
 function renderProfiles(){
-  const ns=names();$('#pplCount').textContent=`· ${ns.length}명${ns.length>MAXP?' (6명 권장)':''}`;
-  $('#profList').innerHTML=ns.map(k=>{const p=prof(k);return`<div class="prof" data-k="${esc(k)}"><button class="pav" data-act="av">${p.av?`<img src="${p.av}">`:esc(k[0]||'?')}</button><button class="pn" data-act="rename" style="border:0;background:none;text-align:left;cursor:pointer;padding:0;color:inherit">${esc(k)}${k===S.me?' <span style="color:var(--faint);font-weight:400">(나)</span>':''}</button><input type="color" data-act="bub" value="${p.bub}" title="말풍선 색"><input type="color" data-act="ink" value="${p.ink}" title="글자 색"><button class="side" data-act="side">${p.side==='R'?'→':'←'}</button>${k===S.me?'<span style="width:32px;flex:none"></span>':'<button class="side" data-act="del" title="삭제" style="min-width:32px;color:#b42318">✕</button>'}</div>`}).join('');
+  const ns=names();$('#pplCount').textContent=`· ${ns.length}명${ns.length>MAXP?' (6명 권장)':''}`;renderCastRow(ns);
+  $('#profList').innerHTML=ns.map(k=>{const p=prof(k);return`<div class="prof" data-k="${esc(k)}"><button class="pav" data-act="av">${p.av?`<img src="${p.av}">`:esc(k[0]||'?')}</button><button class="pn" data-act="rename" style="border:0;background:none;text-align:left;cursor:pointer;padding:0;color:inherit">${esc(k)}${k===S.me?' <span style="color:var(--faint);font-weight:400">(나)</span>':''}</button><input type="color" data-act="bub" value="${p.bub}" title="말풍선 색"><input type="color" data-act="ink" value="${p.ink}" title="글자 색"><button class="side" data-act="side">${p.side==='R'?'→':'←'}</button><button class="side keep${castByName(k)?' on':''}" data-act="keep" title="${castByName(k)?'저장한 인물 · 눌러서 별명·저장 관리':'이 인물 저장하기'}" aria-label="${castByName(k)?'저장한 인물 관리':'인물 저장'}">${castByName(k)?'★':'☆'}</button>${k===S.me?'<span style="width:32px;flex:none"></span>':'<button class="side" data-act="del" title="삭제" style="min-width:32px;color:#b42318">✕</button>'}</div>`}).join('');
   
 }
 $('#profList').addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const k=b.closest('.prof').dataset.k;
   if(b.dataset.act==='av'){if(prof(k).av){modal(`<b>${esc(k)} 프로필 사진</b><div class="btns" style="margin-top:14px"><button class="btn ghost" id="avDel">지우기</button><button class="btn" id="avNew">바꾸기</button></div>`,()=>{$('#avDel').onclick=()=>{setProf(k,{av:''});closeModal();applyStyle()};$('#avNew').onclick=()=>{closeModal();pickSquare(d=>{setProf(k,{av:d});applyStyle()})}})}else pickSquare(d=>{setProf(k,{av:d});applyStyle()})}
   if(b.dataset.act==='rename'){renamePerson(k);return}
+  if(b.dataset.act==='keep'){keepPerson(k);return}
   if(b.dataset.act==='del'){deletePerson(k);return}
   if(b.dataset.act==='side'){setProf(k,{side:prof(k).side==='R'?'L':'R'});applyStyle()}});
 $('#profList').addEventListener('input',e=>{const b=e.target.closest('[data-act]');if(!b)return;const k=b.closest('.prof').dataset.k;setProf(k,{[b.dataset.act]:b.value});applyStyle(true)});
@@ -1599,6 +1631,123 @@ body.addEventListener('click',e=>{
   const mt=e.target.closest('.meta,.datepill,.tlabel,.tlt');if(mt){editTime(mt);return}
 });
 
+
+/* ---------- 인물 저장 · 별명 묶기 · 서랍에서 불러오기 · 프로필 자르기 ---------- */
+const CAST_KEY='excerpt-cast',CAST_NO='excerpt-cast-no';
+function castAll(){try{const a=JSON.parse(localStorage.getItem(CAST_KEY)||'[]');return Array.isArray(a)?a.filter(c=>c&&c.name):[]}catch(e){return[]}}
+function castWrite(a){try{localStorage.setItem(CAST_KEY,JSON.stringify(a));return true}catch(e){toast('저장 공간이 가득 찼어요 · 안 쓰는 저장 인물을 지워 주세요');return false}}
+function castByName(n){return castAll().find(c=>c.name===n)||null}
+function castFind(n){n=String(n||'').trim();if(!n)return null;const a=castAll();return a.find(c=>c.name===n)||a.find(c=>(c.alias||[]).includes(n))||null}
+function castCanon(n){const c=castFind(n);return c?c.name:n}
+function castUpsert(name,patch){const a=castAll();let c=a.find(x=>x.name===name);if(!c){c={name,alias:[]};a.push(c)}Object.assign(c,patch);c.alias=[...new Set((c.alias||[]).filter(x=>x&&x!==c.name))];return castWrite(a)?c:null}
+function castRemove(name){castWrite(castAll().filter(c=>c.name!==name))}
+function castSync(k){const a=castAll(),c=a.find(x=>x.name===k);if(!c)return;const p=S.prof[k]||{};['av','bub','ink','side'].forEach(f=>{if(p[f])c[f]=p[f];else if(f==='av')delete c.av});castWrite(a)}
+function castProfPatch(c){const o={};['av','bub','ink','side'].forEach(f=>{if(c&&c[f])o[f]=c[f]});return o}
+/* 로그를 나눈 직후: 저장한 인물이면 사진·색을 입힘 (이미 직접 꾸민 건 그대로) */
+function castApply(){let n=0;[...S.people,S.me].forEach(k=>{const c=castByName(k);if(!c)return;const cur=S.prof[k]||{};const patch={};['av','bub','ink','side'].forEach(f=>{if(c[f]&&!cur[f])patch[f]=c[f]});if(Object.keys(patch).length){S.prof[k]=Object.assign({},cur,patch);n++}});return n}
+/* 비슷한 이름이 있으면 같은 사람인지 물어봄 */
+function castNoList(){try{const a=JSON.parse(localStorage.getItem(CAST_NO)||'[]');return Array.isArray(a)?a:[]}catch(e){return[]}}
+function castPairs(){
+  const cnt={};S.blocks.forEach(b=>{if(b.sp==='narr'||b.sys)return;const k=nameOf(b);cnt[k]=(cnt[k]||0)+1});
+  const ns=Object.keys(cnt),no=castNoList(),out=[];
+  const isUser=n=>/^\{\{\s*user\s*\}\}$|^user$|^유저$/i.test(n),isChar=n=>/^\{\{\s*char\s*\}\}$|^char$/i.test(n);
+  ns.forEach(a=>{
+    if(a===S.me)return;
+    if(isUser(a)){out.push([a,S.me]);return}
+    if(isChar(a)){const top=ns.filter(x=>x!==a&&x!==S.me&&!isChar(x)&&!isUser(x)).sort((x,y)=>cnt[y]-cnt[x])[0];if(top)out.push([a,top]);return}
+    ns.forEach(b=>{if(a===b||b.length<=a.length||a.length<2)return;if(b.includes(a))out.push([a,b])});
+  });
+  return out.filter(([a,b])=>!no.includes(a+'|'+b)).map(([a,b])=>({from:a,to:b,n:cnt[a]||0}));
+}
+function mergeName(from,to){
+  S.blocks.forEach(b=>{if(b.sp==='ai'&&(b.name||S.ai)===from){if(to===S.me){b.sp='me';b.name=''}else b.name=to}});
+  S.people=S.people.filter(x=>x!==from);if(S.prof[from]&&!S.prof[to])S.prof[to]=S.prof[from];delete S.prof[from];
+  const c=castByName(to);castUpsert(to,Object.assign(c?{}:castProfPatch(S.prof[to]),{alias:[...((c&&c.alias)||[]),from]}));
+  save();logState();renderList();selectionChanged(true);
+}
+function castSuggest(){
+  if($('#modal').classList.contains('on'))return;
+  const ps=castPairs();if(!ps.length)return;const p=ps[0];
+  modal(`<b>‘${esc(p.from)}’와(과) ‘${esc(p.to)}’, 같은 사람인가요?</b><p class="hint" style="margin:6px 0 0">‘${esc(p.from)}’로 적힌 메시지 ${p.n}개를 ‘${esc(p.to)}’(으)로 합쳐요. 별명으로 저장돼서 다음 로그부터는 묻지 않고 합쳐요.</p><div class="btns" style="margin-top:14px"><button class="btn ghost" id="csNo">따로 둘게요</button><button class="btn" id="csYes">같은 사람이에요</button></div>`,()=>{
+    $('#csYes').onclick=()=>{closeModal();mergeName(p.from,p.to);toast(`‘${p.from}’을(를) ‘${p.to}’(으)로 합쳤어요`);setTimeout(castSuggest,350)};
+    $('#csNo').onclick=()=>{const no=castNoList();no.push(p.from+'|'+p.to);try{localStorage.setItem(CAST_NO,JSON.stringify(no.slice(-200)))}catch(e){}closeModal();setTimeout(castSuggest,350)}})
+}
+/* 저장한 인물 칩 줄: 탭하면 지금 로그에 추가 */
+function renderCastRow(ns){const el=$('#castRow');if(!el)return;const cur=ns||names();const a=castAll().filter(c=>!cur.includes(c.name));
+  el.innerHTML=castAll().length?`<span class="cr-l">저장한 인물</span>${a.map(c=>`<button class="chip cr" data-cast="${esc(c.name)}" title="눌러서 추가">${c.av?`<img src="${c.av}" alt="">`:`<i style="background:${esc(c.bub||'#d4d4d8')}"></i>`}${esc(c.name)}</button>`).join('')}<button class="chip cr-m" id="castManage">관리</button>`:'';}
+$('#castRow').addEventListener('click',e=>{if(e.target.closest('#castManage')){castManage();return}const b=e.target.closest('[data-cast]');if(!b)return;addCastPerson(b.dataset.cast)});
+function addCastPerson(n,asMe){const c=castByName(n);syncPeople();
+  let msg;
+  if(asMe){const old=S.me;if(n!==old){if(S.prof[old]&&!S.prof[n])S.prof[n]=S.prof[old];S.people=S.people.filter(x=>x!==n);S.blocks.forEach(b=>{if(b.sp==='ai'&&(b.name||S.ai)===n){b.sp='me';b.name=''}});S.me=n;const mi=$('#meName');if(mi)mi.value=n}msg=`‘${n}’을(를) 나로 넣었어요`}
+  else if(n===S.me||S.people.includes(n)||S.blocks.some(b=>b.sp==='ai'&&(b.name||S.ai)===n)){if(!S.people.includes(n)&&n!==S.me)S.people.push(n);msg=`‘${n}’에 사진·색을 입혔어요`}
+  else{if(S.people.length>=MAXP-1){toast('나를 포함해 6명까지 넣을 수 있어요');return}S.people.push(n);msg=`‘${n}’ 추가했어요 · 메시지 목록에서 이름표를 탭해 지정하세요`}
+  if(c)S.prof[n]=Object.assign({},S.prof[n]||{},castProfPatch(c));
+  save();logState();renderList();selectionChanged(true);applyStyle();toast(msg)}
+function keepPerson(k){const c=castByName(k);
+  if(!c){const ok=castUpsert(k,castProfPatch(S.prof[k]));if(ok){renderProfiles();toast(`‘${k}’ 저장했어요 · 다음 로그에서도 사진·색이 자동으로 입혀져요`)}return}
+  modal(`<b>★ ${esc(k)}</b><p class="hint" style="margin:4px 0 0">저장한 인물이에요. 여기서 바꾼 사진·색은 자동으로 저장돼요.</p><label class="f">별명 <span style="font-weight:400;color:var(--faint)">· 로그에 이렇게 적혀도 ${esc(k)}(으)로 읽어요 (쉼표로 여러 개)</span></label><input type="text" id="kpAlias" value="${esc((c.alias||[]).join(', '))}" placeholder="예: 해수, {{user}}"><div class="btns" style="margin-top:14px"><button class="btn ghost" id="kpDel">저장 지우기</button><button class="btn" id="kpOk">완료</button></div>`,()=>{
+    $('#kpOk').onclick=()=>{castUpsert(k,{alias:$('#kpAlias').value.split(/[,，]/).map(x=>x.trim()).filter(Boolean)});closeModal();toast('별명을 저장했어요 · 다음에 로그를 나눌 때부터 적용돼요')};
+    $('#kpDel').onclick=()=>{castRemove(k);closeModal();renderProfiles();toast('저장을 지웠어요 · 지금 로그의 설정은 그대로예요')}})}
+function castManage(){const a=castAll();
+  modal(`<b>저장한 인물 ${a.length}명</b><p class="hint" style="margin:4px 0 0">이름을 누르면 별명을 고칠 수 있어요. 별명으로 적힌 이름도 같은 사람으로 읽어요.</p><div class="cmlist">${a.map(c=>`<div class="cm" data-n="${esc(c.name)}"><span class="pav">${c.av?`<img src="${c.av}" alt="">`:esc(c.name[0])}</span><button class="cm-n" data-cm="edit">${esc(c.name)}<small>${(c.alias||[]).length?'별명: '+esc(c.alias.join(', ')):'별명 없음'}</small></button><button class="side" data-cm="add" title="지금 로그에 넣기" aria-label="${esc(c.name)} 넣기">＋</button><button class="side" data-cm="del" title="지우기" aria-label="${esc(c.name)} 지우기" style="color:#b42318">✕</button></div>`).join('')||'<p class="hint">아직 없어요. 참여자 줄의 ☆을 누르면 저장돼요.</p>'}</div><div class="btns" style="margin-top:14px"><button class="btn" data-close>닫기</button></div>`,()=>{
+    const L=$('#mbox').querySelector('.cmlist');L.onclick=e=>{const b=e.target.closest('[data-cm]');if(!b)return;const n=b.closest('.cm').dataset.n;
+      if(b.dataset.cm==='del'){castRemove(n);castManage();renderCastRow();renderProfiles();return}
+      if(b.dataset.cm==='add'){closeModal();addCastPerson(n);return}
+      const c=castByName(n)||{};modal(`<b>${esc(n)} 별명</b><input type="text" id="cmA" value="${esc((c.alias||[]).join(', '))}" placeholder="쉼표로 여러 개" style="margin-top:12px"><div class="btns" style="margin-top:14px"><button class="btn ghost" id="cmBack">뒤로</button><button class="btn" id="cmOk">저장</button></div>`,()=>{$('#cmBack').onclick=castManage;$('#cmOk').onclick=()=>{castUpsert(n,{alias:$('#cmA').value.split(/[,，]/).map(x=>x.trim()).filter(Boolean)});castManage()}})}})}
+/* 프로필 자르기: 끌어서 위치, 막대로 크기 */
+function cropAvatar(src,cb){const img=new Image();img.onload=()=>{
+  const V=240,base=V/Math.min(img.width,img.height);let z=1,x=0,y=0;
+  const clamp=()=>{const w=img.width*base*z,h=img.height*base*z;x=Math.min(0,Math.max(V-w,x));y=Math.min(0,Math.max(V-h,y))};
+  {const w=img.width*base,h=img.height*base;x=(V-w)/2;y=h>V?-(h-V)*0.18:(V-h)/2;clamp()}
+  modal(`<b>프로필 사진 맞추기</b><p class="hint" style="margin:4px 0 0">사진을 끌어서 얼굴을 동그라미 안에 맞추고, 아래 막대로 크기를 조절하세요.</p><div class="avcrop" id="acBox" style="width:${V}px;height:${V}px"><img id="acImg" src="${src}" alt="" draggable="false"><i class="avring"></i></div><div class="rng" style="margin-top:10px"><span style="font-size:12px;color:var(--sub)">작게</span><input type="range" id="acZ" min="100" max="300" value="100" aria-label="사진 크기"><span style="font-size:12px;color:var(--sub)">크게</span></div><div class="btns" style="margin-top:12px"><button class="btn ghost" data-close>취소</button><button class="btn" id="acOk">이걸로</button></div>`,()=>{
+    const im=$('#acImg'),box=$('#acBox');const draw=()=>{clamp();im.style.width=img.width*base*z+'px';im.style.height=img.height*base*z+'px';im.style.transform=`translate(${x}px,${y}px)`};draw();
+    let d=null;box.addEventListener('pointerdown',e=>{d={sx:e.clientX,sy:e.clientY,x,y};box.setPointerCapture(e.pointerId)});
+    box.addEventListener('pointermove',e=>{if(!d)return;x=d.x+e.clientX-d.sx;y=d.y+e.clientY-d.sy;draw()});
+    const up=()=>{d=null};box.addEventListener('pointerup',up);box.addEventListener('pointercancel',up);
+    $('#acZ').oninput=e=>{const nz=+e.target.value/100;const cx=V/2,cy=V/2;x=cx-(cx-x)*nz/z;y=cy-(cy-y)*nz/z;z=nz;draw()};
+    $('#acOk').onclick=()=>{const c=document.createElement('canvas');c.width=c.height=160;const k=base*z;c.getContext('2d').drawImage(img,-x/k,-y/k,V/k,V/k,0,0,160,160);closeModal();cb(c.toDataURL('image/jpeg',.88))}})};
+  img.onerror=()=>toast('사진을 읽지 못했어요');img.src=src}
+/* 페르소나 서랍에서 불러오기 (내 페르소나 · AI 캐릭터) */
+const DRW_CFG={apiKey:"AIzaSyDVjWCNlbF5d0U2UsdUbksxb3wSA_OB_I0",authDomain:"scrap-persona.firebaseapp.com",projectId:"scrap-persona",storageBucket:"scrap-persona.firebasestorage.app",messagingSenderId:"955927462056",appId:"1:955927462056:web:5aa0c9969399f102cb829d"};
+const DRW_IMG={"fs:":"images","ai:":"aiImages","fr:":"friendImages","si:":"siteImages"};
+const DRW_BASE=window.__DRW_BASE||"https://www.gstatic.com/firebasejs/10.12.2/";
+let drw=null,drwData=null,drwTab='mine';const drwImgs={};
+async function drwInit(){if(drw)return drw;
+  const [A,F,U]=await Promise.all([import(DRW_BASE+"firebase-app.js"),import(DRW_BASE+"firebase-firestore.js"),import(DRW_BASE+"firebase-auth.js")]);
+  const app=A.getApps().length?A.getApp():A.initializeApp(DRW_CFG);const auth=U.getAuth(app);
+  await new Promise(r=>{let off=null;const t=setTimeout(r,2500);off=U.onAuthStateChanged(auth,()=>{clearTimeout(t);if(off)off();r()})});
+  drw={db:F.getFirestore(app),F,auth};return drw}
+async function drwLoad(){const {db,F}=await drwInit();const get=async c=>{try{const q=await F.getDocs(F.collection(db,c));return q.docs.map(d=>Object.assign({},d.data(),{id:d.id}))}catch(e){return null}};
+  const [mine,ai]=await Promise.all([get('chars'),get('aiChars')]);const ord=(a,b)=>(a.order||0)-(b.order||0)||(a.createdAt||0)-(b.createdAt||0);
+  drwData={mine:mine&&mine.sort(ord),ai:ai&&ai.sort(ord)};return drwData}
+async function drwImg(ref){if(!ref)return'';if(drwImgs[ref])return drwImgs[ref];const coll=DRW_IMG[String(ref).slice(0,3)];
+  if(!coll)return /^(data:|https?:)/.test(ref)?ref:'';try{const {db,F}=await drwInit();const s=await F.getDoc(F.doc(db,coll,ref.slice(3)));return drwImgs[ref]=(s.exists()&&s.data().data)||''}catch(e){return''}}
+const DRW_HEART_OLD={"#5fd0c4":"#a8e6dc","#f06aa4":"#f8b4cf","#f0b429":"#fbe08c","#e0404f":"#f7a6a6","#9b7be0":"#cbb8f2","#6aa6f0":"#aecdf6","#3a3f45":"#c3c8d0"};
+function drwHeart(c){const h=(c&&c.heart)||'';return DRW_HEART_OLD[String(h).toLowerCase()]||h}
+function squareFrom(src){return new Promise(res=>{if(!src)return res('');const img=new Image();img.onload=()=>{const c=document.createElement('canvas');c.width=c.height=160;const m=Math.min(img.width,img.height);c.getContext('2d').drawImage(img,(img.width-m)/2,img.height>m?(img.height-m)*0.15:0,m,m,0,0,160,160);try{res(c.toDataURL('image/jpeg',.88))}catch(e){res('')}};img.onerror=()=>res('');img.src=src})}
+async function drawerModal(){
+  modal(`<b>📚 페르소나 서랍에서 불러오기</b><div id="drwBody" style="margin-top:12px"><p class="hint">서랍을 여는 중…</p></div>`);
+  try{await drwLoad()}catch(e){const b=$('#drwBody');if(b)b.innerHTML='<p class="hint">서랍에 연결하지 못했어요. 인터넷 연결을 확인해 주세요.</p><div class="btns"><button class="btn" data-close>닫기</button></div>';return}
+  drwRender()}
+function drwRender(){const box=$('#drwBody');if(!box)return;const list=drwData[drwTab];
+  box.innerHTML=`<div class="seg" id="drwSeg"><button data-v="mine" class="${drwTab==='mine'?'on':''}">내 페르소나</button><button data-v="ai" class="${drwTab==='ai'?'on':''}">AI 캐릭터</button></div>
+    ${list===null?`<p class="hint" style="margin-top:12px">이 칸은 ‘나만 보기’로 되어 있어서 열 수 없어요. 페르소나 서랍에 로그인한 브라우저에서 다시 열어 주세요.</p>`:!list.length?`<p class="hint" style="margin-top:12px">아직 캐릭터가 없어요.</p>`:`<div class="drwgrid">${list.map(c=>`<button class="drwc" data-drw="${esc(c.id)}"><span class="drw-th" data-ref="${esc(c.cover||'')}">${esc((c.name||'?')[0])}</span><b>${esc(c.name||'이름 없음')}</b><small>${esc(drwTab==='ai'?(c.platform||'AI 캐릭터'):(c.sub||'내 페르소나'))}</small></button>`).join('')}</div>`}
+    <p class="hint" style="margin-top:10px">이름 · 대표 이미지 · 하트 색을 그대로 가져오고, 저장한 인물에도 들어가요.</p><div class="btns" style="margin-top:10px"><button class="btn ghost" data-close>닫기</button></div>`;
+  box.querySelectorAll('.drw-th[data-ref]').forEach(async el=>{const r=el.dataset.ref;if(!r)return;const d=await drwImg(r);if(d&&el.isConnected){el.innerHTML='';const im=document.createElement('img');im.src=d;im.alt='';el.appendChild(im)}});
+  $('#drwSeg').onclick=e=>{const b=e.target.closest('[data-v]');if(b){drwTab=b.dataset.v;drwRender()}};
+  const g=box.querySelector('.drwgrid');if(g)g.onclick=e=>{const b=e.target.closest('[data-drw]');if(b)drwPick(drwTab,b.dataset.drw)}}
+async function drwPick(kind,id){const c=(drwData[kind]||[]).find(x=>x.id===id);if(!c)return;const name=String(c.name||'').trim();if(!name){toast('이름이 없는 캐릭터예요');return}
+  const av=await squareFrom(await drwImg(c.cover));const patch={src:kind};if(av)patch.av=av;const h=kind==='mine'?drwHeart(c):'';if(h)patch.bub=h;
+  castUpsert(name,patch);
+  const pairs=kind==='mine'?(drwData.ai||[]).filter(a=>(a.with||[]).includes(c.id)):(drwData.mine||[]).filter(m=>(c.with||[]).includes(m.id));
+  const done=asMe=>{closeModal();addCastPerson(name,asMe);if(pairs.length)setTimeout(()=>drwPairAsk(kind==='mine'?'ai':'mine',pairs,name),350)};
+  if(kind==='mine'){modal(`<b>‘${esc(name)}’을(를) 어떻게 넣을까요?</b><p class="hint" style="margin:4px 0 0">내 페르소나는 보통 ‘나’ 자리예요. 나로 넣으면 내 이름이 ‘${esc(name)}’(으)로 바뀌어요.</p><div class="btns" style="margin-top:14px"><button class="btn ghost" id="dpOther">상대 인물로</button><button class="btn" id="dpMe">나로 넣기</button></div>`,()=>{$('#dpMe').onclick=()=>done(true);$('#dpOther').onclick=()=>done(false)});return}
+  done(false)}
+function drwPairAsk(kind,list,who){const sel=new Set(list.map(x=>x.id));
+  modal(`<b>${esc(who)}와(과) 함께하는 ${kind==='ai'?'AI 캐릭터':'내 페르소나'}도 넣을까요?</b><div class="line" id="dpList" style="margin-top:12px">${list.map(x=>`<button class="chip on" data-dp="${esc(x.id)}">${esc(x.name||'')}</button>`).join('')}</div><div class="btns" style="margin-top:14px"><button class="btn ghost" data-close>괜찮아요</button><button class="btn" id="dpAdd">같이 넣기</button></div>`,()=>{
+    $('#dpList').onclick=e=>{const b=e.target.closest('[data-dp]');if(!b)return;const id=b.dataset.dp;if(sel.has(id))sel.delete(id);else sel.add(id);b.classList.toggle('on',sel.has(id))};
+    $('#dpAdd').onclick=async()=>{closeModal();for(const x of list.filter(x=>sel.has(x.id))){const n=String(x.name||'').trim();if(!n)continue;const av=await squareFrom(await drwImg(x.cover));const p={src:kind};if(av)p.av=av;const h=kind==='mine'?drwHeart(x):'';if(h)p.bub=h;castUpsert(n,p);addCastPerson(n)}}})}
+$('#drawerBtn').onclick=drawerModal;
 /* ---------- build body ---------- */
 function fmt(t){
   let h=esc(t.trim());
