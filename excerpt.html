@@ -716,6 +716,10 @@ html.dockb.L-mo #secPrev .zoombar #zoomSeg{display:none}
 #sheet .pgno.pr{text-align:right}
 #sheet .pgno.pl{text-align:left}
 #sheet .pgno.big{font-size:1.6em;font-weight:700;opacity:.28;letter-spacing:0}
+
+.ovpill{position:absolute;left:50%;transform:translateX(-50%);bottom:12px;z-index:6;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 14px;font:inherit;font-size:12.5px;box-shadow:0 4px 16px rgba(0,0,0,.10);cursor:pointer;white-space:nowrap}
+.ovpill[hidden]{display:none}
+html.dockb.L-mo .ovpill{bottom:52px}
 </style>
 </head>
 <body>
@@ -1020,7 +1024,7 @@ html.dockb.L-mo #secPrev .zoombar #zoomSeg{display:none}
         <label class="f">비율</label>
         <div class="seg" id="ratioSeg"><button data-v="auto">글 길이에 맞춤</button><button data-v="1/1">1:1</button><button data-v="4/5">4:5</button><button data-v="3/4">3:4</button><button data-v="2/3">2:3</button><button data-v="9/16">9:16</button><button data-v="4/3">4:3</button><button data-v="16/9">16:9</button><button data-v="xh">X 헤더 1500×500</button><button data-v="free">자유</button></div>
         <div id="xhWrap" class="line" style="margin-top:8px"><button class="chip" id="tXGuide">가려지는 곳 표시</button><span class="hint" style="margin:0">왼쪽 아래 프로필 사진·위아래 잘리는 부분 (저장 이미지엔 안 나와요)</span></div>
-        <div id="fitTextWrap" class="line" style="margin-top:8px"><button class="chip" id="tFitText">비율에 맞게 글씨 자동 줄이기</button><span id="fitInfo"></span></div>
+        <div id="fitTextWrap" style="margin-top:8px"><label class="f" style="margin-top:4px">글이 비율보다 길면</label><div class="seg" id="ovSeg"><button data-v="split">여러 장으로 나누기</button><button data-v="shrink">글씨 줄이기</button><button data-v="none">그대로 두기</button></div><button class="chip" id="tFitText" style="display:none">비율에 맞게 글씨 자동 줄이기</button><p class="hint" id="fitInfo" style="margin-top:6px"></p></div>
         <div id="freeWrap"><label class="f">카드 높이 (자유)</label><div class="rng"><input type="range" id="freeH" min="120" max="2400" step="10"><b id="freeHV"></b></div></div>
         <div id="valignWrap"><label class="f">발췌 글 세로 위치 <span style="font-weight:400;color:var(--faint)">· 글이 짧아 위로 쏠릴 때 가운데로</span></label>
           <div class="seg" id="valignSeg"><button data-v="flex-start">위</button><button data-v="center">가운데</button><button data-v="flex-end">아래</button></div></div>
@@ -2690,6 +2694,15 @@ async function makePages(o){
       while(i<units.length){const u=units[i];u.style.display=orig[i][1];if(!page.length)u.classList.remove('cont','tlsub');markPage();layoutPhoto();
         if(page.length&&(u.dataset.pb||sheet.offsetHeight>H+1)){u.style.display='none';u.className=orig[i][2];break}page.push(i);i++}
       page.forEach(k=>units[k].style.display='none');pages.push(page)}
+    if(o.balance!==false&&pages.length>1&&!units.some(u=>u.dataset.pb)){try{
+      const show=(grp,idx,last)=>{setPage(idx,last);units.forEach((u,k)=>{u.style.display=grp.includes(k)?orig[k][1]:'none';u.className=orig[k][2]});const f=units[grp[0]];if(f)f.classList.remove('cont','tlsub');markPage();layoutPhoto()};
+      const hts=units.map(()=>0);
+      pages.forEach((grp,idx)=>{show(grp,idx,idx===pages.length-1);grp.forEach(k=>{const el=units[k],cs=getComputedStyle(el);hts[k]=el.getBoundingClientRect().height+(parseFloat(cs.marginTop)||0)+(parseFloat(cs.marginBottom)||0)})});
+      const cap=Math.max(...pages.map(g=>g.reduce((a,k)=>a+hts[k],0)))+1;
+      const bal=balancePages(hts,pages.length,cap);
+      if(bal&&bal.length===pages.length){let ok=true;for(let q=0;q<bal.length;q++){show(bal[q],q,q===bal.length-1);if(sheet.offsetHeight>H+1){ok=false;break}}if(ok)pages.splice(0,pages.length,...bal)}
+      units.forEach(u=>u.style.display='none');
+    }catch(e){console.warn('balance',e)}}
     // last page credit check: if credit only on last page makes it overflow, fine
     const imgs=[];
     for(let p=0;p<pages.length;p++){const last=p===pages.length-1;setPage(p,last);pg.innerHTML=pgFmtHTML(p+1,pages.length,o);
@@ -2976,6 +2989,25 @@ $('#dvColor').value=S.dvColor||'#a1a1aa';$('#dvColor').oninput=e=>{S.dvColor=e.t
 $('#dvColorClr').onclick=()=>{S.dvColor='';save();decoExtra();toast('선 색을 테마 색으로 되돌렸어요')};
 $('#tDv').classList.toggle('on',S.dvOn);$('#tDv').onclick=()=>{S.dvOn=!S.dvOn;$('#tDv').classList.toggle('on',S.dvOn);save();decoExtra();fitSoon()};
 setTimeout(()=>{try{decoExtra();fitSoon()}catch(e){}},0);
+
+/* ---------- 비율보다 길면 여러 장으로 · 장마다 비슷한 양으로 ---------- */
+function balancePages(h,n,cap){const m=h.length;if(n<2||m<n)return null;const pre=[0];h.forEach(x=>pre.push(pre[pre.length-1]+x));
+  const INF=Infinity,dp=Array.from({length:n+1},()=>new Array(m+1).fill(INF)),cut=Array.from({length:n+1},()=>new Array(m+1).fill(-1));dp[0][0]=0;
+  for(let k=1;k<=n;k++)for(let i=k;i<=m;i++)for(let j=i-1;j>=k-1;j--){const sum=pre[i]-pre[j];if(sum>cap&&i-j>1)break;if(dp[k-1][j]===INF)continue;const v=dp[k-1][j]+sum*sum;if(v<dp[k][i]){dp[k][i]=v;cut[k][i]=j}}
+  if(dp[n][m]===INF)return null;const out=[];let i=m;for(let k=n;k>0;k--){const j=cut[k][i];if(j<0)return null;out.unshift(Array.from({length:i-j},(_,t)=>j+t));i=j}return out}
+if(!S.ovMode)S.ovMode=S.fitText===false?'none':'split';if(!STYLE_KEYS.includes('ovMode'))STYLE_KEYS.push('ovMode');
+function fixedRatio(){return S.ratio!=='auto'&&!!cardH()}
+function overflowPages(){if(!fixedRatio())return 0;const H=cardH();const h=sheet.offsetHeight;return h>H+1?Math.ceil(h/H):0}
+const ovSet=seg('#ovSeg','ovMode',()=>{S.fitText=S.ovMode==='shrink';save();effFs=null;sheet.style.setProperty('--fs',S.fs+'px');fitSoon()});
+S.fitText=S.ovMode==='shrink';
+{const __ft=fitTextToCard;fitTextToCard=function(){const r=__ft.apply(this,arguments);try{const info=$('#fitInfo');if(info&&S.ovMode!=='shrink'&&!window.__paging){const n=overflowPages();info.textContent=n?(S.ovMode==='split'?`글이 길어서 저장할 때 약 ${n}장으로 나눠요 · 장마다 비슷한 양으로 나눠요`:'글이 비율보다 길어서 아래가 넘쳐요'):''}
+    let pill=$('#ovPill');if(!pill){pill=document.createElement('button');pill.id='ovPill';pill.type='button';pill.className='ovpill';pill.onclick=()=>{if(window.setTab){setTab('deco');setPanel(true);setTimeout(()=>{const d=$('#ovSeg').closest('details');if(d)d.open=true;$('#ovSeg').scrollIntoView({block:'center'})},120)}};$('#secPrev').appendChild(pill)}
+    const n2=(S.ovMode==='split'&&!window.__paging)?overflowPages():0;pill.hidden=!n2;if(n2)pill.textContent=`📑 저장하면 약 ${n2}장으로 나눠져요`}catch(e){}return r}}
+{const __eo=exportOne;exportOne=async function(){
+  if(S.ovMode==='split'&&fixedRatio()&&typeof html2canvas==='function'){const has=S.whole?(S.raw||'').trim():S.blocks.some(b=>b.sel);
+    if(has&&overflowPages()){const o=Object.assign({num:true,head:false,credit:true},S.splitOpt||{},{ratio:S.ratio,balance:true});toast('글이 길어서 비율에 맞게 나눠서 저장해요');return makePages(o)}}
+  return __eo.apply(this,arguments)};$('#imgBtn').onclick=()=>exportOne()}
+setTimeout(()=>{try{fitSoon()}catch(e){}},50);
 
 </script>
 </body>
