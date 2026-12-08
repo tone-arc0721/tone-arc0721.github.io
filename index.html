@@ -82,7 +82,7 @@ main{min-height:calc(100vh - 60px);display:flex;align-items:center;justify-conte
         <span><b>HTML 미리보기</b><small>HTML을 넣어 바로 확인하고 파일·이미지로 저장해요</small></span>
       </a>
     </div>
-    <div class="foot">화면 모드와 PC/모바일 설정은 세 곳에 똑같이 적용돼요.<br><span class="ver">V.1.4</span></div>
+    <div class="foot">화면 모드와 PC/모바일 설정은 세 곳에 똑같이 적용돼요.<br><span class="ver" id="ver" title="발췌 · 페르소나 서랍 · HTML 미리보기 중 하나라도 고쳐지면 자동으로 올라가요">V.1.5</span></div>
   </div>
 </main>
 <script>
@@ -94,6 +94,17 @@ main{min-height:calc(100vh - 60px);display:flex;align-items:center;justify-conte
   function sync(){ document.querySelectorAll("#uiSeg [data-ui]").forEach(function(b){ b.setAttribute("aria-pressed", b.dataset.ui===pref()); }); }
   document.getElementById("uiSeg").addEventListener("click", function(e){ var b=e.target.closest("[data-ui]"); if(!b) return; try{ localStorage.setItem("excerpt-ui", b.dataset.ui); }catch(_){} window.__applyUI(); sync(); });
   sync();
+})();
+/* 버전: 세 사이트(발췌 · 페르소나 서랍 · HTML 미리보기) 파일이 GitHub에서 바뀐 횟수로 자동 계산 */
+(function(){
+  var REPO="tone-arc0721/tone-arc0721.github.io",BASE="2026-12-08T12:48:00Z",BASE_N=4,MAJOR="V.1.";
+  var PATHS=["excerpt.html","persona/index.html","html/index.html"],KEY="scrap-ver",el=document.getElementById("ver");
+  function show(v){if(!v||!el)return;var d=v.date?new Date(v.date):null;el.textContent=MAJOR+v.n+(d?" · "+(d.getMonth()+1)+"월 "+d.getDate()+"일 수정":"")}
+  var c=null;try{c=JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){}
+  if(c)show(c);if(c&&Date.now()-c.at<10*60*1000)return;
+  Promise.all(PATHS.map(function(p){return fetch("https://api.github.com/repos/"+REPO+"/commits?per_page=100&since="+BASE+"&path="+encodeURIComponent(p)).then(function(r){if(!r.ok)throw 0;return r.json()})})).then(function(lists){
+    var seen={},n=0,last=0;lists.forEach(function(l){(l||[]).forEach(function(x){if(!x||seen[x.sha]||(x.parents&&x.parents.length>1))return;seen[x.sha]=1;n++;var t=Date.parse(x.commit&&x.commit.committer&&x.commit.committer.date||"");if(t>last)last=t})});
+    var v={n:BASE_N+n,date:last||null,at:Date.now()};try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}show(v)}).catch(function(){});
 })();
 </script>
 </body>
