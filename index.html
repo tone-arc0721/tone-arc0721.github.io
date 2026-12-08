@@ -103,7 +103,7 @@ main{min-height:calc(100vh - 60px);display:flex;align-items:center;justify-conte
 /* 버전: 네 사이트(발췌 · 프롬 서랍 · HTML 미리보기 · 위젯 만들기) 파일이 GitHub에서 바뀐 횟수로 자동 계산 */
 (function(){
   var REPO="tone-arc0721/tone-arc0721.github.io",BASE="2026-12-08T12:48:00Z",BASE_N=4,MAJOR="V.1.";
-  var PATHS=["excerpt.html","persona/index.html","html/index.html","widget/index.html"],KEY="scrap-ver",el=document.getElementById("ver");
+  var PATHS=["excerpt.html","persona/index.html","html/index.html","widget/index.html","kit/style-kit.js"],KEY="scrap-ver",el=document.getElementById("ver");
   function show(v){if(!v||!el)return;el.textContent=MAJOR+v.n}
   var c=null;try{c=JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){}
   if(c)show(c);if(c&&Date.now()-c.at<10*60*1000)return;
