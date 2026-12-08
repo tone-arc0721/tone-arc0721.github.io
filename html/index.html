@@ -132,6 +132,43 @@ html.L-mo #code{font-size:12.5px}
 .busy{position:fixed;inset:0;z-index:60;display:none;place-items:center;background:rgba(0,0,0,.25)}
 .busy.on{display:grid}
 .busy span{background:var(--card);border-radius:14px;padding:14px 20px;font-size:14px;font-weight:700;box-shadow:0 10px 30px rgba(0,0,0,.2)}
+
+.mbox.wide{width:min(760px,100%)}
+.mbox>*{flex-shrink:0}
+.aih{display:flex;justify-content:space-between;align-items:center}
+.aicon{border:1px solid var(--line2);border-radius:12px;padding:10px 12px;background:var(--soft)}
+.aicon summary{cursor:pointer;font-size:13.5px;font-weight:700}
+.aicon .hint{margin:8px 0}
+.airow{display:flex;gap:6px;margin-top:6px}
+.airow input,.airow select,.aiin{flex:1;height:38px;border:1px solid var(--line2);border-radius:10px;background:var(--card);padding:0 10px;font-size:13px;width:100%}
+.flab{font-size:12.5px;font-weight:700;color:var(--sub);margin-bottom:-6px}
+.aita{width:100%;min-height:120px;border:1px solid var(--line2);border-radius:12px;background:var(--code);padding:10px 12px;font:12.5px/1.65 ui-monospace,Menlo,Consolas,'Noto Sans KR',monospace;resize:vertical}
+.aichips{display:flex;flex-wrap:wrap;gap:6px}
+.aichips .chip[aria-pressed="true"]{background:var(--ink);color:var(--card);border-color:var(--ink);font-weight:700}
+.aisw{display:flex;gap:6px;align-items:center}
+.aisw button{width:30px;height:30px;border-radius:50%;border:2px solid var(--card);box-shadow:0 0 0 1px var(--line2);padding:0}
+.aisw button[aria-pressed="true"]{box-shadow:0 0 0 2px var(--ink)}
+.aisw input[type=color]{width:36px;height:30px;border:1px solid var(--line2);border-radius:8px;background:var(--card);padding:2px}
+.aibtns{display:flex;gap:8px;flex-wrap:wrap}
+.aibtns .ib{flex:1;height:42px}
+.aiprog{display:flex;align-items:center;gap:10px;justify-content:space-between;background:var(--soft);border-radius:10px;padding:8px 12px;font-size:13px;font-weight:700}
+.aihist{display:flex;flex-direction:column;gap:6px;max-height:220px;overflow:auto}
+.aihi{display:flex;gap:6px}
+.aiho{flex:1;text-align:left;border:1px solid var(--line2);background:var(--card);border-radius:10px;padding:7px 10px;display:flex;flex-direction:column;gap:1px}
+.aiho:hover{border-color:var(--ink)}
+.aiho b{font-size:13px}.aiho small{font-size:11.5px;color:var(--sub)}
+.chip.ai{background:linear-gradient(135deg,#7c3aed,#db2777);color:#fff;border-color:transparent;font-weight:700}
+/* 크기 줄 */
+.sizes{display:flex;gap:6px;flex-wrap:wrap;align-items:center;width:100%}
+.sizes .grp{font-size:11.5px;color:var(--faint);font-weight:700}
+.stp{display:flex;align-items:center;border:1px solid var(--line2);border-radius:10px;overflow:hidden;background:var(--card)}
+.stp button{border:0;background:none;width:28px;height:32px;font-size:15px}
+.stp button:hover{background:var(--soft)}
+.stp input{width:60px;height:32px;border:0;border-left:1px solid var(--line2);border-right:1px solid var(--line2);text-align:center;font-size:12.5px;background:var(--card);font-variant-numeric:tabular-nums}
+.stp span{font-size:11px;color:var(--sub);padding:0 6px}
+.chip.tg[aria-pressed="true"]{background:var(--ink);color:var(--card);border-color:var(--ink);font-weight:700}
+html.L-mo .sizes{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+html.L-mo .sizes>*{flex:none}
 </style>
 </head>
 <body>
@@ -147,6 +184,7 @@ html.L-mo #code{font-size:12.5px}
   <section class="ed" aria-label="HTML 코드">
     <div class="edbar">
       <b>HTML 코드</b>
+      <button class="chip ai" id="aiBtn" type="button">✨ AI로 만들기</button>
       <button class="chip" id="openBtn" type="button">📂 파일 열기</button>
       <button class="chip" id="pasteBtn" type="button">📋 붙여넣기</button>
       <button class="chip" id="sampleBtn" type="button">예시</button>
@@ -162,10 +200,12 @@ html.L-mo #code{font-size:12.5px}
 
   <section class="pv" aria-label="미리보기">
     <div class="pvbar">
-      <div class="seg" id="devSeg" role="group" aria-label="미리보기 크기">
-        <button type="button" data-dev="mo">📱 모바일</button><button type="button" data-dev="tab">태블릿</button><button type="button" data-dev="pc">💻 PC</button><button type="button" data-dev="custom">직접</button>
+      <div class="sizes" id="sizes" role="group" aria-label="미리보기 크기">
+        <span class="grp">기기</span><div class="seg"><button type="button" data-dev="mo">📱 모바일</button><button type="button" data-dev="tab">태블릿</button><button type="button" data-dev="pc">💻 PC</button></div>
+        <span class="grp">이미지</span><div class="seg"><button type="button" data-dev="c34">3:4</button><button type="button" data-dev="c45">4:5</button><button type="button" data-dev="c11">1:1</button><button type="button" data-dev="c916">9:16</button><button type="button" data-dev="c169">16:9</button></div>
+        <span class="grp">직접</span><div class="stp"><button type="button" data-st="w" data-d="-10" aria-label="가로 줄이기">−</button><input id="wIn" type="number" min="200" max="3000" inputmode="numeric" aria-label="가로(px)"><button type="button" data-st="w" data-d="10" aria-label="가로 늘리기">＋</button></div><span style="color:var(--faint)">×</span><div class="stp"><button type="button" data-st="h" data-d="-10" aria-label="세로 줄이기">−</button><input id="hIn" type="number" min="200" max="6000" inputmode="numeric" aria-label="세로(px)"><button type="button" data-st="h" data-d="10" aria-label="세로 늘리기">＋</button></div>
+        <button class="chip tg" id="autoHBtn" type="button" title="내용이 세로보다 길면 미리보기를 내용 끝까지 늘려요">↕ 길면 늘리기</button>
       </div>
-      <div class="sz" id="szBox"><input id="wIn" type="number" min="200" max="3000" inputmode="numeric" aria-label="가로(px)"><span>×</span><input id="hIn" type="number" min="200" max="6000" inputmode="numeric" aria-label="세로(px)"></div>
       <div class="zbox" role="group" aria-label="보기 크기"><button type="button" class="zb" id="zOut" aria-label="작게 보기">−</button><button type="button" class="zp" id="zPct" title="눌러서 화면에 맞추기">맞춤</button><button type="button" class="zb" id="zIn" aria-label="크게 보기">＋</button></div>
       <div class="seg" id="zSeg" role="group" aria-label="맞춤 방식"><button type="button" data-z="fit">화면 맞춤</button><button type="button" data-z="width">가로 맞춤</button><button type="button" data-z="100">100%</button></div>
       <button class="chip" id="reloadBtn" type="button" title="미리보기 다시 그리기">↻</button>
@@ -202,7 +242,7 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const root=document.documentElement;
 try{localStorage.setItem("scrap-last","html")}catch(e){}
 const H2C="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js";
-const DEV={mo:[390,844],tab:[768,1024],pc:[1280,800]};
+const DEV={mo:[390,844],tab:[768,1024],pc:[1280,800],c34:[1080,1440],c45:[1080,1350],c11:[1080,1080],c916:[1080,1920],c169:[1920,1080]};
 const KEY="html-viewer-v1";
 let st={code:"",dev:"mo",w:390,h:844,range:"full",scale:2,fmt:"png",trans:false,pane:"code"};
 try{Object.assign(st,JSON.parse(localStorage.getItem(KEY)||"{}"))}catch(e){}
@@ -224,17 +264,18 @@ addEventListener("message",function(ev){var m=ev.data||{};if(m.scrap!=="shot")re
  if(window.html2canvas)return go();var s=document.createElement("script");s.src="${H2C}";s.onload=go;s.onerror=function(){P.postMessage({scrap:"shotErr",msg:"lib"},"*")};document.head.appendChild(s)})})();<\/script>`;
 function withBridge(code){if(/<\/body\s*>/i.test(code))return code.replace(/<\/body\s*>(?![\s\S]*<\/body\s*>)/i,BRIDGE+"</body>");if(/<\/html\s*>/i.test(code))return code.replace(/<\/html\s*>(?![\s\S]*<\/html\s*>)/i,BRIDGE+"</html>");return code+BRIDGE}
 let renderT=0;
-function render(){const code=st.code||"";$("#empty").hidden=!!code.trim();$("#pv").srcdoc=code.trim()?withBridge(code):"<!DOCTYPE html><html><body></body></html>";}
+function render(){const code=st.code||"";contentH=0;fit();$("#empty").hidden=!!code.trim();$("#pv").srcdoc=code.trim()?withBridge(code):"<!DOCTYPE html><html><body></body></html>";}
 function renderSoon(){clearTimeout(renderT);renderT=setTimeout(render,350)}
 /* 크기 · 화면에 맞게 줄이기 */
 let contentH=0;
 if(st.zoom==null)st.zoom="fit";
 function autoK(){const stage=$("#stage");const pad=root.classList.contains("L-mo")?28:48;const aw=Math.max(160,stage.clientWidth-pad),ah=Math.max(160,stage.clientHeight-pad);
-  if(st.zoom==="fit")return Math.min(1,aw/st.w,ah/st.h);if(st.zoom==="width")return Math.min(2,aw/st.w);if(st.zoom==="100")return 1;return Math.max(.1,Math.min(3,(+st.zoom||100)/100))}
+  if(st.zoom==="fit")return Math.min(1,aw/st.w,ah/effH());if(st.zoom==="width")return Math.min(2,aw/st.w);if(st.zoom==="100")return 1;return Math.max(.1,Math.min(3,(+st.zoom||100)/100))}
 let curK=1;
-function fit(){const w=st.w,h=st.h;const k=autoK();curK=k;
+const effH=()=>st.autoH&&contentH>st.h?contentH:st.h;
+function fit(){const w=st.w,h=effH();const k=autoK();curK=k;
   const f=$("#frame"),ifr=$("#pv");ifr.style.width=w+"px";ifr.style.height=h+"px";ifr.style.transform=`scale(${k})`;f.style.width=Math.round(w*k)+"px";f.style.height=Math.round(h*k)+"px";
-  $("#zoomTx").textContent=`${w} × ${h}px${contentH>h+2?` · 전체 길이 ${contentH}px`:""}`;$("#wIn").value=w;$("#hIn").value=h;
+  $("#zoomTx").textContent=`${w} × ${h}px${contentH>h+2?` · 전체 길이 ${contentH}px`:""}`;$("#wIn").value=w;$("#hIn").value=st.h;
   $("#zPct").textContent=Math.round(k*100)+"%";$$("#zSeg [data-z]").forEach(b=>b.setAttribute("aria-pressed",String(st.zoom)===b.dataset.z))}
 const ZSTEPS=[25,33,50,67,75,90,100,110,125,150,175,200,250,300];
 function zoomStep(d){const cur=Math.round(curK*100);let n;if(d>0)n=ZSTEPS.find(v=>v>cur+1)||300;else n=[...ZSTEPS].reverse().find(v=>v<cur-1)||25;st.zoom=String(n);save();fit()}
@@ -245,7 +286,7 @@ $("#stage").addEventListener("wheel",e=>{if(!(e.ctrlKey||e.metaKey))return;e.pre
 /* 테두리를 끌어서 크기 바꾸기 */
 function dragSize(el,axis){el.addEventListener("pointerdown",e=>{e.preventDefault();el.setPointerCapture(e.pointerId);el.classList.add("on");const sx=e.clientX,sy=e.clientY,w0=st.w,h0=st.h,k=curK;$("#pv").style.pointerEvents="none";
   const mv=ev=>{if(axis==="x")st.w=Math.round(Math.max(200,Math.min(3000,w0+(ev.clientX-sx)/k*(st.zoom==="fit"||st.zoom==="width"?1:1))));else st.h=Math.round(Math.max(200,Math.min(6000,h0+(ev.clientY-sy)/k)));
-    if(st.dev!=="custom"){st.dev="custom";$$("#devSeg [data-dev]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.dev==="custom"));$("#szBox").style.display=""}fit()};
+    if(axis==="y")st.autoH=false;if(st.dev!=="custom"){st.dev="custom"}sizeSync();fit()};
   const up=()=>{el.classList.remove("on");$("#pv").style.pointerEvents="";el.removeEventListener("pointermove",mv);el.removeEventListener("pointerup",up);el.removeEventListener("pointercancel",up);save()};
   el.addEventListener("pointermove",mv);el.addEventListener("pointerup",up);el.addEventListener("pointercancel",up)})}
 dragSize($("#rh"),"x");dragSize($("#rv"),"y");
@@ -299,11 +340,14 @@ addEventListener("dragover",e=>{if([...(e.dataTransfer&&e.dataTransfer.types||[]
 addEventListener("drop",e=>{const f=e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files[0];dragN=0;$("#drop").hidden=true;if(!f)return;e.preventDefault();readFile(f)});
 
 /* ---------- 미리보기 크기 ---------- */
-function setDev(d){st.dev=d;if(DEV[d]){st.w=DEV[d][0];st.h=DEV[d][1]}$$("#devSeg [data-dev]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.dev===d));$("#szBox").style.display=d==="custom"?"":"none";save();fit()}
-$("#devSeg").onclick=e=>{const b=e.target.closest("[data-dev]");if(b)setDev(b.dataset.dev)};
+function sizeSync(){$$("#sizes [data-dev]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.dev===st.dev));$("#autoHBtn").setAttribute("aria-pressed",!!st.autoH)}
+function setDev(d){st.dev=d;if(DEV[d]){st.w=DEV[d][0];st.h=DEV[d][1]}sizeSync();save();fit()}
+$("#sizes").addEventListener("click",e=>{const b=e.target.closest("[data-dev]");if(b){setDev(b.dataset.dev);return}
+  const s=e.target.closest("[data-st]");if(s){const k=s.dataset.st,d=+s.dataset.d*(e.shiftKey?10:1);st[k]=Math.max(200,Math.min(k==="w"?3000:6000,(st[k]||0)+d));if(k==="h")st.autoH=false;st.dev="custom";sizeSync();save();fit();return}
+  if(e.target.closest("#autoHBtn")){st.autoH=!st.autoH;sizeSync();save();fit();toast(st.autoH?"내용이 길면 미리보기를 끝까지 늘려요":"정한 세로 크기로 보여요")}});
 const clampN=(v,a,b,d)=>{v=parseInt(v,10);return isFinite(v)?Math.max(a,Math.min(b,v)):d};
-$("#wIn").onchange=e=>{st.w=clampN(e.target.value,200,3000,st.w);save();fit()};
-$("#hIn").onchange=e=>{st.h=clampN(e.target.value,200,6000,st.h);save();fit()};
+$("#wIn").onchange=e=>{st.w=clampN(e.target.value,200,3000,st.w);st.dev="custom";sizeSync();save();fit()};
+$("#hIn").onchange=e=>{st.h=clampN(e.target.value,200,6000,st.h);st.autoH=false;st.dev="custom";sizeSync();save();fit()};
 $("#reloadBtn").onclick=()=>{render();toast("다시 그렸어요")};
 function segBind(id,key,conv){const el=$(id);const sync=()=>$$(id+" [data-v]").forEach(b=>b.setAttribute("aria-pressed",String(st[key])===b.dataset.v));el.onclick=e=>{const b=e.target.closest("[data-v]");if(!b)return;st[key]=conv?conv(b.dataset.v):b.dataset.v;sync();save();if(key==="fmt")transSync()};sync()}
 segBind("#rangeSeg","range");segBind("#scaleSeg","scale",Number);segBind("#fmtSeg","fmt");
@@ -350,6 +394,100 @@ $("#layBtn").onclick=()=>{const mo=root.classList.contains("L-mo");try{localStor
 addEventListener("resize",()=>{lay()});
 function setPane(p,quiet){st.pane=p;$("#work").dataset.pane=p;$$("#mtabs [data-pane]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.pane===p));if(!quiet)save();if(p==="view")setTimeout(fit,20)}
 $("#mtabs").onclick=e=>{const b=e.target.closest("[data-pane]");if(b)setPane(b.dataset.pane)};
+
+
+/* ---------- ✨ AI로 만들기 : 바로 만들기(Claude 키) + 요청문 복사 + 만든 것 모아 보기 ---------- */
+const AI_KEY="html-ai-v1",AI_HIST="html-ai-history";
+let ai={key:"",model:"claude-sonnet-5-5",ooc:"",sty:"rc",mood:"설렘",col:"#f472b6",size:"c34",wish:""};
+try{Object.assign(ai,JSON.parse(localStorage.getItem(AI_KEY)||"{}"))}catch(e){}
+const aiSave=()=>{try{localStorage.setItem(AI_KEY,JSON.stringify(ai))}catch(e){}};
+const AI_STY=[["rc","🧾 영수증"],["mg","📰 잡지 표지"],["gm","🎮 게임 상태창"],["lt","💌 편지"],["ms","💬 메신저 캡처"],["free","🎲 AI에게 맡기기"]];
+const AI_MOOD=["설렘","잔잔","어두움","장난스러움","고급스러움"];
+const AI_COL=["#f472b6","#f59e0b","#22c55e","#3b82f6","#8b5cf6","#18181b"];
+const AI_SIZE=[["c34","3:4 카드",1080,1440],["c45","4:5",1080,1350],["c11","정사각",1080,1080],["c916","스토리 9:16",1080,1920],["free","길이 자유",1080,0]];
+const AI_MODEL=[["claude-sonnet-5-5","Sonnet 5.5 · 추천 (한 장 약 50~60원)"],["claude-haiku-5-5","Haiku 5.5 · 저렴 (한 장 약 3원)"],["claude-opus-5-5","Opus 5.5 · 고품질 (한 장 약 120원)"]];
+function aiHist(){try{const a=JSON.parse(localStorage.getItem(AI_HIST)||"[]");return Array.isArray(a)?a:[]}catch(e){return[]}}
+function aiHistAdd(html,how){const a=aiHist();const t=(/<title[^>]*>([\s\S]*?)<\/title>/i.exec(html)||[])[1];const sty=AI_STY.find(x=>x[0]===ai.sty);
+  a.unshift({id:Date.now().toString(36),at:Date.now(),title:(t||"").replace(/<[^>]+>/g,"").trim().slice(0,40)||((ai.ooc.split("\n").find(l=>l.trim())||"카드").replace(/^[^:：]*[:：]\s*/,"").slice(0,30)),sty:sty?sty[1]:"",how,html});
+  while(a.length>20)a.pop();try{localStorage.setItem(AI_HIST,JSON.stringify(a))}catch(e){a.splice(10);try{localStorage.setItem(AI_HIST,JSON.stringify(a))}catch(_){}}}
+function aiPrompt(){const st0=AI_STY.find(x=>x[0]===ai.sty);const sz=AI_SIZE.find(x=>x[0]===ai.size)||AI_SIZE[0];
+  const size=sz[3]?`가로 ${sz[2]}px × 세로 ${sz[3]}px (${sz[1]}) 한 장에 딱 맞게`:`가로 ${sz[2]}px, 세로 길이는 내용에 맞게 자유롭게`;
+  return `아래 [내용]으로 한 장짜리 HTML 카드를 만들어 줘.
+- 스타일: ${ai.sty==="free"?"내용에 가장 어울리는 걸로 자유롭게":st0[1].replace(/^\S+\s/,"")}
+- 분위기: ${ai.mood}
+- 포인트 색: ${ai.col}
+- 크기: ${size}
+${ai.wish.trim()?`- 더 바라는 점: ${ai.wish.trim()}\n`:""}- 하나의 완성된 HTML 문서(<!DOCTYPE html>부터 </html>까지, <style> 포함)로. 외부 이미지 링크와 <script>는 쓰지 말고, 글꼴은 Google Fonts 링크만 허용
+- 장식은 CSS(그라데이션, 테두리, 도형, 이모지)로 표현
+- [내용]의 글자는 그대로, 빠뜨리지 말 것
+- 설명이나 마크다운 없이 HTML 코드만 답해 줘
+
+[내용]
+${ai.ooc.trim()}`}
+function extractHtml(t){let s=String(t||"");const f=/```(?:html|HTML)?\s*\n?([\s\S]*?)```/.exec(s);if(f&&/<[a-z!]/i.test(f[1]))s=f[1];
+  const a=s.search(/<!DOCTYPE html|<html[\s>]/i);if(a>0)s=s.slice(a);const z=s.toLowerCase().lastIndexOf("</html>");if(z>0)s=s.slice(0,z+7);return s.trim()}
+function looksWrapped(t){return /```/.test(t)||(/<!DOCTYPE html|<html[\s>]/i.test(t)&&!/^\s*(<!DOCTYPE|<html|<!--)/i.test(t))}
+/* 코드 칸에 AI 답을 통째로 붙여넣어도 HTML만 남기기 */
+code.addEventListener("paste",e=>{const t=e.clipboardData&&e.clipboardData.getData("text/plain");if(!t||!looksWrapped(t))return;const h=extractHtml(t);if(!h||h===t.trim())return;
+  e.preventDefault();const a=code.selectionStart,b=code.selectionEnd;code.setRangeText(h,a,b,"end");code.dispatchEvent(new Event("input"));toast("AI 설명 글은 빼고 HTML만 넣었어요")});
+let aiAbort=null;
+function aiModal(){const H=aiHist();const conn=!!ai.key;
+  modal(`<div class="aih"><b>✨ AI로 만들기</b><button class="ib" data-close aria-label="닫기">✕</button></div>
+  <details class="aicon" ${conn?"":"open"}><summary>${conn?`🔗 Claude 연결됨 · ${esc((AI_MODEL.find(m=>m[0]===ai.model)||AI_MODEL[0])[1].split(" · ")[0])}`:"🔌 Claude 연결 (바로 만들기를 쓰려면 한 번만)"}</summary>
+    <p class="hint">Claude Console에서 받은 API 키를 넣어요. 키는 <b>이 브라우저에만</b> 저장되고, 사용료는 내 Console 계정에서 나가요. 키가 없으면 아래 ‘요청문 복사’로 구독 중인 Claude 채팅에서 무료로 만들 수 있어요.</p>
+    <div class="airow"><input type="password" id="aiKey" placeholder="sk-ant-로 시작하는 키" value="${esc(ai.key)}" autocomplete="off"><button class="ib" id="aiKeyShow" type="button">보기</button></div>
+    <div class="airow"><select id="aiModel">${AI_MODEL.map(([v,l])=>`<option value="${v}" ${ai.model===v?"selected":""}>${l}</option>`).join("")}</select>${conn?`<button class="ib" id="aiKeyDel" type="button">키 지우기</button>`:""}</div>
+  </details>
+  <label class="flab">OOC 결과 (AI 채팅방에서 받은 답)</label><textarea id="aiOoc" class="aita" placeholder="예)&#10;제목: 우석의 2026 결산&#10;호감도: 87&#10;한 줄: “…들켰네.”">${esc(ai.ooc)}</textarea>
+  <label class="flab">스타일</label><div class="aichips" data-k="sty">${AI_STY.map(([v,l])=>`<button type="button" class="chip" data-v="${v}" aria-pressed="${ai.sty===v}">${l}</button>`).join("")}</div>
+  <label class="flab">분위기</label><div class="aichips" data-k="mood">${AI_MOOD.map(v=>`<button type="button" class="chip" data-v="${v}" aria-pressed="${ai.mood===v}">${v}</button>`).join("")}</div>
+  <label class="flab">포인트 색</label><div class="aisw">${AI_COL.map(c=>`<button type="button" data-col="${c}" aria-pressed="${ai.col===c}" style="background:${c}" aria-label="${c}"></button>`).join("")}<input type="color" id="aiColor" value="${esc(ai.col)}" aria-label="직접 고르기"></div>
+  <label class="flab">크기</label><div class="aichips" data-k="size">${AI_SIZE.map(([v,l])=>`<button type="button" class="chip" data-v="${v}" aria-pressed="${ai.size===v}">${l}</button>`).join("")}</div>
+  <label class="flab">더 바라는 점 (선택)</label><input type="text" id="aiWish" class="aiin" value="${esc(ai.wish)}" placeholder="예: 호감도를 하트 게이지로, 글씨는 손글씨 느낌">
+  <div class="aibtns"><button class="ib dk" id="aiGo" type="button">✨ 바로 만들기</button><button class="ib" id="aiCopy" type="button">📋 요청문 복사</button><button class="ib" id="aiPaste" type="button">📥 받은 답 붙여넣기</button></div>
+  <div class="aiprog" id="aiProg" hidden><span id="aiProgTx">만드는 중…</span><button class="ib" id="aiStop" type="button">멈추기</button></div>
+  <p class="hint" id="aiHint">‘요청문 복사’ → Claude 채팅에 붙여넣기 → 받은 답 전체를 복사해서 ‘받은 답 붙여넣기’. 설명 글이 섞여 있어도 HTML만 골라 넣어요.</p>
+  ${H.length?`<label class="flab">만든 것 ${H.length}개</label><div class="aihist">${H.map(h=>`<div class="aihi" data-id="${h.id}"><button type="button" class="aiho" data-open="${h.id}"><b>${esc(h.title)}</b><small>${esc(h.sty)} · ${new Date(h.at).toLocaleString("ko-KR",{month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit"})} · ${h.how==="api"?"바로 만들기":"붙여넣기"}</small></button><button type="button" class="ib" data-del="${h.id}" aria-label="지우기">✕</button></div>`).join("")}</div>`:""}`,()=>{
+    $("#mbox").classList.add("wide");
+    const sync=()=>{ai.ooc=$("#aiOoc").value;ai.wish=$("#aiWish").value;ai.key=$("#aiKey").value.trim();ai.model=$("#aiModel").value;aiSave()};
+    ["#aiOoc","#aiWish","#aiKey"].forEach(s=>$(s).addEventListener("input",sync));$("#aiModel").onchange=sync;
+    $("#aiKeyShow").onclick=()=>{const k=$("#aiKey");k.type=k.type==="password"?"text":"password";$("#aiKeyShow").textContent=k.type==="password"?"보기":"숨기기"};
+    if($("#aiKeyDel"))$("#aiKeyDel").onclick=()=>{ai.key="";aiSave();aiModal();toast("키를 지웠어요")};
+    $("#mbox").querySelectorAll(".aichips").forEach(g=>g.onclick=e=>{const b=e.target.closest("[data-v]");if(!b)return;ai[g.dataset.k]=b.dataset.v;aiSave();g.querySelectorAll("[data-v]").forEach(x=>x.setAttribute("aria-pressed",x===b))});
+    const swSync=()=>$("#mbox").querySelectorAll("[data-col]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.col===ai.col));
+    $("#mbox").querySelector(".aisw").onclick=e=>{const b=e.target.closest("[data-col]");if(!b)return;ai.col=b.dataset.col;$("#aiColor").value=ai.col;aiSave();swSync()};
+    $("#aiColor").oninput=e=>{ai.col=e.target.value;aiSave();swSync()};
+    $("#aiCopy").onclick=async()=>{sync();if(!ai.ooc.trim()){toast("OOC 결과를 먼저 넣어 주세요");$("#aiOoc").focus();return}try{await navigator.clipboard.writeText(aiPrompt());toast("요청문을 복사했어요 · Claude 채팅에 붙여넣어 보내세요")}catch(e){toast("복사가 막혀 있어요")}};
+    $("#aiPaste").onclick=async()=>{let t="";try{t=await navigator.clipboard.readText()}catch(e){}if(!t||!/<[a-z!]/i.test(t)){closeModal();if(root.classList.contains("L-mo"))setPane("code");code.focus();toast("코드 칸에 붙여넣어 주세요 · 설명 글은 알아서 빼요");return}
+      const h=extractHtml(t);aiHistAdd(h,"paste");closeModal();aiApply(h,"받은 HTML을 넣었어요")};
+    $("#aiGo").onclick=()=>{sync();if(!ai.ooc.trim()){toast("OOC 결과를 먼저 넣어 주세요");$("#aiOoc").focus();return}
+      if(!ai.key){$("#mbox").querySelector(".aicon").open=true;$("#aiKey").focus();toast("바로 만들려면 Claude 키가 필요해요 · 없으면 ‘요청문 복사’를 써 주세요");return}aiGenerate()};
+    const hl=$("#mbox").querySelector(".aihist");if(hl)hl.onclick=e=>{const o=e.target.closest("[data-open]"),d=e.target.closest("[data-del]");
+      if(d){const a=aiHist().filter(x=>x.id!==d.dataset.del);try{localStorage.setItem(AI_HIST,JSON.stringify(a))}catch(_){}aiModal();return}
+      if(o){const h=aiHist().find(x=>x.id===o.dataset.open);if(!h)return;closeModal();aiApply(h.html,`‘${h.title}’을(를) 열었어요`)}};
+  })}
+function aiApply(html,msg){if(st.code&&st.code.trim()&&st.code!==html&&!aiHist().some(h=>h.html===st.code)){aiHistKeep(st.code)}
+  const sz=AI_SIZE.find(x=>x[0]===ai.size);if(sz){if(sz[3])setDev(ai.size);else{st.w=sz[2];setDev("custom");st.autoH=true;save();fit();sizeSync()}}
+  setCode(html,msg)}
+function aiHistKeep(html){const a=aiHist();a.unshift({id:Date.now().toString(36)+"k",at:Date.now(),title:((/<title[^>]*>([\s\S]*?)<\/title>/i.exec(html)||[])[1]||"이전 코드").slice(0,40),sty:"📄 이전 코드",how:"paste",html});while(a.length>20)a.pop();try{localStorage.setItem(AI_HIST,JSON.stringify(a))}catch(e){}}
+async function aiGenerate(){const prog=$("#aiProg"),tx=$("#aiProgTx");prog.hidden=false;$("#aiGo").disabled=true;tx.textContent="AI에게 보내는 중…";
+  aiAbort=new AbortController();$("#aiStop").onclick=()=>{try{aiAbort.abort()}catch(e){}};
+  let out="";const t0=Date.now();
+  try{const r=await fetch("https://api.anthropic.com/v1/messages",{method:"POST",signal:aiAbort.signal,headers:{"content-type":"application/json","x-api-key":ai.key,"anthropic-version":"2023-06-01","anthropic-dangerous-direct-browser-access":"true"},
+      body:JSON.stringify({model:ai.model,max_tokens:16000,stream:true,system:"너는 한 장짜리 SNS용 카드를 만드는 웹 디자이너야. 요청받은 내용을 정확히 담은, 완성된 하나의 HTML 문서만 답해. 설명은 쓰지 마.",messages:[{role:"user",content:aiPrompt()}]})});
+    if(!r.ok){let m="";try{const j=await r.json();m=(j.error&&j.error.message)||""}catch(e){}
+      throw new Error(r.status===401?"키가 맞지 않아요. 키를 다시 확인해 주세요":r.status===403?"이 키로는 쓸 수 없어요 ("+m+")":r.status===429?"요청이 많아요. 잠시 뒤 다시 해 주세요":r.status===529?"Claude가 지금 바빠요. 잠시 뒤 다시 해 주세요":/credit|balance/i.test(m)?"Console 크레딧이 부족해요. 충전 후 다시 해 주세요":r.status===404?"모델 이름을 찾지 못했어요. 다른 모델을 골라 주세요":"만들지 못했어요 ("+r.status+(m?" · "+m:"")+")")}
+    const rd=r.body.getReader(),dec=new TextDecoder();let buf="";
+    for(;;){const {done,value}=await rd.read();if(done)break;buf+=dec.decode(value,{stream:true});let i;
+      while((i=buf.indexOf("\n"))>=0){const line=buf.slice(0,i).trim();buf=buf.slice(i+1);if(!line.startsWith("data:"))continue;let j;try{j=JSON.parse(line.slice(5))}catch(e){continue}
+        if(j.type==="content_block_delta"&&j.delta&&j.delta.text){out+=j.delta.text;tx.textContent=`만드는 중… ${out.length.toLocaleString()}자 · ${Math.round((Date.now()-t0)/1000)}초`}
+        else if(j.type==="error")throw new Error((j.error&&j.error.message)||"중간에 멈췄어요")}}
+    const html=extractHtml(out);if(!/<[a-z]/i.test(html))throw new Error("HTML이 오지 않았어요. 다시 해 주세요");
+    aiHistAdd(html,"api");closeModal();aiApply(html,"완성했어요! 마음에 안 들면 ✨에서 다시 만들기");
+  }catch(e){if(!$("#aiProg"))return;prog.hidden=true;$("#aiGo").disabled=false;
+    if(e.name==="AbortError"){toast("멈췄어요");return}
+    const msg=e.message&&!/Failed to fetch|NetworkError|Load failed/i.test(e.message)?e.message:"연결하지 못했어요. 인터넷 연결이나 키를 확인해 주세요";$("#aiHint").textContent="⚠️ "+msg;toast(msg)}}
+$("#aiBtn").onclick=aiModal;
 
 stat();setDev(st.dev||"mo");if(st.dev==="custom"){st.w=st.w||390;st.h=st.h||844;fit()}th();lay();render();
 }
