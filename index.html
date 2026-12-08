@@ -99,7 +99,7 @@ main{min-height:calc(100vh - 60px);display:flex;align-items:center;justify-conte
 (function(){
   var REPO="tone-arc0721/tone-arc0721.github.io",BASE="2026-12-08T12:48:00Z",BASE_N=4,MAJOR="V.1.";
   var PATHS=["excerpt.html","persona/index.html","html/index.html"],KEY="scrap-ver",el=document.getElementById("ver");
-  function show(v){if(!v||!el)return;var d=v.date?new Date(v.date):null;el.textContent=MAJOR+v.n+(d?" · "+(d.getMonth()+1)+"월 "+d.getDate()+"일 수정":"")}
+  function show(v){if(!v||!el)return;el.textContent=MAJOR+v.n}
   var c=null;try{c=JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){}
   if(c)show(c);if(c&&Date.now()-c.at<10*60*1000)return;
   Promise.all(PATHS.map(function(p){return fetch("https://api.github.com/repos/"+REPO+"/commits?per_page=100&since="+BASE+"&path="+encodeURIComponent(p)).then(function(r){if(!r.ok)throw 0;return r.json()})})).then(function(lists){
