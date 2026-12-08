@@ -416,13 +416,13 @@ const aiSave=()=>{try{localStorage.setItem(AI_KEY,JSON.stringify(ai))}catch(e){}
 const AI_STY=[["rc","🧾 영수증"],["mg","📰 잡지 표지"],["gm","🎮 게임 상태창"],["lt","💌 편지"],["ms","💬 메신저 캡처"],["free","🎲 AI에게 맡기기"]];
 const AI_MOOD=["설렘","잔잔","어두움","장난스러움","고급스러움"];
 const AI_COL=["#f472b6","#f59e0b","#22c55e","#3b82f6","#8b5cf6","#18181b"];
-const AI_SIZE=[["c34","3:4 카드",1080,1440],["c45","4:5",1080,1350],["c11","정사각",1080,1080],["c916","스토리 9:16",1080,1920],["free","길이 자유",1080,0]];
+const AI_SIZE=[["c34","3:4 카드",1080,1440],["c45","4:5",1080,1350],["c11","정사각",1080,1080],["c916","스토리 9:16",1080,1920],["free","길이 자유",1080,0],["auto","🎲 AI에게 맡기기",0,0]];
 function aiHist(){try{const a=JSON.parse(localStorage.getItem(AI_HIST)||"[]");return Array.isArray(a)?a:[]}catch(e){return[]}}
 function aiHistAdd(html,how){const a=aiHist();const t=(/<title[^>]*>([\s\S]*?)<\/title>/i.exec(html)||[])[1];const sty=AI_STY.find(x=>x[0]===ai.sty);
   a.unshift({id:Date.now().toString(36),at:Date.now(),title:(t||"").replace(/<[^>]+>/g,"").trim().slice(0,40)||((ai.ooc.split("\n").find(l=>l.trim())||"카드").replace(/^[^:：]*[:：]\s*/,"").slice(0,30)),sty:sty?sty[1]:"",how,html});
   while(a.length>20)a.pop();try{localStorage.setItem(AI_HIST,JSON.stringify(a))}catch(e){a.splice(10);try{localStorage.setItem(AI_HIST,JSON.stringify(a))}catch(_){}}}
 function aiPrompt(){const st0=AI_STY.find(x=>x[0]===ai.sty);const sz=AI_SIZE.find(x=>x[0]===ai.size)||AI_SIZE[0];
-  const size=sz[3]?`가로 ${sz[2]}px × 세로 ${sz[3]}px (${sz[1]}) 한 장에 딱 맞게`:`가로 ${sz[2]}px, 세로 길이는 내용에 맞게 자유롭게`;
+  const size=sz[0]==="auto"?`내용 양과 디자인에 가장 어울리게 직접 정해 줘. 1080×1440(3:4), 1080×1350(4:5), 1080×1080(정사각), 1080×1920(9:16), 1920×1080(가로형) 중에서 고르거나, 내용이 길면 가로 1080px에 세로는 내용 길이대로. 고른 크기는 <head> 안에 <meta name="scrap-size" content="1080x1440"> 형식으로 꼭 적어 줘(세로 자유면 content="1080xauto")`:sz[3]?`가로 ${sz[2]}px × 세로 ${sz[3]}px (${sz[1]}) 한 장에 딱 맞게`:`가로 ${sz[2]}px, 세로 길이는 내용에 맞게 자유롭게`;
   return `아래 [내용]으로 한 장짜리 HTML 카드를 만들어 줘.
 - 스타일: ${ai.sty==="free"?"내용에 가장 어울리는 걸로 자유롭게":st0[1].replace(/^\S+\s/,"")}
 - 분위기: ${ai.mood}
@@ -454,7 +454,7 @@ function aiModal(){const H=aiHist();const conn=!!curKey();const P=PROV[ai.prov];
   <label class="flab">OOC 결과 (AI 채팅방에서 받은 답)</label><textarea id="aiOoc" class="aita" placeholder="예)&#10;제목: 우석의 2026 결산&#10;호감도: 87&#10;한 줄: “…들켰네.”">${esc(ai.ooc)}</textarea>
   <label class="flab">스타일</label><div class="aichips" data-k="sty">${AI_STY.map(([v,l])=>`<button type="button" class="chip" data-v="${v}" aria-pressed="${ai.sty===v}">${l}</button>`).join("")}</div>
   <label class="flab">분위기</label><div class="aichips" data-k="mood">${AI_MOOD.map(v=>`<button type="button" class="chip" data-v="${v}" aria-pressed="${ai.mood===v}">${v}</button>`).join("")}</div>
-  <label class="flab">포인트 색</label><div class="aisw">${AI_COL.map(c=>`<button type="button" data-col="${c}" aria-pressed="${ai.col===c}" style="background:${c}" aria-label="${c}"></button>`).join("")}<input type="color" id="aiColor" value="${esc(ai.col)}" aria-label="직접 고르기"><input type="text" class="hexin" id="aiHex" value="${esc(ai.col)}" maxlength="7" placeholder="#aaccdd" spellcheck="false" autocomplete="off" aria-label="색상 코드"></div>
+  <label class="flab">포인트 색</label><div class="aisw">${AI_COL.map(c=>`<button type="button" data-col="${c}" aria-pressed="${ai.col===c}" style="background:${c}" aria-label="${c}"></button>`).join("")}<input type="color" id="aiColor" value="${esc(ai.col)}" aria-label="직접 고르기"><input type="text" class="hexin" id="aiHex" value="${esc(ai.col)}" maxlength="9" placeholder="#aaccdd" spellcheck="false" autocomplete="off" aria-label="색상 코드"></div>
   <label class="flab">크기</label><div class="aichips" data-k="size">${AI_SIZE.map(([v,l])=>`<button type="button" class="chip" data-v="${v}" aria-pressed="${ai.size===v}">${l}</button>`).join("")}</div>
   <label class="flab">더 바라는 점 (선택)</label><input type="text" id="aiWish" class="aiin" value="${esc(ai.wish)}" placeholder="예: 호감도를 하트 게이지로, 글씨는 손글씨 느낌">
   <div class="aibtns"><button class="ib dk" id="aiGo" type="button">✨ 바로 만들기</button><button class="ib" id="aiCopy" type="button">📋 요청문 복사</button><button class="ib" id="aiPaste" type="button">📥 받은 답 붙여넣기</button></div>
@@ -473,8 +473,9 @@ function aiModal(){const H=aiHist();const conn=!!curKey();const P=PROV[ai.prov];
     $("#mbox").querySelector(".aisw").onclick=e=>{const b=e.target.closest("[data-col]");if(!b)return;ai.col=b.dataset.col;$("#aiColor").value=ai.col;$("#aiHex").value=ai.col;$("#aiHex").classList.remove("bad");aiSave();swSync()};
     $("#aiColor").oninput=e=>{ai.col=e.target.value;$("#aiHex").value=ai.col;$("#aiHex").classList.remove("bad");aiSave();swSync()};
     const hexNorm=v=>{v=v.trim().toLowerCase();if(v&&v[0]!=="#")v="#"+v;if(/^#[0-9a-f]{3}$/.test(v))v="#"+v.slice(1).split("").map(c=>c+c).join("");return /^#[0-9a-f]{6}$/.test(v)?v:null};
-    $("#aiHex").oninput=e=>{const h=hexNorm(e.target.value);e.target.classList.toggle("bad",!h&&e.target.value.trim().length>0);if(!h)return;ai.col=h;$("#aiColor").value=h;aiSave();swSync()};
-    $("#aiHex").onblur=e=>{const h=hexNorm(e.target.value);e.target.value=h||ai.col;e.target.classList.remove("bad")};
+    $("#aiHex").oninput=e=>{const t=e.target.value.trim().replace("#","");const h=hexNorm(t);e.target.classList.toggle("bad",!h&&t.length>=6);if(!h||t.length<6)return;ai.col=h;$("#aiColor").value=h;aiSave();swSync()};
+    $("#aiHex").onfocus=e=>setTimeout(()=>e.target.select(),0);
+    $("#aiHex").onblur=e=>{const h=hexNorm(e.target.value);if(h&&h!==ai.col){ai.col=h;$("#aiColor").value=h;aiSave();swSync()}e.target.value=h||ai.col;e.target.classList.remove("bad")};
     $("#aiHex").onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();e.target.blur()}};
     $("#aiCopy").onclick=async()=>{sync();if(!ai.ooc.trim()){toast("OOC 결과를 먼저 넣어 주세요");$("#aiOoc").focus();return}try{await navigator.clipboard.writeText(aiPrompt());toast("요청문을 복사했어요 · AI 채팅(Claude·ChatGPT·Gemini)에 붙여넣어 보내세요")}catch(e){toast("복사가 막혀 있어요")}};
     $("#aiPaste").onclick=async()=>{let t="";try{t=await navigator.clipboard.readText()}catch(e){}if(!t||!/<[a-z!]/i.test(t)){closeModal();if(root.classList.contains("L-mo"))setPane("code");code.focus();toast("코드 칸에 붙여넣어 주세요 · 설명 글은 알아서 빼요");return}
@@ -486,8 +487,13 @@ function aiModal(){const H=aiHist();const conn=!!curKey();const P=PROV[ai.prov];
       if(o){const h=aiHist().find(x=>x.id===o.dataset.open);if(!h)return;closeModal();aiApply(h.html,`‘${h.title}’을(를) 열었어요`)}};
   })}
 function aiApply(html,msg){if(st.code&&st.code.trim()&&st.code!==html&&!aiHist().some(h=>h.html===st.code)){aiHistKeep(st.code)}
-  const sz=AI_SIZE.find(x=>x[0]===ai.size);if(sz){if(sz[3])setDev(ai.size);else{st.w=sz[2];setDev("custom");st.autoH=true;save();fit();sizeSync()}}
+  const sz=AI_SIZE.find(x=>x[0]===ai.size);if(sz&&sz[0]==="auto")aiAutoSize(html);else if(sz){if(sz[3])setDev(ai.size);else{st.w=sz[2];setDev("custom");st.autoH=true;save();fit();sizeSync()}}
   setCode(html,msg)}
+function aiSizeOf(html){const m=/<meta[^>]+name=["']scrap-size["'][^>]*>/i.exec(html)||/<meta[^>]+content=["'][^"']*["'][^>]+name=["']scrap-size["'][^>]*>/i.exec(html);if(!m)return null;
+  const c=/content=["']\s*(\d{3,4})\s*[x×*]\s*(\d{3,4}|auto)\s*["']/i.exec(m[0]);if(!c)return null;const w=Math.min(3000,Math.max(200,+c[1]));const h=c[2].toLowerCase()==="auto"?0:Math.min(6000,Math.max(200,+c[2]));return {w,h}}
+function aiAutoSize(html){const z=aiSizeOf(html)||{w:1080,h:0};
+  if(z.h){const k=Object.keys(DEV).find(k=>/^c/.test(k)&&DEV[k][0]===z.w&&DEV[k][1]===z.h);st.autoH=false;if(k){setDev(k);return}st.w=z.w;st.h=z.h;setDev("custom");return}
+  st.w=z.w;st.h=Math.min(st.h||1080,1080);setDev("custom");st.autoH=true;save();fit();sizeSync()}
 function aiHistKeep(html){const a=aiHist();a.unshift({id:Date.now().toString(36)+"k",at:Date.now(),title:((/<title[^>]*>([\s\S]*?)<\/title>/i.exec(html)||[])[1]||"이전 코드").slice(0,40),sty:"📄 이전 코드",how:"paste",html});while(a.length>20)a.pop();try{localStorage.setItem(AI_HIST,JSON.stringify(a))}catch(e){}}
 const AI_SYS="너는 한 장짜리 SNS용 카드를 만드는 웹 디자이너야. 요청받은 내용을 정확히 담은, 완성된 하나의 HTML 문서만 답해. 설명은 쓰지 마.";
 function aiReq(){const k=curKey(),m=curModel(),u=aiPrompt();
