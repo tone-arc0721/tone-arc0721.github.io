@@ -100,6 +100,15 @@ html.L-mo .savebar .pair .ib:first-child{flex:1}
 html.L-mo .savebar .pair .cp{flex:none}
 .savebar .lab{font-size:12px;color:var(--sub);font-weight:700}
 .savebar .sp{flex:1}
+.qbox{display:inline-flex;align-items:center;gap:6px;font-size:12.5px}
+.qbox input{width:90px;accent-color:var(--ink)}
+.qbox b{font-size:12px;min-width:34px;font-variant-numeric:tabular-nums}
+.bgc{display:inline-flex;gap:4px;align-items:center}
+.bgc input[type=color]{width:34px;height:30px;border:1px solid var(--line2);border-radius:8px;background:var(--card);padding:2px}
+.bgc .hexin{width:84px;height:30px;border:1px solid var(--line2);border-radius:8px;background:var(--card);color:var(--ink);padding:0 7px;font:12px ui-monospace,monospace;text-transform:lowercase}
+.bgc .hexin.bad{border-color:#ef4444}
+.outsz{font-size:12px;color:var(--sub);font-variant-numeric:tabular-nums;white-space:nowrap}
+html.L-mo .outsz{order:8;flex-basis:100%;text-align:center}
 .chk{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--sub);cursor:pointer;white-space:nowrap}
 .chk input{width:16px;height:16px;accent-color:var(--ink)}
 /* mobile */
@@ -222,10 +231,14 @@ html.L-mo .sizes>*{flex:none}
     <div class="savebar">
       <button class="ib" id="soptBtn" type="button" aria-expanded="false" aria-label="저장 설정">⚙<span class="lg">&nbsp;저장 설정</span></button>
       <div class="sopt"><span class="lab">이미지</span>
-      <div class="seg" id="rangeSeg" role="group" aria-label="저장 범위"><button type="button" data-v="full">전체 길이</button><button type="button" data-v="view">보이는 화면</button></div>
+      <div class="seg" id="rangeSeg" role="group" aria-label="저장 범위"><button type="button" data-v="card" title="바깥 여백 없이 내용(카드)만 잘라서 저장해요">카드만</button><button type="button" data-v="full">전체 길이</button><button type="button" data-v="view">보이는 화면</button></div>
       <div class="seg" id="scaleSeg" role="group" aria-label="배율"><button type="button" data-v="1">1배</button><button type="button" data-v="2">2배</button><button type="button" data-v="3">3배</button></div>
-      <div class="seg" id="fmtSeg" role="group" aria-label="이미지 형식"><button type="button" data-v="png">PNG</button><button type="button" data-v="jpg">JPG</button></div>
-      <label class="chk"><input type="checkbox" id="transIn">배경 투명</label></div>
+      <div class="seg" id="fmtSeg" role="group" aria-label="이미지 형식"><button type="button" data-v="png">PNG</button><button type="button" data-v="jpg">JPG</button><button type="button" data-v="webp">WebP</button></div>
+      <label class="qbox" id="qBox" title="JPG·WebP 화질 · 낮추면 파일이 작아져요"><span class="lab">화질</span><input type="range" id="qIn" min="50" max="100" step="5" aria-label="화질"><b id="qV"></b></label>
+      <span class="lab">배경</span><div class="seg" id="bgSeg" role="group" aria-label="배경"><button type="button" data-v="auto">원래대로</button><button type="button" data-v="color">색</button><button type="button" data-v="trans">투명</button></div>
+      <span class="bgc" id="bgcBox"><input type="color" id="bgCol" aria-label="배경색"><input type="text" class="hexin" id="bgHex" maxlength="9" placeholder="#ffffff" spellcheck="false" autocomplete="off" aria-label="배경 색상 코드"></span>
+      <label class="chk" title="글꼴을 다 불러온 뒤에 찍어서, 꾸민 글꼴이 기본 글꼴로 바뀌지 않게 해요"><input type="checkbox" id="fontIn">웹폰트 포함</label></div>
+      <span class="outsz" id="outSz"></span>
       <span class="sp"></span>
       <div class="pair"><button class="ib" id="htmlSave" type="button">HTML<span class="lg">&nbsp;파일</span>&nbsp;저장</button><button class="ib cp" id="htmlCopy" type="button" title="HTML 코드 복사" aria-label="HTML 코드 복사">복사</button></div>
       <div class="pair"><button class="ib dk" id="imgSave" type="button">이미지 저장</button><button class="ib dk cp" id="imgCopy" type="button" title="이미지 복사" aria-label="이미지 복사">복사</button></div>
@@ -249,8 +262,9 @@ try{localStorage.setItem("scrap-last","html")}catch(e){}
 const H2C="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js";
 const DEV={mo:[390,844],tab:[768,1024],pc:[1280,800],c34:[1080,1440],c45:[1080,1350],c11:[1080,1080],c916:[1080,1920],c169:[1920,1080]};
 const KEY="html-viewer-v1";
-let st={code:"",dev:"mo",w:390,h:844,range:"full",scale:2,fmt:"png",trans:false,pane:"code"};
+let st={code:"",dev:"mo",w:390,h:844,range:"card",scale:2,fmt:"png",trans:false,pane:"code",bgMode:"auto",bgCol:"#ffffff",q:92,fonts:true};
 try{Object.assign(st,JSON.parse(localStorage.getItem(KEY)||"{}"))}catch(e){}
+if(st.trans&&st.bgMode==="auto")st.bgMode="trans";delete st.trans;
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st));$("#saved").textContent="자동 저장됨"}catch(e){$("#saved").textContent="저장 공간이 부족해 자동 저장을 못 했어요"}};
 let tT=0;const toast=m=>{const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(tT);tT=setTimeout(()=>t.classList.remove("on"),2400)};
 const modal=(html,after)=>{$("#mbox").innerHTML=html;$("#ov").classList.add("on");after&&after()};
@@ -260,19 +274,27 @@ addEventListener("keydown",e=>{if(e.key==="Escape"&&$("#ov").classList.contains(
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
 /* ---------- 미리보기: 별도 공간(sandbox)에서 그리기 · 이 사이트의 저장 데이터에는 접근 못 해요 ---------- */
-const BRIDGE=`<script data-scrap-bridge>(function(){var P=parent;function sz(){try{var d=document.documentElement,b=document.body;P.postMessage({scrap:"size",w:Math.max(d.scrollWidth,b?b.scrollWidth:0),h:Math.max(d.scrollHeight,b?b.scrollHeight:0)},"*")}catch(e){}}
+const BRIDGE=`<script data-scrap-bridge>(function(){var P=parent;
+function cbox(){var b=document.body;if(!b)return null;var x1=1e9,y1=1e9,x2=-1e9,y2=-1e9,n=0;[].forEach.call(b.children,function(el){if(/^(SCRIPT|STYLE|LINK|META|TEMPLATE|NOSCRIPT)$/.test(el.tagName))return;var cs=getComputedStyle(el);if(cs.display==="none"||cs.visibility==="hidden")return;var r=el.getBoundingClientRect();if(r.width<1||r.height<1)return;n++;var L=0,T=0,Rr=0,B=0;if(cs.boxShadow&&cs.boxShadow!=="none"){cs.boxShadow.split(/,(?![^(]*\\))/).forEach(function(sh){if(/inset/.test(sh))return;var v=(sh.replace(/rgba?\\([^)]*\\)|#[0-9a-f]{3,8}\\b/gi,"").match(/-?[\\d.]+px/g)||[]).map(parseFloat);var ox=v[0]||0,oy=v[1]||0,bl=v[2]||0,sp=v[3]||0,e=bl+sp;L=Math.max(L,e-ox);Rr=Math.max(Rr,e+ox);T=Math.max(T,e-oy);B=Math.max(B,e+oy)})}x1=Math.min(x1,r.left+scrollX-L);y1=Math.min(y1,r.top+scrollY-T);x2=Math.max(x2,r.right+scrollX+Rr);y2=Math.max(y2,r.bottom+scrollY+B)});if(!n)return null;var de=document.documentElement;x1=Math.max(0,Math.floor(x1));y1=Math.max(0,Math.floor(y1));x2=Math.min(x2,Math.max(de.scrollWidth,innerWidth));y2=Math.min(y2,Math.max(de.scrollHeight,b.scrollHeight,innerHeight));return {x:x1,y:y1,w:Math.ceil(x2)-x1,h:Math.ceil(y2)-y1}}
+function sz(){try{var d=document.documentElement,b=document.body;P.postMessage({scrap:"size",w:Math.max(d.scrollWidth,b?b.scrollWidth:0),h:Math.max(d.scrollHeight,b?b.scrollHeight:0),box:cbox()},"*")}catch(e){}}
+function fontsReady(on){if(!on||!document.fonts)return Promise.resolve();var fam={},els=document.querySelectorAll("body, body *");for(var i=0;i<els.length&&i<3000;i++){var f=getComputedStyle(els[i]);(f.fontFamily||"").split(",").forEach(function(x){x=x.trim().replace(/^["']|["']$/g,"");if(x&&!/^(serif|sans-serif|monospace|cursive|fantasy|system-ui|inherit|initial|-apple-system|BlinkMacSystemFont)$/i.test(x))fam[x+"|"+(f.fontWeight||400)+"|"+(f.fontStyle||"normal")]=1})}
+ var ps=Object.keys(fam).map(function(k){var a=k.split("|");return document.fonts.load(a[2]+" "+a[1]+" 16px '"+a[0]+"'").catch(function(){})});
+ return Promise.race([Promise.all(ps).then(function(){return document.fonts.ready}),new Promise(function(r){setTimeout(r,4000)})])}
 addEventListener("load",function(){sz();setTimeout(sz,400);setTimeout(sz,1500)});try{new ResizeObserver(sz).observe(document.documentElement)}catch(e){}
-addEventListener("message",function(ev){var m=ev.data||{};if(m.scrap!=="shot")return;function go(){var d=document.documentElement;var full=m.range==="full";var W=full?Math.max(d.scrollWidth,innerWidth):innerWidth,H=full?Math.max(d.scrollHeight,document.body?document.body.scrollHeight:0,innerHeight):innerHeight;
- var bg=m.trans?null:(getComputedStyle(document.body||d).backgroundColor||"");if(!m.trans&&(/rgba\\(0, 0, 0, 0\\)|transparent/.test(bg)||!bg)){var b2=getComputedStyle(d).backgroundColor;bg=/rgba\\(0, 0, 0, 0\\)|transparent/.test(b2)?"#ffffff":b2}
- var o={scale:m.scale,useCORS:true,allowTaint:false,backgroundColor:bg,logging:false,width:W,height:H,windowWidth:innerWidth,windowHeight:full?H:innerHeight};if(!full){o.x=scrollX;o.y=scrollY;o.scrollX=0;o.scrollY=0}else{o.x=0;o.y=0;o.scrollX=0;o.scrollY=0}
- html2canvas(full?d:d,o).then(function(c){var url;try{url=m.fmt==="jpg"?c.toDataURL("image/jpeg",.92):c.toDataURL("image/png")}catch(e){P.postMessage({scrap:"shotErr",msg:"taint"},"*");return}P.postMessage({scrap:"shotOk",url:url,w:c.width,h:c.height},"*")}).catch(function(e){P.postMessage({scrap:"shotErr",msg:String(e&&e.message||e)},"*")})}
- if(window.html2canvas)return go();var s=document.createElement("script");s.src="${H2C}";s.onload=go;s.onerror=function(){P.postMessage({scrap:"shotErr",msg:"lib"},"*")};document.head.appendChild(s)})})();<\/script>`;
+addEventListener("message",function(ev){var m=ev.data||{};if(m.scrap!=="shot")return;function go(){var d=document.documentElement;var full=m.range!=="view";var FH=Math.max(d.scrollHeight,document.body?document.body.scrollHeight:0,innerHeight);var W=full?Math.max(d.scrollWidth,innerWidth):innerWidth,H=full?FH:innerHeight;
+ var TR=/rgba\\(0, 0, 0, 0\\)|transparent/;var bg=m.bg==="trans"?null:m.bg==="color"?(m.col||"#ffffff"):(getComputedStyle(document.body||d).backgroundColor||"");if(m.bg==="auto"&&(TR.test(bg)||!bg)){var b2=getComputedStyle(d).backgroundColor;bg=TR.test(b2)?"#ffffff":b2}
+ var o={scale:m.scale,useCORS:true,allowTaint:false,backgroundColor:bg,logging:false,width:W,height:H,windowWidth:innerWidth,windowHeight:full?FH:innerHeight,x:full?0:scrollX,y:full?0:scrollY,scrollX:0,scrollY:0};
+ if(m.range==="card"){var bx=cbox();if(bx){o.x=bx.x;o.y=bx.y;o.width=bx.w;o.height=bx.h}}
+ if(m.bg!=="auto")o.onclone=function(doc){[doc.documentElement,doc.body].forEach(function(e){if(e){e.style.setProperty("background","transparent","important")}})};
+ html2canvas(d,o).then(function(c){var url,q=Math.max(.3,Math.min(1,(+m.q||92)/100));try{url=m.fmt==="jpg"?c.toDataURL("image/jpeg",q):m.fmt==="webp"?c.toDataURL("image/webp",q):c.toDataURL("image/png")}catch(e){P.postMessage({scrap:"shotErr",msg:"taint"},"*");return}var nw=m.fmt==="webp"&&url.indexOf("data:image/webp")!==0;if(nw)url=c.toDataURL("image/png");P.postMessage({scrap:"shotOk",url:url,w:c.width,h:c.height,noWebp:nw},"*")}).catch(function(e){P.postMessage({scrap:"shotErr",msg:String(e&&e.message||e)},"*")})}
+ function go2(){fontsReady(m.fonts).then(go,go)}
+ if(window.html2canvas)return go2();var s=document.createElement("script");s.src="${H2C}";s.onload=go2;s.onerror=function(){P.postMessage({scrap:"shotErr",msg:"lib"},"*")};document.head.appendChild(s)})})();<\/script>`;
 function withBridge(code){if(/<\/body\s*>/i.test(code))return code.replace(/<\/body\s*>(?![\s\S]*<\/body\s*>)/i,BRIDGE+"</body>");if(/<\/html\s*>/i.test(code))return code.replace(/<\/html\s*>(?![\s\S]*<\/html\s*>)/i,BRIDGE+"</html>");return code+BRIDGE}
 let renderT=0;
 function render(){const code=st.code||"";contentH=0;fit();$("#empty").hidden=!!code.trim();$("#pv").srcdoc=code.trim()?withBridge(code):"<!DOCTYPE html><html><body></body></html>";}
 function renderSoon(){clearTimeout(renderT);renderT=setTimeout(render,350)}
 /* 크기 · 화면에 맞게 줄이기 */
-let contentH=0;
+let contentH=0,cardBox=null;
 if(st.zoom==null)st.zoom="fit";
 function autoK(){const stage=$("#stage");const pad=root.classList.contains("L-mo")?28:48;const aw=Math.max(160,stage.clientWidth-pad),ah=Math.max(160,stage.clientHeight-pad);
   if(st.zoom==="fit")return Math.min(1,aw/st.w,ah/effH());if(st.zoom==="width")return Math.min(2,aw/st.w);if(st.zoom==="100")return 1;return Math.max(.1,Math.min(3,(+st.zoom||100)/100))}
@@ -281,7 +303,7 @@ const effH=()=>st.autoH&&contentH>st.h?contentH:st.h;
 function fit(){const w=st.w,h=effH();const k=autoK();curK=k;
   const f=$("#frame"),ifr=$("#pv");ifr.style.width=w+"px";ifr.style.height=h+"px";ifr.style.transform=`scale(${k})`;f.style.width=Math.round(w*k)+"px";f.style.height=Math.round(h*k)+"px";
   $("#zoomTx").textContent=`${w} × ${h}px${contentH>h+2?` · 전체 길이 ${contentH}px`:""}`;$("#wIn").value=w;$("#hIn").value=st.h;
-  $("#zPct").textContent=Math.round(k*100)+"%";$$("#zSeg [data-z]").forEach(b=>b.setAttribute("aria-pressed",String(st.zoom)===b.dataset.z))}
+  $("#zPct").textContent=Math.round(k*100)+"%";outSize();$$("#zSeg [data-z]").forEach(b=>b.setAttribute("aria-pressed",String(st.zoom)===b.dataset.z))}
 const ZSTEPS=[25,33,50,67,75,90,100,110,125,150,175,200,250,300];
 function zoomStep(d){const cur=Math.round(curK*100);let n;if(d>0)n=ZSTEPS.find(v=>v>cur+1)||300;else n=[...ZSTEPS].reverse().find(v=>v<cur-1)||25;st.zoom=String(n);save();fit()}
 $("#zIn").onclick=()=>zoomStep(1);$("#zOut").onclick=()=>zoomStep(-1);
@@ -297,8 +319,8 @@ function dragSize(el,axis){el.addEventListener("pointerdown",e=>{e.preventDefaul
 dragSize($("#rh"),"x");dragSize($("#rv"),"y");
 try{new ResizeObserver(fit).observe($("#stage"))}catch(e){addEventListener("resize",fit)}
 addEventListener("message",e=>{if(e.source!==$("#pv").contentWindow)return;const m=e.data||{};
-  if(m.scrap==="size"){contentH=Math.round(m.h||0);fit()}
-  else if(m.scrap==="shotOk"){if(copyWait){clearTimeout(shotT);const cw=copyWait;copyWait=null;cw.res(m.url);return}busy(false);showResult(m.url,m.w,m.h)}
+  if(m.scrap==="size"){contentH=Math.round(m.h||0);cardBox=m.box||null;fit();outSize()}
+  else if(m.scrap==="shotOk"){if(m.noWebp&&!copyWait)toast("이 브라우저는 WebP 저장이 안 돼서 PNG로 만들었어요");if(copyWait){clearTimeout(shotT);const cw=copyWait;copyWait=null;cw.res(m.url);return}busy(false);showResult(m.url,m.w,m.h)}
   else if(m.scrap==="shotErr"){if(copyWait){copyWait.rej(m.msg);copyWait=null}busy(false);toast(m.msg==="taint"?"다른 사이트의 그림이 섞여 있어서 이미지로 저장할 수 없어요":m.msg==="lib"?"이미지 저장 도구를 불러오지 못했어요 · 인터넷 연결을 확인해 주세요":"이미지를 만들지 못했어요")}});
 
 /* ---------- 코드 입력 ---------- */
@@ -355,9 +377,16 @@ $("#wIn").onchange=e=>{st.w=clampN(e.target.value,200,3000,st.w);st.dev="custom"
 $("#hIn").onchange=e=>{st.h=clampN(e.target.value,200,6000,st.h);st.autoH=false;st.dev="custom";sizeSync();save();fit()};
 $("#reloadBtn").onclick=()=>{render();toast("다시 그렸어요")};
 function segBind(id,key,conv){const el=$(id);const sync=()=>$$(id+" [data-v]").forEach(b=>b.setAttribute("aria-pressed",String(st[key])===b.dataset.v));el.onclick=e=>{const b=e.target.closest("[data-v]");if(!b)return;st[key]=conv?conv(b.dataset.v):b.dataset.v;sync();save();if(key==="fmt")transSync()};sync()}
-segBind("#rangeSeg","range");segBind("#scaleSeg","scale",Number);segBind("#fmtSeg","fmt");
-function transSync(){const t=$("#transIn");t.disabled=st.fmt==="jpg";t.checked=st.trans&&st.fmt!=="jpg";t.parentElement.style.opacity=st.fmt==="jpg"?.45:1;t.parentElement.title=st.fmt==="jpg"?"JPG는 투명 배경을 지원하지 않아요":""}
-$("#transIn").onchange=e=>{st.trans=e.target.checked;save()};transSync();
+segBind("#rangeSeg","range");segBind("#scaleSeg","scale",Number);segBind("#fmtSeg","fmt");segBind("#bgSeg","bgMode");
+function transSync(){const jpg=st.fmt==="jpg";const tb=$('#bgSeg [data-v="trans"]');tb.disabled=jpg;tb.style.opacity=jpg?.4:1;tb.title=jpg?"JPG는 투명 배경을 지원하지 않아요 (원래 배경으로 저장돼요)":"";
+  $("#qBox").hidden=st.fmt==="png";$("#qIn").value=st.q;$("#qV").textContent=st.q+"%";$("#bgcBox").hidden=st.bgMode!=="color";$("#bgCol").value=st.bgCol;if(document.activeElement!==$("#bgHex"))$("#bgHex").value=st.bgCol;$("#fontIn").checked=st.fonts!==false;outSize()}
+["#rangeSeg","#scaleSeg","#fmtSeg","#bgSeg"].forEach(id=>$(id).addEventListener("click",()=>setTimeout(transSync,0)));
+$("#qIn").oninput=e=>{st.q=+e.target.value;$("#qV").textContent=st.q+"%";save()};
+$("#bgCol").oninput=e=>{st.bgCol=e.target.value;$("#bgHex").value=st.bgCol;save()};
+{const h=$("#bgHex");const nz=v=>{v=String(v||"").trim().toLowerCase();if(v&&v[0]!=="#")v="#"+v;if(/^#[0-9a-f]{3}$/.test(v))v="#"+v.slice(1).split("").map(c=>c+c).join("");return /^#[0-9a-f]{6}$/.test(v)?v:null};
+  h.onfocus=()=>setTimeout(()=>h.select(),0);h.oninput=()=>{const t=h.value.trim().replace("#","");const v=nz(t);h.classList.toggle("bad",!v&&t.length>=6);if(v&&t.length>=6){st.bgCol=v;$("#bgCol").value=v;save()}};
+  h.onblur=()=>{const v=nz(h.value);if(v){st.bgCol=v;$("#bgCol").value=v;save()}h.value=st.bgCol;h.classList.remove("bad")};h.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();h.blur()}}}
+$("#fontIn").onchange=e=>{st.fonts=e.target.checked;save()};transSync();
 $("#soptBtn").onclick=()=>{const sb=$("#soptBtn").closest(".savebar"),on=!sb.classList.contains("open");sb.classList.toggle("open",on);$("#soptBtn").setAttribute("aria-expanded",on);setTimeout(fit,20)};
 
 /* ---------- 저장 ---------- */
@@ -374,17 +403,19 @@ $("#imgCopy").onclick=()=>{if(!(st.code||"").trim()){toast("먼저 HTML을 넣�
   const p=new Promise((res,rej)=>{copyWait={res,rej}});
   const blobP=p.then(url=>{if(url.startsWith("data:image/png"))return dataToBlob(url);return new Promise(r=>{const im=new Image();im.onload=()=>{const c=document.createElement("canvas");c.width=im.naturalWidth;c.height=im.naturalHeight;c.getContext("2d").drawImage(im,0,0);c.toBlob(r,"image/png")};im.src=url})});
   navigator.clipboard.write([new ClipboardItem({"image/png":blobP})]).then(()=>{busy(false);toast("이미지를 복사했어요 · 붙여넣기 하면 돼요")}).catch(()=>{busy(false);p.then(url=>{toast("바로 복사가 막혀서 이미지를 띄웠어요");showResult(url,0,0)}).catch(()=>{})});
-  const big=st.range==="full"&&contentH*st.scale>16000;
   clearTimeout(shotT);shotT=setTimeout(()=>{if(copyWait){copyWait.rej("timeout");copyWait=null}busy(false);toast("시간이 너무 오래 걸려요 · 범위나 배율을 줄여 보세요")},30000);
-  try{$("#pv").contentWindow.postMessage({scrap:"shot",range:st.range,scale:big?1:st.scale,fmt:"png",trans:st.trans&&st.fmt!=="jpg"},"*")}catch(e){busy(false);copyWait.rej("post");copyWait=null}};
+  try{$("#pv").contentWindow.postMessage(shotMsg("png").m,"*")}catch(e){busy(false);copyWait.rej("post");copyWait=null}};
+function shotMsg(fmt){const box=st.range==="card"&&cardBox;const h=box?box.h:st.range==="full"?Math.max(contentH,effH()):effH();const big=h*st.scale>16000;return {m:{scrap:"shot",range:st.range,scale:big?1:st.scale,fmt,bg:(fmt==="jpg"&&st.bgMode==="trans")?"auto":st.bgMode,col:st.bgCol,q:st.q,fonts:st.fonts!==false},big}}
+function outBase(){if(st.range==="card"&&cardBox)return [cardBox.w,cardBox.h];if(st.range==="full")return [st.w,Math.max(contentH,effH())];return [st.w,effH()]}
+function outSize(){const el=$("#outSz");if(!el)return;if(!(st.code||"").trim()){el.textContent="";return}const [w,h]=outBase();const k=h*st.scale>16000?1:st.scale;el.textContent=`${w}×${h} → ${Math.round(w*k)}×${Math.round(h*k)}px`;el.title="저장되는 이미지 크기"+(st.range==="card"&&!cardBox?" (카드를 찾지 못해 전체 길이로 저장해요)":"")}
 function busy(on,tx){$("#busy").classList.toggle("on",!!on);if(tx)$("#busyTx").textContent=tx}
 let shotT=0;
 $("#imgSave").onclick=()=>{if(!(st.code||"").trim()){toast("먼저 HTML을 넣어 주세요");return}
-  const big=st.range==="full"&&contentH*st.scale>16000;if(big)toast("길이가 아주 길어서 배율을 1배로 낮춰 저장해요");
+  const sm=shotMsg(st.fmt);if(sm.big)toast("길이가 아주 길어서 배율을 1배로 낮춰 저장해요");
   busy(true,"이미지를 만드는 중…");clearTimeout(shotT);shotT=setTimeout(()=>{busy(false);toast("시간이 너무 오래 걸려요 · 범위를 ‘보이는 화면’으로 바꾸거나 배율을 낮춰 보세요")},30000);
-  try{$("#pv").contentWindow.postMessage({scrap:"shot",range:st.range,scale:big?1:st.scale,fmt:st.fmt,trans:st.trans&&st.fmt!=="jpg"},"*")}catch(e){busy(false);toast("이미지를 만들지 못했어요")}};
+  try{$("#pv").contentWindow.postMessage(sm.m,"*")}catch(e){busy(false);toast("이미지를 만들지 못했어요")}};
 function dataToBlob(url){const [h,b]=url.split(",");const bin=atob(b),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return new Blob([u],{type:(/data:([^;]+)/.exec(h)||[])[1]||"image/png"})}
-function showResult(url,w,h){clearTimeout(shotT);const ext=st.fmt==="jpg"?"jpg":"png";const name=fileBase()+"."+ext;
+function showResult(url,w,h){clearTimeout(shotT);const ext=/^data:image\/jpeg/.test(url)?"jpg":/^data:image\/webp/.test(url)?"webp":"png";const name=fileBase()+"."+ext;
   modal(`<b>이미지가 준비됐어요</b><p class="hint">${w?`${w} × ${h}px · `:""}휴대폰에서는 이미지를 길게 눌러 사진에 저장할 수도 있어요.</p><div class="res"><img src="${url}" alt="저장할 이미지 미리보기"></div><div class="btns"><button class="ib" data-close>닫기</button><button class="ib" id="cpImg">이미지 복사</button><button class="ib dk" id="dlImg">파일로 저장</button></div>`,()=>{
     $("#dlImg").onclick=()=>{const blob=dataToBlob(url),u=URL.createObjectURL(blob);download(u,name);setTimeout(()=>URL.revokeObjectURL(u),4000);toast("이미지를 저장했어요")};
     $("#cpImg").onclick=async()=>{try{let blob=dataToBlob(url);if(blob.type!=="image/png"){const im=new Image();im.src=url;await im.decode();const c=document.createElement("canvas");c.width=im.naturalWidth;c.height=im.naturalHeight;c.getContext("2d").drawImage(im,0,0);blob=await new Promise(r=>c.toBlob(r,"image/png"))}await navigator.clipboard.write([new ClipboardItem({"image/png":blob})]);toast("이미지를 복사했어요")}catch(e){toast("이 브라우저에선 이미지 복사가 안 돼요 · 파일로 저장해 주세요")}}})}
