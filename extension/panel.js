@@ -5,9 +5,9 @@ let ready = false;
 
 async function flush() {
   if (!ready) return;
-  const { pending } = await chrome.storage.session.get("pending");
+  const { pending } = await chrome.storage.local.get("pending");
   if (!pending || !pending.text) return;
-  await chrome.storage.session.remove("pending");
+  await chrome.storage.local.remove("pending");
   frame.contentWindow.postMessage({ scrapExt: "text", text: pending.text, mode: pending.mode }, ORIGIN);
 }
 
@@ -22,5 +22,5 @@ frame.addEventListener("load", () => {
 });
 
 chrome.storage.onChanged.addListener((changes, area) => {
-  if (area === "session" && changes.pending && changes.pending.newValue) flush();
+  if (area === "local" && changes.pending && changes.pending.newValue) flush();
 });
