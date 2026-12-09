@@ -185,11 +185,12 @@ html.L-mo #code{height:52vh}
 .toast.on{opacity:1}
 .L-mo .toast{bottom:150px}
 </style>
+<script src="../kit/common-kit.js"></script>
 </head>
 <body>
 <header class="appbar"><div class="top-in">
   <a class="logo" href="../" aria-label="스크랩 첫 화면"><i></i><span>스크랩</span></a>
-  <nav class="svc" aria-label="서비스"><a href="../excerpt.html">발췌</a><a href="../persona/">프롬 서랍</a><a href="../html/">HTML</a><a class="on" href="./" aria-current="page">위젯</a><a href="../archive/">아카이브</a></nav>
+  <nav class="svc" aria-label="서비스"><a href="../excerpt.html">발췌</a><a href="../log/">로그</a><a href="../persona/">프롬 서랍</a><a href="../html/">HTML</a><a class="on" href="./" aria-current="page">위젯</a><a href="../archive/">아카이브</a></nav>
   <span class="sp"></span>
   <button class="ib" id="libBtn" type="button" aria-label="보관함 열기">📚<span class="lg">&nbsp;보관함</span><span class="n" id="libN">0</span></button>
   <button class="ib" id="layBtn" type="button" title="PC / 모바일 화면 바꾸기" aria-label="PC / 모바일 화면 바꾸기"></button>
@@ -768,5 +769,6 @@ addEventListener("beforeunload",()=>{try{localStorage.setItem(KEY,JSON.stringify
 code.value=w.code;drawSet();pvLook();buildFrame();render();setOtab(w.otab||"code");libCount();th();lay();
 }
 </script>
+<script>window.SCRAP_COMMON&&SCRAP_COMMON.coachLater("widget",[{"s": ["#tplSel"], "t": "무엇을 만들까", "d": "예시로 시작하거나 🗂 아카이브 디자인을 가져와요."}, {"s": ["#modeSeg"], "t": "형식", "d": "플랫폼에 맞게 JSX 컴포넌트 / HTML 위젯을 골라요."}, {"s": ["#aiGo", "#aiCopy"], "t": "AI로 만들기", "d": "고른 항목과 디자인 참고로 AI가 위젯 코드를 만들어요."}, {"s": ["#saveBtn"], "t": "보관함에 저장", "d": "만든 위젯은 보관함에 모아 두고 다시 꺼내 써요."}],1400);</script>
 </body>
 </html>

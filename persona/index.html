@@ -678,11 +678,12 @@ html.L-mo .lp-list{grid-template-columns:repeat(2,minmax(0,1fr));max-height:260p
 html.L-mo .lp-row{flex-direction:column;gap:4px}
 html.L-mo .lp-lab{padding-top:0}
 </style>
+<script src="../kit/common-kit.js"></script>
 </head>
 <body>
 <div class="appbar"><div class="top-in">
   <a class="logo" href="../" id="logoLink"><i></i><span>스크랩<small class="logo-sub">프롬 서랍</small></span></a>
-  <nav class="svc" aria-label="서비스 전환"><a href="../excerpt.html">발췌</a><a href="./" aria-current="page">프롬 서랍</a><a href="../html/">HTML</a><a href="../widget/">위젯</a><a href="../archive/">아카이브</a></nav>
+  <nav class="svc" aria-label="서비스 전환"><a href="../excerpt.html">발췌</a><a href="../log/">로그</a><a href="./" aria-current="page">프롬 서랍</a><a href="../html/">HTML</a><a href="../widget/">위젯</a><a href="../archive/">아카이브</a></nav>
   <button class="tbtn" id="authBtn" type="button" hidden>로그인</button>
   <div class="uipop"><button class="tbtn" id="uiBtn" type="button" aria-expanded="false" aria-controls="uiMenu">화면</button>
     <div class="uimenu" id="uiMenu"><small>화면 모드 · 발췌 화면에도 같이 적용돼요</small>
@@ -2824,6 +2825,292 @@ async function connect(){
   renderBanner(); render();
 }
 connect();
+/* ================= 서랍 더하기: 폴더 · 여러 개 고르기 · 캐릭터 버전 · 링크 공유 · 템플릿 =================
+   - 폴더·템플릿 목록: notes/drawerCfg (Firebase) + localStorage "persona-drawer"
+   - 항목의 폴더: 항목 문서의 folders[] · 버전: 항목 문서의 versions[{id,n,sub,text}]
+   - 링크: ?k=칸&c=항목ID 로 열면 그 항목이 바로 열려요 (그 칸이 공개일 때 방문자도 볼 수 있어요) */
+(function(){
+const DK = "persona-drawer";
+const FCOL = ["#8b2635","#0f766e","#6d28d9","#1d4ed8","#b45309","#be185d","#3f6212","#334155"];
+let DR = {folders:[], templates:[]};
+try{ const o = JSON.parse(localStorage.getItem(DK)||"null"); if(o) DR = Object.assign(DR, o); }catch(e){}
+if(!Array.isArray(DR.folders)) DR.folders = []; if(!Array.isArray(DR.templates)) DR.templates = [];
+let drSub = null, sel = new Set(), selMode = false;
+filt.folder = null;
+const uidx = () => Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+function drCache(){ try{ localStorage.setItem(DK, JSON.stringify(DR)); }catch(e){} }
+async function drSave(){
+  drCache();
+  if(mode==="firebase" && fb && canEdit){
+    try{ await fb.fs.setDoc(fb.fs.doc(fb.db,"notes","drawerCfg"), JSON.parse(JSON.stringify({type:"drawerCfg", folders:DR.folders, templates:DR.templates, updatedAt:Date.now()}))); }
+    catch(e){ toast(e&&e.code==="permission-denied" ? "폴더를 저장할 권한이 없어요. 로그인했는지 확인해 주세요." : "폴더를 저장하지 못했어요"); return false; }
+  }
+  return true;
+}
+setInterval(()=>{ if(drSub || !fb || mode!=="firebase" || !canEdit) return;
+  drSub = fb.fs.onSnapshot(fb.fs.doc(fb.db,"notes","drawerCfg"), snap=>{ if(!snap.exists()) return; const d = snap.data()||{};
+    DR = {folders:Array.isArray(d.folders)?d.folders:[], templates:Array.isArray(d.templates)?d.templates:[]}; drCache(); if(!isSpecial(page)) render(); }, ()=>{}); }, 1500);
+
+/* ---------- CSS ---------- */
+document.head.insertAdjacentHTML("beforeend", `<style>
+#folderRow{margin-top:8px}
+#folderRow .tagbtn i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:6px;vertical-align:0;background:var(--fc)}
+#folderRow .tagbtn[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.fdots{position:absolute;right:8px;bottom:8px;display:flex;gap:3px;z-index:2}
+.fdots i{width:9px;height:9px;border-radius:3px;background:var(--fc);box-shadow:0 0 0 1.5px var(--surface)}
+.card,.mrow{position:relative}
+.selm .card,.selm .mrow{outline:0}
+.selck{position:absolute;top:8px;left:8px;z-index:3;width:24px;height:24px;border-radius:50%;background:var(--surface);border:1.5px solid var(--rule);display:grid;place-items:center;font-size:13px;font-weight:700}
+.selon{box-shadow:0 0 0 2.5px var(--ink) inset}
+.selon .selck{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+#bulkBar{position:fixed;left:0;right:0;margin:0 auto;width:fit-content;bottom:18px;z-index:30;background:#18181b;color:#fff;border-radius:16px;padding:8px 10px;display:none;gap:6px;align-items:center;flex-wrap:wrap;justify-content:center;box-shadow:0 10px 30px rgba(0,0,0,.3);max-width:calc(100vw - 20px);font-size:13px}
+#bulkBar.on{display:flex}
+body.selmode{padding-bottom:150px}
+#viewActs .mbtn{white-space:nowrap}
+html.L-mo #viewActs .mbtn{padding:6px 10px}
+html.L-mo #viewActs .dxl{display:none}
+#bulkBar button,#bulkBar select{background:rgba(255,255,255,.13);border:none;color:#fff;border-radius:9px;padding:7px 10px;font-size:12.5px;font-family:inherit}
+#bulkBar select option{color:#18181b}
+#bulkBar .n{opacity:.75;padding:0 4px}
+.xin{width:100%;border:1px solid var(--rule);border-radius:10px;padding:9px 11px;background:var(--surface);font:inherit;font-size:14px;color:var(--ink)}
+textarea.xin{min-height:150px;resize:vertical;line-height:1.6}
+.xl{display:block;font-size:12.5px;font-weight:700;color:var(--muted);margin:10px 0 5px}
+.vbar{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:10px 0 4px}
+.vchip{border:1px solid var(--rule);background:var(--surface);border-radius:999px;padding:5px 12px;font-size:12.5px}
+.vchip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:700}
+.vbox{border:1px dashed var(--rule);border-radius:12px;padding:10px 12px;margin:6px 0 2px;position:relative}
+.vbox .vsub{font-size:12.5px;color:var(--muted);margin-bottom:4px}
+.vbox .verTxt{white-space:pre-wrap;font-size:13.5px;line-height:1.7}
+.tpgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px}
+.tpb{border:1px solid var(--rule);background:var(--surface);border-radius:12px;padding:11px 12px;text-align:left;font:inherit;color:var(--ink)}
+.tpb b{display:block;font-size:13.5px}.tpb small{color:var(--muted);font-size:11.5px}
+.tpb:hover{border-color:var(--ink)}
+.shlink{display:flex;gap:6px;align-items:center;background:var(--soft);border:1px solid var(--rule);border-radius:10px;padding:8px 10px;font-size:12.5px;word-break:break-all;margin-top:10px}
+html.scrap-hide .spec .txt,html.scrap-hide .spec .ptags,html.scrap-hide .spec .code,html.scrap-hide .pnote .memo,html.scrap-hide .verTxt,html.scrap-hide .spec .fpi,html.scrap-hide .n-text .memo{filter:blur(5px);user-select:none}
+</style>`);
+
+/* ---------- 폴더 줄 + 고르기 버튼 ---------- */
+$("tagrow").insertAdjacentHTML("beforebegin", `<div class="tagbar" id="folderRow" role="group" aria-label="폴더로 보기" hidden></div>`);
+$("reSeg").insertAdjacentHTML("afterend", `<div class="seg" id="selSeg" hidden><button type="button" id="selBtn" aria-pressed="false">☑ 고르기</button></div>`);
+document.body.insertAdjacentHTML("beforeend", `<div id="bulkBar" role="toolbar" aria-label="고른 항목"></div>`);
+const folderById = id => DR.folders.find(f=>f.id===id);
+function drawFolders(){
+  const row = $("folderRow"); if(!row) return;
+  const show = canEdit && !isSpecial(page) && (DR.folders.length || chars.length);
+  row.hidden = !show; $("selSeg").hidden = !canEdit || !chars.length || isSpecial(page);
+  if(!show) return;
+  if(filt.folder && !folderById(filt.folder)) filt.folder = null;
+  const l0 = list();
+  row.innerHTML = `<button class="tagbtn" type="button" data-fold="" aria-pressed="${!filt.folder}">📁 전체</button>` +
+    DR.folders.map(f=>`<button class="tagbtn" type="button" data-fold="${esc(f.id)}" aria-pressed="${filt.folder===f.id}" style="--fc:${esc(f.c)}"><i></i>${esc(f.n)}<span class="n">${String(l0.filter(c=>(c.folders||[]).includes(f.id)).length).padStart(2,"0")}</span></button>`).join("") +
+    `<button class="tagbtn manage" type="button" data-fact="manage">${DR.folders.length?"폴더 관리":"＋ 폴더 만들기"}</button>`;
+}
+function markGrid(){
+  document.body.classList.toggle("selmode", selMode && !isSpecial(page));
+  const g = $("grid"); if(!g) return; g.classList.toggle("selm", selMode);
+  g.querySelectorAll("[data-open]").forEach(el=>{ const c = chars.find(x=>x.id===el.dataset.open); if(!c) return;
+    const fs = (c.folders||[]).map(folderById).filter(Boolean);
+    if(fs.length && canEdit && !el.querySelector(".fdots")) el.insertAdjacentHTML("beforeend", `<span class="fdots" title="${esc(fs.map(f=>f.n).join(", "))}">${fs.map(f=>`<i style="--fc:${esc(f.c)}"></i>`).join("")}</span>`);
+    if(selMode){ const on = sel.has(c.id); el.classList.toggle("selon", on); if(!el.querySelector(".selck")) el.insertAdjacentHTML("afterbegin", `<span class="selck">${on?"✓":""}</span>`); else el.querySelector(".selck").textContent = on?"✓":""; }
+  });
+  drawBulk();
+}
+function drawBulk(){
+  const b = $("bulkBar"); if(!selMode || isSpecial(page)){ b.classList.remove("on"); return; }
+  b.innerHTML = `<span class="n">${sel.size}개 고름</span>
+    <select id="bkFold" aria-label="폴더">${DR.folders.length?DR.folders.map(f=>`<option value="${esc(f.id)}">${esc(f.n)}</option>`).join(""):`<option value="">폴더 없음</option>`}<option value="__new">＋ 새 폴더…</option></select>
+    <button type="button" data-bk="in">폴더에 넣기</button><button type="button" data-bk="out">폴더에서 빼기</button>
+    <button type="button" data-bk="tag">태그 붙이기</button><button type="button" data-bk="all">전체</button><button type="button" data-bk="done">✓ 끝</button>`;
+  b.classList.add("on");
+}
+const _filtered = filtered;
+filtered = function(){ let l = _filtered(); if(filt.folder) l = l.filter(c=>(c.folders||[]).includes(filt.folder)); return l; };
+const _render = render;
+render = function(){ _render.apply(this, arguments); try{ drawFolders(); markGrid(); $("selBtn").setAttribute("aria-pressed", selMode); $("selBtn").textContent = selMode?"✓ 고르기 끝":"☑ 고르기"; }catch(e){} };
+const _setPage = setPage;
+setPage = function(){ if(selMode){ selMode=false; sel.clear(); } _setPage.apply(this, arguments); try{ drawFolders(); drawBulk(); }catch(e){} };
+
+async function newFolder(){ const n = (prompt("새 폴더 이름", "")||"").trim(); if(!n) return null; const f = {id:uidx(), n:n.slice(0,20), c:FCOL[DR.folders.length%FCOL.length]}; DR.folders.push(f); await drSave(); return f; }
+function folderManager(){
+  const rows = DR.folders.map((f,i)=>`<div class="tm-row"><div class="tm-top">
+      <button class="icon-btn" type="button" data-fmv="${i}|-1" ${i===0?"disabled":""} aria-label="위로">↑</button><button class="icon-btn" type="button" data-fmv="${i}|1" ${i===DR.folders.length-1?"disabled":""} aria-label="아래로">↓</button>
+      <span class="tm-dot" style="background:${esc(f.c)}"></span><input type="text" data-fname="${i}" value="${esc(f.n)}" aria-label="폴더 이름">
+      <button class="icon-btn" type="button" data-fdel="${i}" aria-label="폴더 지우기">✕</button></div>
+      <div class="colors">${FCOL.map(h=>`<button type="button" class="cdot" style="background:${h}" data-fcol="${i}|${h}" aria-pressed="${f.c===h}"></button>`).join("")}</div></div>`).join("");
+  editingSettings = true;
+  openModal(`<div class="mtop"><span>📁 폴더 관리</span><div class="acts"><button class="mbtn x" type="button" data-act="close" aria-label="닫기">✕</button></div></div>
+    <div class="form"><p class="busy" style="margin:0">폴더는 내 페르소나 · AI 캐릭터 · 친구 페르소나 어디서나 같이 써요. 세계관이나 AU별로 묶어 보세요. 폴더를 지워도 항목은 그대로예요.</p>
+    ${rows||`<div class="busy">아직 폴더가 없어요.</div>`}
+    <div class="addrow"><input type="text" id="f-new" placeholder="새 폴더 이름 (예: 로판 세계관)" class="xin" style="flex:1;min-width:140px"><button class="btn" type="button" data-fact="add">+ 추가</button></div>
+    <div class="foot"><button class="btn dark" type="button" data-fact="saveMgr">저장</button></div></div>`);
+}
+function readFolderNames(){ document.querySelectorAll("[data-fname]").forEach(el=>{ const f=DR.folders[+el.dataset.fname]; if(f) f.n=el.value.trim().slice(0,20)||f.n; }); }
+
+/* ---------- 버전 · 링크 · 템플릿 (보기 창) ---------- */
+let verSel = {};
+const _viewChar = viewChar;
+viewChar = function(id){
+  editingSettings = false;
+  _viewChar.apply(this, arguments);
+  const c = findChar(id); if(!c || !$("viewActs")) return;
+  if(!c.example){
+    const acts = $("viewActs"); const x = acts.querySelector(".x");
+    const btns = `<button class="mbtn" type="button" data-dx="share" title="링크로 공유" aria-label="링크로 공유">🔗<span class="dxl"> 링크</span></button>${canEdit?`<button class="mbtn" type="button" data-dx="more" title="더 보기">⋯</button>`:""}`;
+    if(x) x.insertAdjacentHTML("beforebegin", btns); else acts.insertAdjacentHTML("beforeend", btns);
+  }
+  const vs = (c.versions||[]).filter(v=>v&&v.n);
+  const head = document.querySelector("#modal .spec-head");
+  if(head && (vs.length || (canEdit && !c.example))){
+    const cur = verSel[c.id] && vs.find(v=>v.id===verSel[c.id]) ? verSel[c.id] : "";
+    const v = vs.find(x=>x.id===cur);
+    head.insertAdjacentHTML("afterend", `<div class="vbar" role="group" aria-label="버전"><span class="busy" style="margin-right:2px">🔀 버전</span><button type="button" class="vchip" data-ver="" aria-pressed="${!cur}">기본</button>${vs.map(x=>`<button type="button" class="vchip" data-ver="${esc(x.id)}" aria-pressed="${cur===x.id}">${esc(x.n)}</button>`).join("")}${canEdit&&!c.example?`<button type="button" class="vchip" data-dx="verAdd" title="새 버전">＋</button>`:""}</div>
+      ${v?`<div class="vbox">${v.sub?`<div class="vsub">${esc(v.sub)}</div>`:""}${v.text?`<div class="verTxt">${richText(v.text)}</div>`:`<div class="busy">아직 적힌 내용이 없어요</div>`}
+        <div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap">${v.text?`<button class="copy" type="button" data-dx="verCopy">COPY</button>`:""}${canEdit?`<button class="copy" type="button" data-dx="verEdit">고치기</button>`:""}</div></div>`:""}`);
+  }
+};
+function verEditor(c, v){
+  const isNew = !v; v = v || {id:uidx(), n:"", sub:"", text:""};
+  editingSettings = true;
+  openModal(`<div class="mtop"><span>🔀 ${isNew?"새 버전":"버전 고치기"} · ${esc(c.name||"")}</span><div class="acts"><button class="mbtn x" type="button" data-dx="verBack" aria-label="닫기">✕</button></div></div>
+    <div class="form"><p class="busy" style="margin:0">AU·시점별로 바뀌는 설정을 따로 적어 둬요. 기본 내용은 그대로 두고, 버전을 고르면 이 내용이 위에 같이 보여요. 버전마다 디자인 테마·팔레트는 <b>스타일</b> 탭에서 정해요.</p>
+    <label class="xl" for="v-n">버전 이름</label><input class="xin" id="v-n" value="${esc(v.n)}" placeholder="예: 로판 AU" maxlength="20">
+    <label class="xl" for="v-s">한 줄 설명</label><input class="xin" id="v-s" value="${esc(v.sub||"")}" placeholder="예: 21세 · 몰락 백작가 영애">
+    <label class="xl" for="v-t">버전 프롬 · 설정</label><textarea class="xin" id="v-t" placeholder="이 버전에서만 달라지는 설정, 말투, 관계…">${esc(v.text||"")}</textarea>
+    <div class="foot">${isNew?"":`<button class="btn danger" type="button" data-dx="verDel" style="margin-right:auto">버전 지우기</button>`}<button class="btn" type="button" data-dx="verBack">취소</button><button class="btn dark" type="button" data-dx="verSave">저장</button></div></div>`);
+  verEditor.cur = {cid:c.id, v, isNew};
+}
+function shareModal(c){
+  const url = location.origin + location.pathname + `?k=${encodeURIComponent(kind)}&c=${encodeURIComponent(c.id)}`;
+  const pub = visOf(kind)==="public"; const label = (KINDS[kind]||KINDS.mine).label;
+  editingSettings = true;
+  openModal(`<div class="mtop"><span>🔗 링크로 공유 · ${esc(c.name||"")}</span><div class="acts"><button class="mbtn x" type="button" data-dx="back" aria-label="닫기">✕</button></div></div>
+    <div class="form"><p class="busy" style="margin:0">이 링크를 열면 이 항목이 바로 열려요. 받은 사람은 보기만 할 수 있고, 프롬은 COPY 버튼으로 복사할 수 있어요.</p>
+    <div class="shlink"><span style="flex:1">${esc(url)}</span><button class="btn" type="button" data-dx="shCopy">복사</button></div>
+    ${pub?`<p class="busy" style="margin:8px 0 0">🌐 ‘${esc(label)}’ 칸이 <b>공개</b>라서 누구나 이 링크로 볼 수 있어요.</p>`:`<p class="busy" style="margin:8px 0 0;color:var(--danger,#c2413b)">🔒 ‘${esc(label)}’ 칸이 지금 <b>나만 보기</b>예요. 다른 사람은 링크를 열어도 볼 수 없어요. 톱니바퀴 › 공개 설정에서 이 칸을 공개로 바꾸면 열려요. 나만 볼 때는 내 다른 기기에서 바로 열기용으로 쓸 수 있어요.</p>`}
+    <div class="foot"><button class="btn" type="button" data-dx="shText">프롬 텍스트로 복사</button><button class="btn dark" type="button" data-dx="back">닫기</button></div></div>`);
+  shareModal.url = url;
+}
+function charText(c){ const out = [c.name+(c.sub?` (${c.sub})`:"")]; if(c.hashtags) out.push(c.hashtags);
+  (c.blocks||[]).forEach(b=>{ if(b.type==="tags"&&b.text) out.push(`[${fixLabel(b.label||"태그")}] ${splitTags(b.text).join(", ")}`); else if(b.type==="text"&&b.text) out.push(`[${b.label||"메모"}]\n${b.text}`); });
+  const v = (c.versions||[]).find(x=>x.id===verSel[c.id]); if(v) out.push(`[버전 · ${v.n}]${v.sub?" "+v.sub:""}\n${v.text||""}`); return out.join("\n\n"); }
+function moreModal(c){
+  const fs = DR.folders;
+  editingSettings = true;
+  openModal(`<div class="mtop"><span>⋯ ${esc(c.name||"")}</span><div class="acts"><button class="mbtn x" type="button" data-dx="back" aria-label="닫기">✕</button></div></div>
+    <div class="form">
+      <label class="xl" style="margin-top:0">📁 폴더 <span style="font-weight:400">· 여러 개 골라도 돼요</span></label>
+      <div class="chips" id="mfChips">${fs.map(f=>`<button type="button" class="vchip" data-mf="${esc(f.id)}" aria-pressed="${(c.folders||[]).includes(f.id)}">${esc(f.n)}</button>`).join("")}<button type="button" class="vchip" data-dx="mfNew">＋ 새 폴더</button></div>
+      <label class="xl">📋 템플릿</label>
+      <p class="busy" style="margin:0 0 8px">이 항목의 칸 구성(태그·텍스트 칸 이름과 순서)을 템플릿으로 저장해요. ‘+ 새 항목’에서 골라 바로 시작해요. 사진은 빠져요.</p>
+      <div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn" type="button" data-dx="tplSave" data-keep="0">칸 구성만 저장</button><button class="btn" type="button" data-dx="tplSave" data-keep="1">내용까지 저장</button><button class="btn" type="button" data-dx="dup">⧉ 이 항목 복제</button></div>
+      <div class="foot"><button class="btn dark" type="button" data-dx="back">닫기</button></div></div>`);
+}
+function tplBlocks(c, keep){ return (c.blocks||[]).filter(b=>b.type==="tags"||b.type==="text").map(b=>({type:b.type,label:b.label||"",text:keep?(b.text||""):""})); }
+function startFrom(blocks, extra){
+  editChar(null);
+  if(!draft) return;
+  draft.blocks = blocks.map(b=>Object.assign({id:newId()}, JSON.parse(JSON.stringify(b))));
+  if(extra) Object.assign(draft, extra);
+  draft._new = true; renderEditor();
+}
+function addChooser(){
+  const ts = DR.templates.filter(t=>t.kind===kind);
+  const own = chars.filter(c=>!c.example);
+  editingSettings = true;
+  openModal(`<div class="mtop"><span>＋ 새 항목 · 무엇으로 시작할까요?</span><div class="acts"><button class="mbtn x" type="button" data-act="close" aria-label="닫기">✕</button></div></div>
+    <div class="form"><div class="tpgrid">
+      <button class="tpb" type="button" data-dx="startBlank"><b>📄 기본 칸으로</b><small>지금까지처럼 시작해요</small></button>
+      ${ts.map(t=>`<button class="tpb" type="button" data-tpl="${esc(t.id)}"><b>📋 ${esc(t.n)}</b><small>${esc(t.blocks.map(b=>fixLabel(b.label)||(b.type==="tags"?"태그":"텍스트")).slice(0,4).join(" · "))}${t.blocks.length>4?" …":""}</small></button>`).join("")}
+    </div>
+    ${own.length?`<label class="xl">⧉ 있는 항목 복제</label><select class="xin" id="dupSel"><option value="">항목 고르기…</option>${own.map(c=>`<option value="${esc(c.id)}">${esc(c.name||"이름 없음")}</option>`).join("")}</select>`:""}
+    ${ts.length?`<label class="xl">템플릿 정리</label><div class="chips">${ts.map(t=>`<button type="button" class="vchip" data-tdel="${esc(t.id)}">✕ ${esc(t.n)}</button>`).join("")}</div>`:`<p class="busy" style="margin:12px 0 0">항목을 연 뒤 <b>⋯ → 템플릿으로 저장</b>하면 여기에 나와요.</p>`}
+    </div>`);
+  const ds = $("dupSel"); if(ds) ds.onchange = ()=>{ const c = findChar(ds.value); if(!c) return; dupChar(c); };
+}
+function dupChar(c){
+  const keep = JSON.parse(JSON.stringify(c));
+  const blocks = (keep.blocks||[]).filter(b=>b.type!=="images").map(b=>{ const x = Object.assign({}, b); delete x.id; delete x.image; return x; });
+  startFrom(blocks, {name:(c.name||"")+" 사본", sub:c.sub||"", hashtags:c.hashtags||"", tags:(c.tags||[]).slice(), heart:c.heart, gender:c.gender, platform:c.platform, folders:(c.folders||[]).slice(), versions:(c.versions||[]).map(v=>Object.assign({}, v, {id:uidx()}))});
+  toast("복제했어요 · 사진은 빠졌어요");
+}
+
+/* ---------- 클릭 ---------- */
+document.addEventListener("click", async e=>{
+  /* 고르기 모드: 카드 누르면 고르기 */
+  if(selMode){ const card = e.target.closest("#grid [data-open]"); if(card){ e.preventDefault(); e.stopPropagation(); const id = card.dataset.open; sel.has(id)?sel.delete(id):sel.add(id); markGrid(); return; } }
+  if(e.target.closest("#addBtn") && canEdit && (DR.templates.some(t=>t.kind===kind) || chars.some(c=>!c.example))){ e.preventDefault(); e.stopPropagation(); addChooser(); return; }
+  const t = e.target.closest("[data-fold],[data-fact],[data-dx],[data-ver],[data-mf],[data-tpl],[data-tdel],[data-bk],#selBtn,[data-fmv],[data-fdel],[data-fcol]"); if(!t) return;
+  const d = t.dataset;
+  if(t.id==="selBtn"){ e.stopPropagation(); selMode = !selMode; sel.clear(); render(); if(selMode) toast("카드를 눌러 여러 개 고르세요"); return; }
+  if(d.fold!==undefined){ e.stopPropagation(); filt.folder = d.fold||null; render(); return; }
+  if(d.fmv){ e.stopPropagation(); readFolderNames(); const [i,dir] = d.fmv.split("|").map(Number); const a = DR.folders, j = i+dir; if(j>=0&&j<a.length){ [a[i],a[j]] = [a[j],a[i]]; } folderManager(); return; }
+  if(d.fdel){ e.stopPropagation(); readFolderNames(); const f = DR.folders[+d.fdel]; if(f && confirm(`‘${f.n}’ 폴더를 지울까요? 항목은 그대로 남아요.`)){ DR.folders.splice(+d.fdel,1); } folderManager(); return; }
+  if(d.fcol){ e.stopPropagation(); readFolderNames(); const [i,h] = d.fcol.split("|"); DR.folders[+i].c = h; folderManager(); return; }
+  if(d.fact==="manage"){ e.stopPropagation(); folderManager(); return; }
+  if(d.fact==="add"){ e.stopPropagation(); readFolderNames(); const n = ($("f-new").value||"").trim(); if(!n) return; DR.folders.push({id:uidx(), n:n.slice(0,20), c:FCOL[DR.folders.length%FCOL.length]}); folderManager(); return; }
+  if(d.fact==="saveMgr"){ e.stopPropagation(); readFolderNames(); if(await drSave()){ closeModal(); render(); toast("폴더를 저장했어요"); } return; }
+  if(d.bk){ e.stopPropagation();
+    if(d.bk==="done"){ selMode=false; sel.clear(); render(); return; }
+    if(d.bk==="all"){ const l = filtered().filter(c=>!c.example); if(l.every(c=>sel.has(c.id))) sel.clear(); else l.forEach(c=>sel.add(c.id)); markGrid(); return; }
+    if(!sel.size){ toast("먼저 카드를 골라 주세요"); return; }
+    const ids = [...sel].filter(id=>chars.some(c=>c.id===id&&!c.example));
+    if(d.bk==="tag"){ const tg = (prompt("붙일 태그 이름", filt.tag||"")||"").trim(); if(!tg) return; let n=0; for(const id of ids){ const c = JSON.parse(JSON.stringify(chars.find(x=>x.id===id))); c.tags = Array.from(new Set([...(c.tags||[]), tg])); if(await saveChar(c)!==false) n++; } toast(`${n}개에 ‘${tg}’ 태그를 붙였어요`); sel.clear(); render(); return; }
+    let fid = $("bkFold").value;
+    if(fid==="__new"||!fid){ const f = await newFolder(); if(!f) return; fid = f.id; }
+    const f = folderById(fid); let n=0;
+    for(const id of ids){ const c0 = chars.find(x=>x.id===id); const has = (c0.folders||[]).includes(fid); if((d.bk==="in")===has) continue; const c = JSON.parse(JSON.stringify(c0)); c.folders = d.bk==="in" ? [...(c.folders||[]), fid] : (c.folders||[]).filter(x=>x!==fid); if(await saveChar(c)!==false) n++; }
+    toast(d.bk==="in" ? `${n}개를 ‘${f?f.n:""}’에 넣었어요` : `${n}개를 ‘${f?f.n:""}’에서 뺐어요`); sel.clear(); render(); return; }
+  if(d.ver!==undefined){ e.stopPropagation(); verSel[openId] = d.ver; viewChar(openId); return; }
+  if(d.tpl){ e.stopPropagation(); const tp = DR.templates.find(x=>x.id===d.tpl); if(tp){ startFrom(tp.blocks); toast(`‘${tp.n}’ 템플릿으로 시작해요`); } return; }
+  if(d.tdel){ e.stopPropagation(); const tp = DR.templates.find(x=>x.id===d.tdel); if(tp && confirm(`‘${tp.n}’ 템플릿을 지울까요?`)){ DR.templates = DR.templates.filter(x=>x!==tp); await drSave(); addChooser(); } return; }
+  if(d.mf){ e.stopPropagation(); const c0 = findChar(openId); if(!c0) return; const c = JSON.parse(JSON.stringify(c0)); const on = !(c.folders||[]).includes(d.mf); c.folders = on ? [...(c.folders||[]), d.mf] : (c.folders||[]).filter(x=>x!==d.mf); t.setAttribute("aria-pressed", on); if(await saveChar(c)===false) t.setAttribute("aria-pressed", !on); return; }
+  if(!d.dx) return; e.stopPropagation();
+  const c = findChar(openId);
+  switch(d.dx){
+    case "share": if(c) shareModal(c); break;
+    case "more": if(c) moreModal(c); break;
+    case "back": if(c) viewChar(c.id); else closeModal(); break;
+    case "shCopy": copy(shareModal.url); break;
+    case "shText": if(c) copy(charText(c)); break;
+    case "verAdd": if(c) verEditor(c, null); break;
+    case "verEdit": if(c){ const v = (c.versions||[]).find(x=>x.id===verSel[c.id]); if(v) verEditor(c, v); } break;
+    case "verCopy": if(c){ const v = (c.versions||[]).find(x=>x.id===verSel[c.id]); if(v) copy(v.text||""); } break;
+    case "verBack": { const cid = verEditor.cur&&verEditor.cur.cid; if(cid) viewChar(cid); else closeModal(); break; }
+    case "verSave": case "verDel": { const cur = verEditor.cur; const c0 = cur && findChar(cur.cid); if(!c0) return; const x = JSON.parse(JSON.stringify(c0)); x.versions = (x.versions||[]).filter(v=>v.id!==cur.v.id);
+      if(d.dx==="verSave"){ const n = $("v-n").value.trim(); if(!n){ toast("버전 이름을 적어 주세요"); return; } const v = {id:cur.v.id, n:n.slice(0,20), sub:$("v-s").value.trim(), text:$("v-t").value}; const i = (c0.versions||[]).findIndex(y=>y.id===v.id); if(i>=0) x.versions.splice(i,0,v); else x.versions.push(v); verSel[x.id] = v.id; }
+      else { if(!confirm("이 버전을 지울까요?")) return; verSel[x.id] = ""; }
+      if(await saveChar(x)!==false){ toast(d.dx==="verSave"?"버전을 저장했어요":"버전을 지웠어요"); viewChar(x.id); } break; }
+    case "mfNew": { const f = await newFolder(); if(f && c){ const x = JSON.parse(JSON.stringify(c)); x.folders = [...(x.folders||[]), f.id]; await saveChar(x); moreModal(findChar(x.id)||x); } break; }
+    case "tplSave": { if(!c) return; const keep = d.keep==="1"; const blocks = tplBlocks(c, keep); if(!blocks.length){ toast("템플릿으로 저장할 태그·텍스트 칸이 없어요"); return; }
+      const n = (prompt("템플릿 이름", (c.name||"")+(keep?"":" 구성"))||"").trim(); if(!n) return; DR.templates.push({id:uidx(), n:n.slice(0,30), kind, blocks, at:Date.now()}); if(await drSave()) toast(`‘${n}’ 템플릿으로 저장했어요 · ‘+ 새 항목’에서 골라요`); break; }
+    case "dup": if(c) dupChar(c); break;
+    case "startBlank": editChar(null); break;
+  }
+}, true);
+
+/* 버전도 스타일 탭 · AI 창 캐릭터 목록에 같이 */
+if(typeof stChars==="function"){ const _st = stChars; stChars = function(){ const base = _st(); const out = []; base.forEach(x=>{ out.push(x); (x.c.versions||[]).filter(v=>v&&v.n).forEach(v=>out.push({key:x.key+"~"+v.id, c:Object.assign({}, x.c, {name:(x.c.name||"")+" · "+v.n, versions:[]}), kindLabel:x.kindLabel+" · 버전"})); }); return out; }; }
+
+/* ---------- 링크로 열기 (?k=칸&c=항목) ---------- */
+(function(){ const q = new URLSearchParams(location.search); const k = q.get("k"), id = q.get("c"); if(!k || !id || !KINDS[k]) return;
+  let tries = 0; const tm = setInterval(()=>{ tries++;
+    const ready = mode!=="firebase" ? true : (visLoaded && (store[k] || !canSee(k)));
+    if(!ready && tries<40) return; clearInterval(tm);
+    if(mode==="firebase" && !canSee(k)){ toast("비공개 항목이에요. 주인만 볼 수 있어요."); return; }
+    if(page!==k) setPage(k);
+    setTimeout(()=>{ const c = (store[k]||chars||[]).find(x=>x.id===id); if(c) viewChar(id); else toast("항목을 찾지 못했어요. 지워졌을 수 있어요."); try{ history.replaceState(null,"",location.pathname+(k==="mine"?"":"#"+k)); }catch(e){} }, 150);
+  }, 300); })();
+
+render();
+window.SCRAP_COMMON && SCRAP_COMMON.coachLater("persona", [
+  {s:["#pageTabs"], t:"서랍 칸", d:"내 페르소나 · AI 캐릭터 · 친구 페르소나 · 프롬 노트 · HTML 디자인 · 스타일을 오가요."},
+  {s:["#folderRow"], t:"📁 폴더", d:"세계관·AU별 폴더로 묶어 봐요. 칸이 달라도 같은 폴더를 써요."},
+  {s:["#selBtn"], t:"☑ 여러 개 고르기", d:"여러 항목을 골라 한꺼번에 폴더에 넣거나 태그를 붙여요."},
+  {s:["#addBtn"], t:"＋ 새 항목", d:"기본 칸 · 저장한 템플릿 · 있는 항목 복제 중에서 골라 시작해요."},
+  {s:["#grid [data-open]"], t:"항목 열기", d:"열면 🔀 버전, 🔗 링크 공유, ⋯(폴더·템플릿·복제)를 쓸 수 있어요."}], 1800);
+window.__drawer = {DR:()=>DR, sel, folderManager};
+})();
+
 })();
 </script>
 </body>

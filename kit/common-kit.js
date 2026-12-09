@@ -1,0 +1,90 @@
+/* 스크랩 공통 도구 (common-kit.js)
+   - 🙈 사진·내용 가리기: 모든 페이지 위쪽 막대에 버튼. html.scrap-hide 가 켜지면 사진은 흐리게, .scrap-secret 글은 흐리게. 기기마다 기억(scrap-hide).
+   - 💬 처음 안내 말풍선: SCRAP_COMMON.coach(키, 단계들) — 페이지마다 처음 한 번만. 첫 화면의 '안내 다시 보기'로 초기화(scrap-coach).
+   - 📲 앱 설치·오프라인: 서비스워커(sw.js) 등록. 새 버전이 올라오면 아래에 안내. */
+(function(){
+if(window.SCRAP_COMMON)return;
+const d=document,root=d.documentElement;
+const me=d.currentScript&&d.currentScript.src||"";
+const BASE=me?me.replace(/kit\/common-kit\.js.*$/,""):"/";
+const ls={get(k,f){try{const v=localStorage.getItem(k);return v==null?f:JSON.parse(v)}catch(e){return f}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+/* ---------- 스타일 ---------- */
+const css=`
+html.scrap-hide img:not(.scrap-keep),html.scrap-hide video,html.scrap-hide .scrap-img{filter:blur(22px) saturate(.6)!important;transition:filter .2s}
+html.scrap-hide .scrap-img{overflow:hidden}
+html.scrap-hide .scrap-secret{filter:blur(5px)!important;user-select:none}
+html.scrap-hide .scrap-secret:hover{filter:blur(3px)!important}
+.sc-hide{height:36px;min-width:36px;padding:0 9px;border-radius:10px;border:1px solid var(--line2,#e2e2e5);background:var(--card,#fff);color:var(--ink,#18181b);font-size:15px;line-height:1;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex:none}
+.sc-hide[aria-pressed=true]{background:var(--ink,#18181b);color:var(--card,#fff);border-color:var(--ink,#18181b)}
+.sc-ring{position:fixed;z-index:2147483000;border-radius:12px;box-shadow:0 0 0 9999px rgba(10,8,20,.5);pointer-events:none;transition:all .22s}
+.sc-coach{position:fixed;z-index:2147483001;background:#fff;color:#18181b;border-radius:14px;padding:12px 14px;width:min(290px,88vw);box-shadow:0 14px 34px rgba(0,0,0,.28);font:13px/1.6 'Noto Sans KR',system-ui,sans-serif;transition:top .22s,left .22s}
+.sc-coach b{display:block;font-size:14px;margin-bottom:3px}
+.sc-coach p{margin:0 0 10px;color:#52525b}
+.sc-coach .r{display:flex;align-items:center;gap:6px}.sc-coach .r span{flex:1;color:#a1a1aa;font-size:12px}
+.sc-coach button{border:1px solid #e2e2e5;background:#fff;color:#18181b;border-radius:9px;padding:5px 11px;font:inherit;font-size:12.5px;cursor:pointer}
+.sc-coach button.k{background:#18181b;color:#fff;border-color:#18181b;font-weight:700}
+.sc-upd{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:2147482000;background:#18181b;color:#fff;border-radius:14px;padding:9px 10px 9px 15px;display:flex;align-items:center;gap:10px;font:13px 'Noto Sans KR',system-ui,sans-serif;box-shadow:0 10px 28px rgba(0,0,0,.25);max-width:calc(100vw - 24px)}
+.sc-upd button{border:none;border-radius:9px;padding:6px 11px;font:inherit;font-weight:700;cursor:pointer;background:#fff;color:#18181b}
+.sc-upd button.x{background:transparent;color:#fff;opacity:.7;font-weight:400;padding:6px}
+html.L-mo .sc-upd{bottom:84px}
+@media print{.sc-hide,.sc-upd{display:none!important}}`;
+const st=d.createElement("style");st.textContent=css;(d.head||root).appendChild(st);
+
+/* ---------- 🙈 가리기 ---------- */
+let hid=ls.get("scrap-hide",0)===1;
+function applyHide(){root.classList.toggle("scrap-hide",hid);d.querySelectorAll(".sc-hide").forEach(b=>{b.setAttribute("aria-pressed",hid);b.title=hid?"가린 것 다시 보기":"사진·내용 가리기";b.textContent=hid?"🙈":"👁"})}
+function setHide(v,quiet){hid=!!v;ls.set("scrap-hide",hid?1:0);applyHide();if(!quiet)note(hid?"🙈 사진과 프롬 내용을 가렸어요 · 다시 누르면 보여요":"가린 것을 다시 보여 줘요");try{dispatchEvent(new CustomEvent("scrap-hide",{detail:hid}))}catch(e){}}
+applyHide();
+addEventListener("storage",e=>{if(e.key==="scrap-hide"){hid=ls.get("scrap-hide",0)===1;applyHide()}});
+function mountHide(){if(d.querySelector(".sc-hide")||window.__noHideBtn)return;
+  const bar=d.querySelector(".appbar .top-in")||d.querySelector(".appbar");if(!bar)return;
+  const b=d.createElement("button");b.type="button";b.className="sc-hide";b.setAttribute("aria-label","사진·내용 가리기");b.onclick=()=>setHide(!hid);
+  const th=bar.querySelector("#themeBtn,#uiBtn,.uipop");const sp=bar.querySelector(".sp");
+  if(th&&th.parentNode===bar)bar.insertBefore(b,th);else if(sp&&sp.nextSibling)bar.insertBefore(b,sp.nextSibling);else bar.appendChild(b);applyHide()}
+
+/* ---------- 💬 처음 안내 ---------- */
+let CO=null;
+function vis(el){if(!el)return false;const r=el.getBoundingClientRect();if(!(r.width>0&&r.height>0))return false;const cs=getComputedStyle(el);return cs.visibility!=="hidden"&&cs.display!=="none"}
+function pick(s){if(typeof s==="function")return s();const list=[].concat(s);for(const q of list){const els=d.querySelectorAll(q);for(const el of els)if(vis(el))return el}return null}
+function coachEnd(done){if(!CO)return;const k=CO.key;CO.ring.remove();CO.box.remove();removeEventListener("resize",CO.rs);removeEventListener("keydown",CO.kd);CO=null;
+  const seen=ls.get("scrap-coach",{});seen[k]=1;ls.set("scrap-coach",seen);if(done)note("안내를 끝냈어요 · 첫 화면의 ‘안내 다시 보기’로 또 볼 수 있어요")}
+function coachDraw(){if(!CO)return;const steps=CO.steps;let el=null;
+  while(CO.i<steps.length&&!(el=pick(steps[CO.i].s)))CO.i++;
+  if(CO.i>=steps.length){coachEnd(true);return}
+  const s=steps[CO.i];try{el.scrollIntoView({block:"center",inline:"nearest"})}catch(e){}
+  requestAnimationFrame(()=>{if(!CO)return;const r=el.getBoundingClientRect(),p=6,ring=CO.ring,box=CO.box;
+    Object.assign(ring.style,{left:r.left-p+"px",top:r.top-p+"px",width:r.width+p*2+"px",height:r.height+p*2+"px"});
+    const n=steps.length,last=CO.i===n-1;
+    box.innerHTML=`<b>${s.t}</b><p>${s.d}</p><div class="r"><span>${CO.i+1} / ${n}</span><button type="button" data-c="skip">건너뛰기</button>${CO.i?`<button type="button" data-c="prev">이전</button>`:""}<button type="button" class="k" data-c="next">${last?"끝":"다음"}</button></div>`;
+    const bw=box.offsetWidth,bh=box.offsetHeight;let top=r.bottom+14;if(top+bh>innerHeight-10)top=r.top-bh-14;if(top<10)top=Math.min(innerHeight-bh-10,10);
+    const left=Math.min(Math.max(10,r.left+r.width/2-bw/2),innerWidth-bw-10);box.style.left=left+"px";box.style.top=top+"px";box.querySelector(".k").focus({preventScroll:true})})}
+function coach(key,steps,opt){opt=opt||{};if(CO)return false;if(navigator.webdriver&&!opt.force&&!window.__coachTest)return false;const seen=ls.get("scrap-coach",{});if(!opt.force&&(seen[key]||seen.__off))return false;
+  if(!steps||!steps.length)return false;
+  const ring=d.createElement("div");ring.className="sc-ring";const box=d.createElement("div");box.className="sc-coach";box.setAttribute("role","dialog");box.setAttribute("aria-label","기능 안내");
+  d.body.append(ring,box);CO={key,steps,i:0,ring,box,rs:()=>coachDraw(),kd:e=>{if(e.key==="Escape")coachEnd(false)}};
+  box.onclick=e=>{const c=e.target.closest("[data-c]");if(!c)return;const v=c.dataset.c;if(v==="skip")coachEnd(false);else if(v==="prev"){CO.i=Math.max(0,CO.i-1);coachDraw()}else{CO.i++;coachDraw()}};
+  addEventListener("resize",CO.rs);addEventListener("keydown",CO.kd);coachDraw();return true}
+function coachLater(key,steps,delay){const seen=ls.get("scrap-coach",{});if(seen[key]||seen.__off)return;setTimeout(()=>{if(d.querySelector(".ov.on,.modal.on,.modal.open,#ov.open,.dlg.on"))return;coach(key,steps)},delay||900)}
+function coachReset(){ls.set("scrap-coach",{})}
+
+/* ---------- 작은 알림 ---------- */
+let nT=0,nEl=null;
+function note(msg,act){if(nEl)nEl.remove();clearTimeout(nT);const n=d.createElement("div");n.className="sc-upd";n.setAttribute("role","status");
+  n.innerHTML=`<span></span>${act?`<button type="button" class="go"></button>`:""}<button type="button" class="x" aria-label="닫기">✕</button>`;n.querySelector("span").textContent=msg;
+  if(act){n.querySelector(".go").textContent=act.label;n.querySelector(".go").onclick=()=>{n.remove();act.run()}}
+  n.querySelector(".x").onclick=()=>n.remove();d.body.appendChild(n);nEl=n;if(!act)nT=setTimeout(()=>n.remove(),2600)}
+
+/* ---------- 📲 서비스워커 ---------- */
+function sw(){try{swGo()}catch(e){}}
+function swGo(){if(window.top!==window.self||navigator.webdriver)return;if(!("serviceWorker" in navigator)||!/^https?:$/.test(location.protocol)||window.__noSW)return;
+  const had=!!navigator.serviceWorker.controller;
+  navigator.serviceWorker.register(BASE+"sw.js",{scope:BASE}).then(reg=>{
+    reg.addEventListener("updatefound",()=>{const w=reg.installing;if(!w)return;w.addEventListener("statechange",()=>{if(w.state==="installed"&&navigator.serviceWorker.controller)note("✨ 스크랩 새 버전이 있어요",{label:"새로고침",run:()=>location.reload()})})});
+    setInterval(()=>{try{reg.update()}catch(e){}},30*60*1000)}).catch(()=>{});
+  addEventListener("online",()=>note("📶 다시 연결됐어요"));addEventListener("offline",()=>note("📴 인터넷이 끊겼어요 · 저장해 둔 화면으로 계속 쓸 수 있어요"));void had}
+
+function boot(){mountHide();sw()}
+if(d.readyState==="loading")d.addEventListener("DOMContentLoaded",boot);else boot();
+window.SCRAP_COMMON={coach,coachLater,coachReset,setHide,isHidden:()=>hid,note,mountHide,BASE};
+})();

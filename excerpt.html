@@ -763,11 +763,12 @@ html.dockb.L-pc .stkbar,html.dockb.L-pc .hlpop{bottom:12px!important}
 
 @media (max-width:480px){.svc{display:none!important}}
 </style>
+<script src="kit/common-kit.js"></script>
 </head>
 <body>
 <div class="appbar"><div class="top-in">
   <div class="logo"><a href="./" title="첫 화면"><i></i><span>스크랩<small class="logo-sub">AI 채팅 발췌</small></span></a></div>
-  <nav class="svc" aria-label="서비스 전환"><a href="excerpt.html" aria-current="page">발췌</a><a href="persona/">프롬 서랍</a><a href="html/">HTML</a><a href="widget/">위젯</a><a href="archive/">아카이브</a></nav>
+  <nav class="svc" aria-label="서비스 전환"><a href="excerpt.html" aria-current="page">발췌</a><a href="log/">로그</a><a href="persona/">프롬 서랍</a><a href="html/">HTML</a><a href="widget/">위젯</a><a href="archive/">아카이브</a></nav>
   <button class="tbtn" id="undoBtn" title="실행 취소 (Ctrl+Z)" disabled>↶</button><button class="tbtn" id="redoBtn" title="다시 실행 (Ctrl+Shift+Z)" disabled>↷</button>
   <button class="tbtn" id="layoutBtn" title="PC / 모바일 화면 바로 전환">💻/📱</button><button class="tbtn" id="themeBtn" type="button" title="화면 색" aria-label="화면 색"></button>
   <button class="tbtn" id="archBtn" title="작업 보관함 · 백업">🗂</button>
@@ -2305,6 +2306,10 @@ function segments(r){
     if(st>=en)continue;if(r.comparePoint(t,st)!==0||r.comparePoint(t,en)!==0)continue;list.push([t,st,en])}
   return list.map(([t,st,en])=>{if(en<t.length)t.splitText(en);if(st>0)t=t.splitText(st);return t}).filter(t=>t.data.trim()||t.data.length);
 }
+// 형광펜: 글자 아래쪽만 칠해지게 (위 42%는 비움)
+const HLG=c=>`linear-gradient(transparent 42%, ${c} 42%)`;
+function hlMig(root){if(!root)return;root.querySelectorAll('span.f').forEach(sp=>{const b=sp.style.backgroundColor;if(b&&b!=='transparent'&&!/rgba\(\s*0,\s*0,\s*0,\s*0\s*\)/.test(b)){sp.style.backgroundImage=HLG(b);sp.style.backgroundColor=''}})}
+try{new MutationObserver(()=>hlMig(body)).observe(body,{childList:true,subtree:true})}catch(e){}
 function styleSeg(t,prop,val){const p=t.parentElement;
   if(p&&p.tagName==='SPAN'&&p.classList.contains('f')&&p.childNodes.length===1){p.style[prop]=val;return}
   const sp=document.createElement('span');sp.className='f';sp.style[prop]=val;t.parentNode.insertBefore(sp,t);sp.appendChild(t)}
@@ -2330,7 +2335,7 @@ function inlineFmt(cmd,v,r){
     segs.forEach(t=>{if(on)liftFrom(t,e=>decoOf(e).includes(kind),dropDeco(kind));else{const p=t.parentElement;const cur=p.tagName==='SPAN'&&p.classList.contains('f')&&p.childNodes.length===1?(p.style.textDecorationLine||''):'';styleSeg(t,'textDecorationLine',(cur.replace('none','')+' '+kind).trim())}})}
   else if(cmd==='size')segs.forEach(t=>styleSeg(t,'fontSize',`calc(var(--fs) * ${v})`));
   else if(cmd==='color')segs.forEach(t=>styleSeg(t,'color',v));
-  else if(cmd==='hl')segs.forEach(t=>styleSeg(t,'backgroundColor',v));
+  else if(cmd==='hl')segs.forEach(t=>{if(v==='transparent'){styleSeg(t,'backgroundImage','none');styleSeg(t,'backgroundColor','transparent')}else{styleSeg(t,'backgroundColor','');styleSeg(t,'backgroundImage',HLG(v))}});
   else if(cmd==='clear')segs.forEach(t=>liftFrom(t,isFmt,unwrap));
   host0=hostOf(segs[0]);if(host0)host0.normalize();
   return segs;
@@ -2611,15 +2616,16 @@ function expName(i){const d=new Date(),p=n=>String(n).padStart(2,'0');const o=ex
 // 줄바꿈된 형광펜·검열이 이미지에서 사각형 통째로 칠해지는 문제 방지: 글자 단위로 쪼개서 칠함
 function fixInlineBg(root,win){
   const W=win||window;const isBg=c=>c&&c!=='transparent'&&!/rgba\(\s*0,\s*0,\s*0,\s*0\s*\)/.test(c);
-  const els=[...root.querySelectorAll('.censor, span.f, span[style*="background"], .dlg')].filter(el=>isBg(W.getComputedStyle(el).backgroundColor));
+  const isG=el=>/linear-gradient/.test(W.getComputedStyle(el).backgroundImage||'');
+  const els=[...root.querySelectorAll('.censor, span.f, span[style*="background"], .dlg')].filter(el=>isBg(W.getComputedStyle(el).backgroundColor)||(el.tagName==='SPAN'&&isG(el)));
   const depth=el=>{let d=0;for(let n=el;n&&n!==root;n=n.parentNode)d++;return d};
   els.sort((a,b)=>depth(b)-depth(a));
-  els.forEach(el=>{const cs=W.getComputedStyle(el);const bg=cs.backgroundColor;const cen=el.classList.contains('censor');const rad=cs.borderRadius;
+  els.forEach(el=>{const cs=W.getComputedStyle(el);const bg=cs.backgroundColor;const cen=el.classList.contains('censor');const rad=cs.borderRadius;const gi=/linear-gradient/.test(cs.backgroundImage||'')?cs.backgroundImage:'';const hasBg=isBg(bg);
     const tw=el.ownerDocument.createTreeWalker(el,4);const texts=[];let t;while((t=tw.nextNode()))texts.push(t);
     texts.forEach(tn=>{const doc=tn.ownerDocument;const frag=doc.createDocumentFragment();
-      for(const ch of Array.from(tn.data)){const sp=doc.createElement('span');sp.textContent=ch;sp.style.backgroundColor=bg;if(cen){sp.style.color=bg}frag.appendChild(sp)}
+      for(const ch of Array.from(tn.data)){const sp=doc.createElement('span');sp.textContent=ch;if(hasBg)sp.style.backgroundColor=bg;if(gi)sp.style.backgroundImage=gi;if(cen){sp.style.color=bg}frag.appendChild(sp)}
       tn.parentNode.replaceChild(frag,tn)});
-    el.style.backgroundColor='transparent';el.style.borderRadius='0'});
+    el.style.backgroundColor='transparent';if(gi)el.style.backgroundImage='none';el.style.borderRadius='0'});
 }
 function blurRegion(cv,x,y,w,h,S){const ctx=cv.getContext('2d');ctx.setTransform(1,0,0,1,0,0);
   const m=Math.round(8*S);const sx=Math.max(0,x-m),sy=Math.max(0,y-m),sw=Math.max(1,Math.min(cv.width-sx,w+m*2)),sh=Math.max(1,Math.min(cv.height-sy,h+m*2));
@@ -3129,6 +3135,14 @@ if(window.__panel||window.parent!==window){
     toast(fresh?'보낸 글로 새로 시작했어요 · ↶로 되돌릴 수 있어요':'보낸 글을 로그 끝에 덧붙였어요 · ↶로 되돌릴 수 있어요')});
   try{window.parent.postMessage({scrapExt:'ready'},'*')}catch(_){}
 }
+/* ---------- 로그 보관함에서 보낸 글 받기 (scrap-to-excerpt) ---------- */
+(function(){let m=null;try{m=JSON.parse(localStorage.getItem('scrap-to-excerpt')||'null')}catch(_){}
+  if(!m||typeof m.text!=='string'||!m.text.trim()||Date.now()-(m.at||0)>10*60*1000)return;try{localStorage.removeItem('scrap-to-excerpt')}catch(_){}
+  setTimeout(()=>{const r=$('#raw');if(!r)return;
+    const fire=el=>{el.dispatchEvent(new Event('input',{bubbles:true}));el.dispatchEvent(new Event('change',{bubbles:true}))};
+    if(m.me&&$('#meName')){$('#meName').value=m.me;fire($('#meName'))}if(m.ai&&$('#aiName')){$('#aiName').value=m.ai;fire($('#aiName'))}
+    r.value=m.text.replace(/\r\n?/g,'\n');fire(r);try{if(window.setTab)setTab('log')}catch(_){}
+    toast(`📚 ‘${m.src||'로그 보관함'}’에서 보낸 글이에요 · ↶로 되돌릴 수 있어요`)},60)})();
 </script>
 <script>
 /* 색 고르기 옆 HEX 코드 입력칸 */
@@ -3150,5 +3164,6 @@ if(window.__panel||window.parent!==window){
   new MutationObserver(ms=>{for(const m of ms){if(m.type==='attributes'){if(m.target._hex)vis(m.target)}else m.addedNodes.forEach(n=>{if(n.nodeType!==1)return;if(n.matches('input[type=color]'))add(n);else if(n.querySelector)scan(n)})}}).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['style','hidden','disabled']});
 })();
 </script>
+<script>window.SCRAP_COMMON&&SCRAP_COMMON.coachLater("excerpt",[{"s": ["#raw"], "t": "📋 로그 붙여넣기", "d": "채팅 로그를 여기 붙여 넣으면 대사와 지문이 나뉘어요. 로그 보관함에서 ✂️ 발췌기로 보낸 글도 여기로 들어와요."}, {"s": ["#list"], "t": "문단 고르기", "d": "발췌할 문단을 골라요. 미리보기에서 글자를 드래그하면 굵기·형광펜도 넣을 수 있어요."}, {"s": ["#imgBtn"], "t": "🖼 이미지 저장", "d": "완성한 발췌를 이미지로 저장해요."}, {"s": [".sc-hide"], "t": "🙈 가리기", "d": "밖에서 화면을 열 때 사진과 프롬 내용을 가려요. 모든 페이지에 같이 적용돼요."}],1400);</script>
 </body>
 </html>
