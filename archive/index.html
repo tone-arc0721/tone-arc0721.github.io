@@ -134,11 +134,12 @@ html.L-mo .big{grid-template-columns:1fr;overflow:auto;max-height:100vh;border-r
 .toast.on{opacity:1}
 html.L-mo .toast{bottom:80px}
 </style>
+<script src="../kit/common-kit.js"></script>
 </head>
 <body>
 <header class="appbar"><div class="top-in">
   <a class="logo" href="../" aria-label="스크랩 첫 화면"><i></i><span>스크랩</span></a>
-  <nav class="svc" aria-label="서비스"><a href="../excerpt.html">발췌</a><a href="../persona/">프롬 서랍</a><a href="../html/">HTML</a><a href="../widget/">위젯</a><a class="on" href="./" aria-current="page">아카이브</a></nav>
+  <nav class="svc" aria-label="서비스"><a href="../excerpt.html">발췌</a><a href="../log/">로그</a><a href="../persona/">프롬 서랍</a><a href="../html/">HTML</a><a href="../widget/">위젯</a><a class="on" href="./" aria-current="page">아카이브</a></nav>
   <span class="sp"></span>
   <button class="ib" id="layBtn" type="button" aria-label="PC / 모바일 화면 바꾸기"></button>
   <button class="ib" id="themeBtn" type="button" aria-label="화면 모드 바꾸기"></button>
@@ -304,5 +305,6 @@ addEventListener("resize",lay);
 $("#q").value=st.q||"";drawPur();drawForm();drawGx();drawGrid();th();lay();
 }
 </script>
+<script>window.SCRAP_COMMON&&SCRAP_COMMON.coachLater("archive",[{"s": ["#purbar"], "t": "📋 용도", "d": "프로필 카드·상태창·관계도 등 용도를 바꾸면 테마는 그대로, 항목만 바뀌어요."}, {"s": ["#form", "#mfab"], "t": "✏️ 내용", "d": "한 번 적으면 모든 디자인에 들어가요."}, {"s": ["#views"], "t": "즐겨찾기 · 최근", "d": "★ 즐겨찾기한 테마와 최근에 쓴 테마만 모아 봐요."}, {"s": ["#grid"], "t": "디자인 고르기", "d": "카드를 누르면 크게 보고, HTML 미리보기나 위젯 만들기로 바로 보내요."}],1400);</script>
 </body>
 </html>

@@ -201,11 +201,12 @@ html.L-mo .rcv iframe{height:200px}
 html.L-mo .sizes{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
 html.L-mo .sizes>*{flex:none}
 </style>
+<script src="../kit/common-kit.js"></script>
 </head>
 <body>
 <header class="appbar"><div class="top-in">
   <a class="logo" href="../" aria-label="스크랩 첫 화면"><i></i><span>스크랩</span></a>
-  <nav class="svc" aria-label="서비스"><a href="../excerpt.html">발췌</a><a href="../persona/">프롬 서랍</a><a class="on" href="./" aria-current="page">HTML</a><a href="../widget/">위젯</a><a href="../archive/">아카이브</a></nav>
+  <nav class="svc" aria-label="서비스"><a href="../excerpt.html">발췌</a><a href="../log/">로그</a><a href="../persona/">프롬 서랍</a><a class="on" href="./" aria-current="page">HTML</a><a href="../widget/">위젯</a><a href="../archive/">아카이브</a></nav>
   <span class="sp"></span>
   <button class="ib" id="layBtn" type="button" title="PC / 모바일 화면 바꾸기" aria-label="PC / 모바일 화면 바꾸기"></button>
   <button class="ib" id="themeBtn" type="button" title="화면 모드" aria-label="화면 모드 바꾸기"></button>
@@ -659,5 +660,6 @@ $("#recolorBtn").onclick=recolorModal;
 stat();setTimeout(arcSync,0);setDev(st.dev||"mo");if(st.dev==="custom"){st.w=st.w||390;st.h=st.h||844;fit()}th();lay();render();
 }
 </script>
+<script>window.SCRAP_COMMON&&SCRAP_COMMON.coachLater("html",[{"s": ["#code"], "t": "HTML 넣기", "d": "HTML 코드를 붙여 넣거나 파일을 끌어다 놓으면 바로 미리 봐요."}, {"s": ["#aiBtn"], "t": "✨ AI 메이커", "d": "원하는 내용을 적으면 AI가 HTML을 만들어 줘요. 🎨 디자인 참고에서 아카이브 테마·팔레트를 고를 수 있어요."}, {"s": ["#liveEdit"], "t": "✍️ 바로 고치기", "d": "미리보기 글자를 눌러 그 자리에서 고쳐요."}, {"s": ["#imgSave"], "t": "🖼 이미지 저장", "d": "카드만·배경·화질을 골라 이미지로 저장해요."}],1400);</script>
 </body>
 </html>
