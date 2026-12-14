@@ -30,6 +30,33 @@ html.scrap-hide .scrap-secret:hover{filter:blur(3px)!important}
 html.L-mo .sc-upd{bottom:84px}
 @media print{.sc-hide,.sc-upd{display:none!important}}`;
 const st=d.createElement("style");st.textContent=css;(d.head||root).appendChild(st);
+/* ---------- 📚 첫 화면과 같은 종이·책장 디자인 (첫 화면 제외 모든 사이트) ----------
+   바탕·카드·선·글자색을 따뜻한 종이 톤으로, 로고·큰 제목은 세리프(Gowun Batang)로,
+   포인트색은 첫 화면 카드 색(사이트별)으로 맞춰요. 본문 글꼴·크기와 결과물(미리보기·템플릿)은 그대로예요. */
+const SITE_ACC=[[/\/log\//,"#35486B"],[/\/persona\//,"#5E7157"],[/\/html\//,"#A5762A"],[/\/widget\//,"#6B4A5C"],[/\/archive\//,"#3D5F5C"],[/excerpt\.html/,"#8A3B34"]];
+const siteAcc=(SITE_ACC.find(([re])=>re.test(location.pathname))||[])[1];
+if(siteAcc){
+  root.classList.add("sc-paper");root.style.setProperty("--site",siteAcc);
+  if(/\/persona\//.test(location.pathname))root.classList.add("sc-paper-p");
+  if(!d.querySelector('link[href*="Gowun+Batang"]')){const l=d.createElement("link");l.rel="stylesheet";l.href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap";(d.head||root).appendChild(l)}
+  const paper=`
+html.sc-paper:not(.ui-dark){--page:#FAF7F2;--card:#FFFDF9;--ink:#1E1B18;--sub:#6E6459;--faint:#A2957F;--line:#EAE1D4;--line2:#DCCFBA;--soft:#F2ECE1;--code:#FCF9F3;--acc:var(--site);--accs:color-mix(in srgb,var(--site) 12%,#fff)}
+html.sc-paper.ui-dark{--page:#141210;--card:#1D1A17;--ink:#EFECE6;--sub:#B4A998;--faint:#9A8F7C;--line:#2A2621;--line2:#3A342C;--soft:#242019;--code:#1A1714;--acc:color-mix(in srgb,var(--site) 78%,#fff);--accs:color-mix(in srgb,var(--site) 28%,#1D1A17)}
+html.sc-paper-p:not(.ui-dark){--bg:#FAF7F2;--paper:#FCF9F3;--surface:#FFFDF9;--muted:#6E6459;--rule:#DCCFBA;--dash:#EAE1D4;--accent:#1E1B18}
+html.sc-paper-p.ui-dark{--bg:#141210;--paper:#1B1815;--surface:#1D1A17;--muted:#B4A998;--rule:#3A342C;--dash:#2A2621;--accent:#EFECE6}
+html.sc-paper:not(.ui-dark) body{background-color:var(--page);background-image:radial-gradient(1000px 460px at 50% -8%,rgba(255,255,255,.85),rgba(255,255,255,0) 66%)}
+html.sc-paper.ui-dark body{background-color:var(--page)}
+html.sc-paper-p:not(.ui-dark) body{background-color:var(--bg)}
+html.sc-paper-p.ui-dark body{background-color:var(--bg)}
+html.sc-paper:not(.ui-dark) .appbar{background:rgba(250,247,242,.9);box-shadow:0 1px 0 rgba(255,255,255,.6) inset}
+html.sc-paper.ui-dark .appbar{background:rgba(20,18,16,.9)}
+html.sc-paper .appbar::after{content:'';display:block;height:2px;background:linear-gradient(90deg,transparent,var(--line2,var(--rule)) 18%,var(--line2,var(--rule)) 82%,transparent);opacity:.55}
+html.sc-paper .logo{font-family:'Gowun Batang','Noto Serif KR','Nanum Myeongjo',serif!important;font-size:17px!important;letter-spacing:-.2px!important}
+html.sc-paper .ch-box h1,html.sc-paper-p .who h1{font-family:'Gowun Batang','Noto Serif KR','Nanum Myeongjo',serif!important;letter-spacing:-.5px}
+html.sc-paper .sk-bar button,html.sc-paper .appbar button,html.sc-paper .seg{border-radius:7px}`;
+  const st2=d.createElement("style");st2.id="sc-paper";st2.textContent=paper;(d.head||root).appendChild(st2);
+}
+
 
 /* ---------- 🙈 가리기 ---------- */
 let hid=ls.get("scrap-hide",0)===1;
