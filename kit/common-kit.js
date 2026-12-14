@@ -33,7 +33,7 @@ const st=d.createElement("style");st.textContent=css;(d.head||root).appendChild(
 /* ---------- 📚 첫 화면과 같은 종이·책장 디자인 (첫 화면 제외 모든 사이트) ----------
    바탕·카드·선·글자색을 따뜻한 종이 톤으로, 로고·큰 제목은 세리프(Gowun Batang)로,
    포인트색은 첫 화면 카드 색(사이트별)으로 맞춰요. 본문 글꼴·크기와 결과물(미리보기·템플릿)은 그대로예요. */
-const SITE_ACC=[[/\/log\//,"#35486B"],[/\/persona\//,"#5E7157"],[/\/html\//,"#A5762A"],[/\/widget\//,"#6B4A5C"],[/\/archive\//,"#3D5F5C"],[/excerpt\.html/,"#8A3B34"]];
+const SITE_ACC=[[/\/log\//,"#35486B"],[/\/persona\//,"#5E7157"],[/\/html\//,"#A5762A"],[/\/widget\//,"#6B4A5C"],[/\/archive\//,"#3D5F5C"],[/\/profile\//,"#7B5E3B"],[/excerpt\.html/,"#8A3B34"]];
 const siteAcc=(SITE_ACC.find(([re])=>re.test(location.pathname))||[])[1];
 if(siteAcc){
   root.classList.add("sc-paper");root.style.setProperty("--site",siteAcc);

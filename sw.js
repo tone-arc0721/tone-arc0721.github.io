@@ -3,7 +3,7 @@
    - 글꼴·도구(CDN): 한 번 받으면 저장해 두고 써요.
    - Firebase 같은 데이터 요청은 건드리지 않아요. */
 const V = "scrap-v1";
-const CORE = ["./","index.html","excerpt.html","log/","persona/","html/","widget/","archive/",
+const CORE = ["./","index.html","excerpt.html","log/","persona/","html/","widget/","archive/","profile/",
   "kit/common-kit.js","kit/style-kit.js","kit/archive-kit.js","manifest.webmanifest","icon.svg","icon-192.png","favicon-32.png"];
 const CDN = /^https:\/\/(fonts\.googleapis\.com|fonts\.gstatic\.com|cdnjs\.cloudflare\.com|cdn\.jsdelivr\.net|www\.gstatic\.com\/firebasejs)\//;
 self.addEventListener("install", e => {
