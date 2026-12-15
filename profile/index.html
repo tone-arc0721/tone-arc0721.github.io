@@ -174,12 +174,15 @@ html.L-pc .pv{position:sticky;top:72px}
 .sheet .gt:first-child{margin-top:0}
 .sheet .lg{font-size:11.5px;color:var(--fn);margin-top:8px}
 .sheet .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.sheet[data-o=h] .cards{grid-template-columns:repeat(3,minmax(0,1fr))}
+.sheet .cards{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))!important}
 .sheet .kd{border:1px solid var(--ln);border-radius:calc(var(--r) - 4px);padding:10px;background:var(--cd)}
 .sheet .ki{height:120px;border-radius:calc(var(--r) - 7px);background:var(--acs) center/cover no-repeat;display:flex;align-items:center;justify-content:center;color:var(--fn);font-size:12px}
 .sheet .kt{font-weight:700;font-size:13.5px;margin-top:7px}
 .sheet .ks{color:var(--sb);font-size:12.5px}
-.sheet .kr{display:flex;justify-content:space-between;gap:8px;font-size:13px;padding:2px 0}
+.sheet .kr{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 8px;font-size:13px;padding:2px 0}
+.sheet .kr>span:first-child{flex:1 1 auto;min-width:0;white-space:nowrap}
+.sheet .kd{overflow:hidden;min-width:0}
+.sheet .sr{flex:none}
 .sheet .sr{color:#C08A2B;letter-spacing:1px;white-space:nowrap}
 .sheet .sr i{font-style:normal;color:var(--ln)}
 .sheet .nt{margin-top:18px;border-left:3px solid var(--ac);background:var(--acs);padding:10px 14px;border-radius:0}
