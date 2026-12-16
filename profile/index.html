@@ -875,7 +875,7 @@ async function savePNG(){
   try{if(document.fonts)await document.fonts.ready;
     const c=await html2canvas(s,{scale,backgroundColor:null,useCORS:true,logging:false});
     const url=c.toDataURL("image/png");download(url,`profile-${stamp()}.png`);
-    const isIOS=/iP(hone|ad|od)/.test(navigator.userAgent);if(isIOS)showImg(url);else toast("PNG로 저장했어요")}
+    const isIOS=/iP(hone|ad|od)/.test(navigator.userAgent);if(isIOS)showImg(url);if(window.SCRAP_COMMON&&SCRAP_COMMON.stamp)SCRAP_COMMON.stamp("저장했어요",c.width+" × "+c.height+"px");else if(!isIOS)toast("PNG로 저장했어요")}
   catch(e){console.error(e);toast("이미지를 만들지 못했어요")}
   finally{sc.style.transform=prev;if(P.clearBg){s.classList.remove("clear");fitRatio()}fit()}}
 function showImg(url){const m=document.createElement("div");m.className="modal-bg";m.innerHTML=`<div class="modal"><b>이미지를 길게 눌러 사진에 저장하세요</b><p class="hint" style="margin:4px 0 10px">아이폰은 다운로드가 막힐 때가 있어서 여기에도 띄워 둘게요.</p><img alt="프로필 시트 이미지"><div style="text-align:right;margin-top:10px"><button class="btn" type="button">닫기</button></div></div>`;m.querySelector("img").src=url;m.onclick=e=>{if(e.target===m||e.target.closest("button"))m.remove()};document.body.appendChild(m)}

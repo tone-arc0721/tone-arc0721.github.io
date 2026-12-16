@@ -2678,7 +2678,7 @@ async function exportOne(){
     <div class="btns"><button class="btn ghost" id="imgShare" style="display:none">📤 공유</button><button class="btn ghost" id="imgCopy">이미지 복사</button><button class="btn" id="imgDown">파일로 저장</button></div><button class="btn ghost" style="margin-top:8px" data-close>닫기</button>`,()=>{
     bindExpOpt(exportOne);
     (async()=>{try{const bl=await new Promise(res=>r.c.toBlob(res,'image/png'));const fl=new File([bl],expName().replace(/\.jpg$/,'.png'),{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[fl]})){$('#imgShare').style.display='';$('#imgShare').onclick=()=>navigator.share({files:[fl],title:'스크랩'}).catch(()=>{})}}catch(e){}})();
-    $('#imgDown').onclick=()=>{try{dl(r.url,expName());toast('저장했어요')}catch(e){toast('이미지를 길게 눌러 저장해 주세요')}};
+    $('#imgDown').onclick=()=>{try{dl(r.url,expName());(window.SCRAP_COMMON&&SCRAP_COMMON.stamp)?SCRAP_COMMON.stamp('저장했어요',r.w+' × '+r.h+'px'):toast('저장했어요')}catch(e){toast('이미지를 길게 눌러 저장해 주세요')}};
     $('#imgCopy').onclick=async()=>{try{if(!window.ClipboardItem||!navigator.clipboard)throw 0;const pb=lastBlob?Promise.resolve(lastBlob):new Promise(res=>r.c.toBlob(res,'image/png'));await navigator.clipboard.write([new ClipboardItem({'image/png':pb})]);toast('이미지를 복사했어요 · 카톡·X에 바로 붙여넣기')}catch(e){toast('이 브라우저에선 복사가 막혀 있어요. 길게 눌러 저장해 주세요')}}})
 }
 $('#imgBtn').onclick=exportOne;
@@ -2828,8 +2828,8 @@ function showPages(imgs){let cur=0,all=false;const N=imgs.length;const zipName=(
     $('#pdOne').onclick=()=>dl(imgs[cur],expName(cur+1));
     try{const fls=imgs.map((u,i)=>new File([u8FromDataURL(u)],expName(i+1),{type:u.startsWith('data:image/jpeg')?'image/jpeg':'image/png'}));if(navigator.canShare&&navigator.canShare({files:fls})){$('#pdShare').style.display='';$('#pdShare').onclick=()=>navigator.share({files:fls,title:'스크랩'}).catch(()=>{})}}catch(e){}
     $('#pdAll').onclick=async()=>{for(let i=0;i<N;i++){dl(imgs[i],expName(i+1));await new Promise(r=>setTimeout(r,450))}toast('저장을 시작했어요')};
-    $('#pdZip').onclick=()=>{try{const z=makeZip(imgs.map((u,i)=>({name:expName(i+1),data:u8FromDataURL(u)})));dlBlob(z,zipName()+'.zip');toast('ZIP 파일로 저장했어요')}catch(e){toast('ZIP을 만들지 못했어요')}};
-    $('#pdPdf').onclick=async()=>{try{toast('PDF 만드는 중…');const p=await makePdf(imgs);dlBlob(p,zipName()+'.pdf');toast('PDF로 저장했어요')}catch(e){toast('PDF를 만들지 못했어요')}}})}
+    $('#pdZip').onclick=()=>{try{const z=makeZip(imgs.map((u,i)=>({name:expName(i+1),data:u8FromDataURL(u)})));dlBlob(z,zipName()+'.zip');(window.SCRAP_COMMON&&SCRAP_COMMON.stamp)?SCRAP_COMMON.stamp('저장했어요','ZIP 파일'):toast('ZIP 파일로 저장했어요')}catch(e){toast('ZIP을 만들지 못했어요')}};
+    $('#pdPdf').onclick=async()=>{try{toast('PDF 만드는 중…');const p=await makePdf(imgs);dlBlob(p,zipName()+'.pdf');(window.SCRAP_COMMON&&SCRAP_COMMON.stamp)?SCRAP_COMMON.stamp('저장했어요','PDF 파일'):toast('PDF로 저장했어요')}catch(e){toast('PDF를 만들지 못했어요')}}})}
 
 /* ---------- presets ---------- */
 function getPresets(){try{return JSON.parse(localStorage.getItem('excerpt-presets')||'{}')}catch(e){return{}}}

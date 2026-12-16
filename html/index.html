@@ -442,7 +442,7 @@ $("#imgSave").onclick=()=>{if(!(st.code||"").trim()){toast("먼저 HTML을 넣�
 function dataToBlob(url){const [h,b]=url.split(",");const bin=atob(b),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return new Blob([u],{type:(/data:([^;]+)/.exec(h)||[])[1]||"image/png"})}
 function showResult(url,w,h){clearTimeout(shotT);const ext=/^data:image\/jpeg/.test(url)?"jpg":/^data:image\/webp/.test(url)?"webp":"png";const name=fileBase()+"."+ext;
   modal(`<b>이미지가 준비됐어요</b><p class="hint">${w?`${w} × ${h}px · `:""}휴대폰에서는 이미지를 길게 눌러 사진에 저장할 수도 있어요.</p><div class="res"><img src="${url}" alt="저장할 이미지 미리보기"></div><div class="btns"><button class="ib" data-close>닫기</button><button class="ib" id="cpImg">이미지 복사</button><button class="ib dk" id="dlImg">파일로 저장</button></div>`,()=>{
-    $("#dlImg").onclick=()=>{const blob=dataToBlob(url),u=URL.createObjectURL(blob);download(u,name);setTimeout(()=>URL.revokeObjectURL(u),4000);toast("이미지를 저장했어요")};
+    $("#dlImg").onclick=()=>{const blob=dataToBlob(url),u=URL.createObjectURL(blob);download(u,name);setTimeout(()=>URL.revokeObjectURL(u),4000);(window.SCRAP_COMMON&&SCRAP_COMMON.stamp)?SCRAP_COMMON.stamp("저장했어요","이미지"):toast("이미지를 저장했어요")};
     $("#cpImg").onclick=async()=>{try{let blob=dataToBlob(url);if(blob.type!=="image/png"){const im=new Image();im.src=url;await im.decode();const c=document.createElement("canvas");c.width=im.naturalWidth;c.height=im.naturalHeight;c.getContext("2d").drawImage(im,0,0);blob=await new Promise(r=>c.toBlob(r,"image/png"))}await navigator.clipboard.write([new ClipboardItem({"image/png":blob})]);toast("이미지를 복사했어요")}catch(e){toast("이 브라우저에선 이미지 복사가 안 돼요 · 파일로 저장해 주세요")}}})}
 
 /* ---------- 화면 모드 · PC/모바일 · 모바일 탭 ---------- */

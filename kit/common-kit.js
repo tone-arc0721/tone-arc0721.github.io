@@ -33,29 +33,49 @@ const st=d.createElement("style");st.textContent=css;(d.head||root).appendChild(
 /* ---------- 📚 첫 화면과 같은 종이·책장 디자인 (첫 화면 제외 모든 사이트) ----------
    바탕·카드·선·글자색을 따뜻한 종이 톤으로, 로고·큰 제목은 세리프(Gowun Batang)로,
    포인트색은 첫 화면 카드 색(사이트별)으로 맞춰요. 본문 글꼴·크기와 결과물(미리보기·템플릿)은 그대로예요. */
-const SITE_ACC=[[/\/log\//,"#35486B"],[/\/persona\//,"#5E7157"],[/\/html\//,"#A5762A"],[/\/widget\//,"#6B4A5C"],[/\/archive\//,"#3D5F5C"],[/\/profile\//,"#7B5E3B"],[/excerpt\.html/,"#8A3B34"]];
+const SITE_ACC=[[/\/log\//,"#2F3F5E"],[/\/persona\//,"#556B4F"],[/\/html\//,"#9C6E22"],[/\/widget\//,"#644456"],[/\/archive\//,"#355955"],[/\/profile\//,"#6F5435"],[/excerpt\.html/,"#7E2F2B"]];
 const siteAcc=(SITE_ACC.find(([re])=>re.test(location.pathname))||[])[1];
 if(siteAcc){
   root.classList.add("sc-paper");root.style.setProperty("--site",siteAcc);
   if(/\/persona\//.test(location.pathname))root.classList.add("sc-paper-p");
   if(!d.querySelector('link[href*="Gowun+Batang"]')){const l=d.createElement("link");l.rel="stylesheet";l.href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap";(d.head||root).appendChild(l)}
+  /* A · 책갈피 서재: 종이 톤 + 반투명 그림자 + 사이트별 책갈피 리본. 야간은 '밤의 종이'. */
   const paper=`
-html.sc-paper:not(.ui-dark){--page:#FAF7F2;--card:#FFFDF9;--ink:#1E1B18;--sub:#6E6459;--faint:#A2957F;--line:#EAE1D4;--line2:#DCCFBA;--soft:#F2ECE1;--code:#FCF9F3;--acc:var(--site);--accs:color-mix(in srgb,var(--site) 12%,#fff)}
-html.sc-paper.ui-dark{--page:#141210;--card:#1D1A17;--ink:#EFECE6;--sub:#B4A998;--faint:#9A8F7C;--line:#2A2621;--line2:#3A342C;--soft:#242019;--code:#1A1714;--acc:color-mix(in srgb,var(--site) 78%,#fff);--accs:color-mix(in srgb,var(--site) 28%,#1D1A17)}
-html.sc-paper-p:not(.ui-dark){--bg:#FAF7F2;--paper:#FCF9F3;--surface:#FFFDF9;--muted:#6E6459;--rule:#DCCFBA;--dash:#EAE1D4;--accent:#1E1B18}
-html.sc-paper-p.ui-dark{--bg:#141210;--paper:#1B1815;--surface:#1D1A17;--muted:#B4A998;--rule:#3A342C;--dash:#2A2621;--accent:#EFECE6}
-html.sc-paper:not(.ui-dark) body{background-color:var(--page);background-image:radial-gradient(1000px 460px at 50% -8%,rgba(255,255,255,.85),rgba(255,255,255,0) 66%)}
-html.sc-paper.ui-dark body{background-color:var(--page)}
-html.sc-paper-p:not(.ui-dark) body{background-color:var(--bg)}
-html.sc-paper-p.ui-dark body{background-color:var(--bg)}
-html.sc-paper:not(.ui-dark) .appbar{background:rgba(250,247,242,.9);box-shadow:0 1px 0 rgba(255,255,255,.6) inset}
-html.sc-paper.ui-dark .appbar{background:rgba(20,18,16,.9)}
-html.sc-paper .appbar::after{content:'';display:block;height:2px;background:linear-gradient(90deg,transparent,var(--line2,var(--rule)) 18%,var(--line2,var(--rule)) 82%,transparent);opacity:.55}
-html.sc-paper .logo{font-family:'Gowun Batang','Noto Serif KR','Nanum Myeongjo',serif!important;font-size:17px!important;letter-spacing:-.2px!important}
-html.sc-paper .ch-box h1,html.sc-paper-p .who h1{font-family:'Gowun Batang','Noto Serif KR','Nanum Myeongjo',serif!important;letter-spacing:-.5px}
-html.sc-paper .sk-bar button,html.sc-paper .appbar button,html.sc-paper .seg{border-radius:7px}`;
+html.sc-paper:not(.ui-dark){--page:#F5F2EC;--card:#FFFDFA;--ink:#23201C;--sub:#6B645B;--faint:#9A9083;--line:#E8E1D5;--line2:#DCD3C4;--soft:#ECE7DD;--code:#FBF8F2;--acc:var(--site);--accs:color-mix(in srgb,var(--site) 11%,#fff)}
+html.sc-paper.ui-dark{--page:#191714;--card:#24211D;--ink:#EEE8DE;--sub:#A79F92;--faint:#7D766B;--line:#2F2B26;--line2:#3B362F;--soft:#2B2722;--code:#1E1B18;--acc:color-mix(in srgb,var(--site) 62%,#fff);--accs:color-mix(in srgb,var(--site) 26%,#24211D)}
+html.sc-paper-p:not(.ui-dark){--bg:#F5F2EC;--paper:#FBF8F2;--surface:#FFFDFA;--muted:#6B645B;--rule:#DCD3C4;--dash:#E8E1D5;--accent:#23201C}
+html.sc-paper-p.ui-dark{--bg:#191714;--paper:#1E1B18;--surface:#24211D;--muted:#A79F92;--rule:#3B362F;--dash:#2F2B26;--accent:#EEE8DE}
+html.sc-paper body{background-color:var(--page);background-image:none}
+html.sc-paper-p body{background-color:var(--bg)}
+html.sc-paper:not(.ui-dark) .appbar{background:rgba(245,242,236,.92);box-shadow:0 1px 0 rgba(35,32,28,.07)}
+html.sc-paper.ui-dark .appbar{background:rgba(25,23,20,.94);box-shadow:0 1px 0 rgba(238,232,222,.07)}
+html.sc-paper .appbar::after{display:none}
+html.sc-paper .logo{font-family:'Gowun Batang','Noto Serif KR','Nanum Myeongjo',serif!important;font-size:18px!important;font-weight:700!important;letter-spacing:-.3px!important}
+html.sc-paper .logo i{width:13px!important;height:19px!important;border-radius:1px!important;background:var(--acc)!important;box-shadow:none!important;clip-path:polygon(0 0,100% 0,100% 100%,50% 74%,0 100%)}
+html.sc-paper .logo i::before,html.sc-paper .logo i::after{display:none!important}
+html.sc-paper .svc a.on{position:relative;background:transparent!important;color:var(--ink)!important}
+html.sc-paper .svc a.on::before{content:'';position:absolute;left:50%;top:-11px;width:7px;height:13px;margin-left:-3.5px;border-radius:0 0 2px 2px;background:var(--acc)}
+html.sc-paper .ch-box h1,html.sc-paper-p .who h1{font-family:'Gowun Batang','Noto Serif KR','Nanum Myeongjo',serif!important;letter-spacing:-.6px}
+html.sc-paper .sk-bar button,html.sc-paper .appbar button,html.sc-paper .seg{border-radius:10px}
+html.sc-paper :is(.ib,.btn,.chip){transition:transform 140ms cubic-bezier(.23,1,.32,1),background-color 160ms ease,border-color 160ms ease,color 160ms ease}
+html.sc-paper :is(.ib,.btn,.chip):active{transform:scale(.97)}
+@media (prefers-reduced-motion:reduce){html.sc-paper :is(.ib,.btn,.chip){transition:none}html.sc-paper :is(.ib,.btn,.chip):active{transform:none}}`;
   const st2=d.createElement("style");st2.id="sc-paper";st2.textContent=paper;(d.head||root).appendChild(st2);
 }
+/* ---------- 🔖 저장 도장: 이미지를 저장하면 화면 구석에 '저장했어요' 도장이 찍혀요 ---------- */
+const stampCss=`.sc-stamp{position:fixed;right:22px;bottom:calc(30px + env(safe-area-inset-bottom));z-index:95;pointer-events:none;width:138px;box-sizing:border-box;padding:12px 8px 10px;text-align:center;border-radius:10px;color:#8E2F28;background:rgba(255,253,250,.94);box-shadow:inset 0 0 0 2.5px #8E2F28,inset 0 0 0 5px rgba(255,253,250,.94),inset 0 0 0 6px #8E2F28,0 10px 30px -14px rgba(35,32,28,.45);font-family:'Gowun Batang','Noto Serif KR',serif;font-weight:700;font-size:17px;letter-spacing:.06em;line-height:1.35;opacity:0;transform:rotate(-7deg) scale(1.45);transition:transform 260ms cubic-bezier(.34,1.56,.64,1),opacity 120ms ease}
+.sc-stamp small{display:block;font-family:'Noto Sans KR',system-ui,sans-serif;font-weight:500;font-size:11.5px;letter-spacing:0}
+.sc-stamp.on{opacity:1;transform:rotate(-7deg) scale(1)}
+.sc-stamp.off{opacity:0;transform:rotate(-7deg) scale(.96);transition:transform 200ms ease,opacity 200ms ease}
+html.ui-dark .sc-stamp{color:#D98A7C;background:rgba(25,23,20,.94);box-shadow:inset 0 0 0 2.5px #D98A7C,inset 0 0 0 5px rgba(25,23,20,.94),inset 0 0 0 6px #D98A7C,0 10px 30px -14px rgba(0,0,0,.7)}
+html.L-mo .sc-stamp{bottom:calc(96px + env(safe-area-inset-bottom))}
+@media (prefers-reduced-motion:reduce){.sc-stamp,.sc-stamp.off{transition:opacity 120ms ease;transform:rotate(-7deg)}}`;
+let stampEl=null,stampT=0;
+function stamp(title,sub){
+  if(!stampEl){const st3=d.createElement("style");st3.textContent=stampCss;(d.head||root).appendChild(st3);stampEl=d.createElement("div");stampEl.className="sc-stamp";stampEl.setAttribute("role","status");stampEl.setAttribute("aria-live","polite");d.body.appendChild(stampEl)}
+  stampEl.innerHTML="";stampEl.appendChild(d.createTextNode(title||"저장했어요"));if(sub){const s=d.createElement("small");s.textContent=sub;stampEl.appendChild(s)}
+  stampEl.classList.remove("on","off");void stampEl.offsetWidth;stampEl.classList.add("on");
+  clearTimeout(stampT);stampT=setTimeout(()=>{stampEl.classList.add("off");stampEl.classList.remove("on")},1900)}
 
 
 /* ---------- 🙈 가리기 ---------- */
@@ -113,5 +133,5 @@ function swGo(){if(window.top!==window.self||navigator.webdriver)return;if(!("se
 
 function boot(){mountHide();sw()}
 if(d.readyState==="loading")d.addEventListener("DOMContentLoaded",boot);else boot();
-window.SCRAP_COMMON={coach,coachLater,coachReset,setHide,isHidden:()=>hid,note,mountHide,BASE};
+window.SCRAP_COMMON={coach,coachLater,coachReset,setHide,isHidden:()=>hid,note,mountHide,BASE,stamp};
 })();
