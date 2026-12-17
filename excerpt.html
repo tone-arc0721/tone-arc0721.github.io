@@ -523,7 +523,10 @@ html.ui-dark .modal{background:rgba(0,0,0,.6)}
 .hldot{width:14px;height:14px;border-radius:50%;display:inline-block;border:1px solid rgba(0,0,0,.12)}
 .hlpop{display:none;position:absolute;left:50%;transform:translateX(-50%);z-index:60;background:var(--card);border:1px solid var(--line2);border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.18);padding:10px;width:300px}
 .hlpop.on{display:block}
-.L-mo .hlpop{position:fixed;left:4vw;right:4vw;width:auto;transform:none;bottom:calc(112px + env(safe-area-inset-bottom));max-width:420px;margin:0 auto}.L-pc .hlpop{top:calc(100% + 6px)}
+.L-mo .hlpop{position:fixed;left:4vw;right:4vw;width:auto;transform:none;bottom:calc(112px + env(safe-area-inset-bottom));max-width:420px;margin:0 auto}
+.L-mo .hlpop{max-height:calc(100dvh - 160px);overflow-y:auto;overscroll-behavior:contain}
+html.studio.L-mo .hlpop{top:calc(var(--abh,57px) + 104px);z-index:300;max-height:none}
+html.dockb.L-mo .hlpop{bottom:auto!important}.L-pc .hlpop{top:calc(100% + 6px)}
 .hlpop .hh{display:flex;align-items:center;gap:6px;margin-bottom:8px;font-size:12px;color:var(--sub)}
 .hlpop .hh b{color:var(--ink);font-size:12.5px;margin-right:auto}
 .hlpop .hh button{border:1px solid var(--line2);background:var(--card);color:var(--ink);border-radius:8px;font-size:11.5px;padding:3px 8px;cursor:pointer}
@@ -613,10 +616,12 @@ html.studio.L-mo .dock{left:0;right:0;bottom:0;border-top:1px solid var(--line);
 html.studio.L-mo #secPrev{position:fixed;left:0;right:0;top:var(--abh,57px);height:var(--pvh,52vh);z-index:30;border-radius:0;margin:0;display:flex;flex-direction:column;padding:6px 8px 4px;box-shadow:none;border:0;border-bottom:1px solid var(--line)}
 html.studio.L-mo #secPrev .prev-h span{display:none}
 html.studio.L-mo #secPrev .stage{flex:1;min-height:0;overflow:auto}
-html.studio.L-mo .toolbar{position:static!important;transform:none!important;display:flex;flex-wrap:nowrap;overflow-x:auto;border:0;padding:4px 0;background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;gap:4px;scrollbar-width:none}
+html.studio.L-mo .toolbar{position:static!important;transform:none!important;display:flex;flex-wrap:wrap;overflow-x:visible;border:0;padding:4px 0;background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;gap:4px;scrollbar-width:none}
 html.studio.L-mo .toolbar::-webkit-scrollbar{display:none}
 html.studio.L-mo .toolbar>*,html.studio.L-mo .toolbar .tb-b{flex:none}
-html.studio.L-mo .toolbar{justify-content:flex-start!important}
+html.studio.L-mo .toolbar{justify-content:center!important;row-gap:5px}
+html.studio.L-mo .toolbar .tb-b{height:34px;min-width:34px;padding:0 8px;font-size:13px}
+html.studio.L-mo .toolbar .tbl{display:none}html.studio.L-mo .toolbar.more-on .tbl{display:inline}
 .tb-more{display:none}html.studio.L-mo .tb-more{display:inline-flex}
 html.studio.L-mo .toolbar>[data-cmd=bold]{order:1}html.studio.L-mo .toolbar>[data-cmd=italic]{order:2}html.studio.L-mo .toolbar>.hlwrap:not(.tbm){order:3}html.studio.L-mo .toolbar>[data-cmd=anno]{order:4}html.studio.L-mo .toolbar>.tb-more{order:5}html.studio.L-mo .toolbar>.tbm{order:6}
 html.studio.L-mo .toolbar:not(.more-on)>.tbm{display:none}
@@ -665,8 +670,10 @@ html.studio .sec-memo .hint,html.studio .sec-save .hint{margin-top:4px}
 .cs-bar{display:block;width:44px;height:10px;border-radius:3px;background:#f4c9d9}
 .cs-blur{font-style:normal;filter:blur(2.2px);font-size:12px;line-height:1}
 .hlpop .lab{font-size:11px;color:var(--faint);margin:6px 0 4px}
-.hlgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
-.hlgrid button{width:100%;aspect-ratio:1;border-radius:8px;border:1px solid rgba(0,0,0,.08);cursor:pointer;padding:0}
+.hlgrid{display:grid;grid-template-columns:repeat(auto-fill,26px);gap:7px}
+.palfold>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:6px;padding:0;font-weight:400}.palfold>summary::-webkit-details-marker{display:none}
+.palfold .pf-chev{width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform 160ms cubic-bezier(.23,1,.32,1)}.palfold[open] .pf-chev{transform:rotate(225deg)}
+.hlgrid button{width:26px;height:26px;aspect-ratio:1;border-radius:7px;border:1px solid rgba(0,0,0,.08);cursor:pointer;padding:0}
 .hlgrid button[data-v="#ffffff"]{border-color:rgba(0,0,0,.25)}
 .hlgrid button.cur{outline:2px solid var(--ink);outline-offset:1px}
 .sec-h.fold{cursor:pointer;user-select:none;-webkit-user-select:none}
@@ -1019,8 +1026,8 @@ html.dockb.L-pc .stkbar,html.dockb.L-pc .hlpop{bottom:12px!important}
       <button class="tb-b" data-cmd="anno" style="font-size:12px">필기</button>
       <span class="tb-sep"></span>
       <button class="tb-b tb-more" data-cmd="more" aria-label="도구 더보기">⋯</button>
-      <span class="hlwrap"><button class="tb-b hlbtn" data-cmd="hlmenu" aria-label="형광펜"><i class="hldot"></i>형광펜 ▾</button><div class="hlpop" id="hlpop"></div></span>
-      <span class="hlwrap"><button class="tb-b hlbtn" data-cmd="tcmenu" aria-label="글자색"><b class="tcA">A</b>글자색 ▾</button><div class="hlpop" id="tcpop"></div></span>
+      <span class="hlwrap"><button class="tb-b hlbtn" data-cmd="hlmenu" aria-label="형광펜"><i class="hldot"></i><span class="tbl">형광펜</span> ▾</button><div class="hlpop" id="hlpop"></div></span>
+      <span class="hlwrap"><button class="tb-b hlbtn" data-cmd="tcmenu" aria-label="글자색"><b class="tcA">A</b><span class="tbl">글자색</span> ▾</button><div class="hlpop" id="tcpop"></div></span>
       <button class="tb-b tbm" data-cmd="clear" style="font-size:12px">지우기</button>
     </div>
     <div class="stkbar" id="stkBar"><b id="stkBarT">스티커</b><button data-sa="edit" id="stkEditBtn">✎ 글 수정</button><button data-sa="smaller">작게</button><button data-sa="bigger">크게</button><button data-sa="rotl">↺</button><button data-sa="rotr">↻</button><button data-sa="layer" id="stkLayerBtn">글 뒤로</button><button data-sa="front">맨 앞</button><button data-sa="dup">복제</button><button data-sa="lock" id="stkLockBtn">잠금</button><button data-sa="del">삭제</button><button data-sa="done" class="done">완료</button></div>
@@ -2156,7 +2163,7 @@ function setFrameTone(t){const d=S.deco,dk=t==='dark',def=DECO_DEF[d]||['#ffffff
     const th=S.theme;if(THEMES[th+'D'])S.theme=th+'D';else if(!isDarkT(th))S.theme='night'}
   else{const v=S.toneSave&&S.toneSave.d===d?S.toneSave:null;S.decoC1=v?v.c1:def[0];S.decoC2=v?v.c2:def[1];if(!S.bgType||S.bgType==='solid')S.bgColor=v?v.bg:'#e6e6e9';
     const th=S.theme;S.theme=v?v.theme:(/D$/.test(th)&&THEMES[th.slice(0,-1)]?th.slice(0,-1):th==='night'?'paper':th);S.toneSave=null}
-  save();setters.forEach(f=>typeof f==='function'&&f());typeof renderThemes==='function'&&renderThemes();applyStyle();toast(dk?'어두운 버전으로 바꿨어요':'밝은 버전으로 바꿨어요')}
+  S.hlLast=hlRec(S.theme)[0];S.tcLast=tcRec(S.theme)[0];typeof hlPop==='function'&&hlPop();typeof tcPop==='function'&&tcPop();save();setters.forEach(f=>typeof f==='function'&&f());typeof renderThemes==='function'&&renderThemes();applyStyle();toast(dk?'어두운 버전으로 바꿨어요':'밝은 버전으로 바꿨어요')}
 const RACE_D=['race','pass','timing','radio','weekend','pitboard','onboard','finish'];
 const MOTO_TEAMS=MOTO_T.map(x=>[x[0],x[1]]);
 const DECO_DEF={fllive:['#ffffff','#e5322d'],flpass:['#ffffff','#1f5fbf'],flbrief:['#ffffff','#141416'],flhandler:['#f4f5f7','#22325a'],flrank:['#ffffff','#141416'],flcam:['#ffffff','#2a2d33'],tafloor:['#fcfcfb','#1f1f22'],tasite:['#fafaf7','#1d1d1f'],ilapprove:['#fbfaf6','#121212'],ilcargo:['#fcfbf8','#1d1d1d'],ilcctv:['#fcfcfb','#2c3330'],ilair:['#ffffff','#0f2a4a'],illoan:['#fffdf8','#121212'],ilcase:['#fcfbf8','#5a4a2f'],ilneon:['#ffffff','#e0336f'],weekend:['#ffffff','#0a0a0a'],pitboard:['#ffffff','#ffd400'],onboard:['#ffffff','#e10600'],finish:['#ffffff','#0a0a0a'],race:['#ffffff','#0a0a0a'],pass:['#ffffff','#1b2340'],timing:['#ffffff','#e10600'],radio:['#f2f3f5','#d10f1b'],terminal:['#1e1e1e','#323233'],monitor:['#ffffff','#2a2a2e'],contact:['#ffffff','#9bb4cc'],hud:['#0e1626','#5ef2ff'],magazine:['#ffffff','#d0021b'],book:['#fbf7ef','#8a7a66'],spread:['#fbf7ef','#8a7a66'],calendar:['#ffffff','#e5484d'],html:['#ffffff','#2b2b2b'],receipt:['#ffffff','#2b2b2b'],diary:['#ffffff','#e9a48f'],letter:['#ffffff','#c9a27e'],phone:['#ffffff','#1c1c1e'],browser:['#ffffff','#dee1e6'],vn:['#fffaff','#8a6fd1'],rpg:['#1a1426','#e9d39a'],polaroid:['#ffffff','#7a6656'],film:['#f7efe4','#1e1a1a'],ticket:['#fffaf0','#c8553d'],msgwin:['#bacee0','#bacee0'],music:['#f4f4f6','#2b2b30']};
@@ -2598,7 +2605,8 @@ function hlPop(){const cur=S.hlLast||'#fff07a';const btn=(c,n)=>`<button data-cm
     ${(S.hlPins||[]).length?`<div class="lab">고정한 색 <button class="pinx" data-cmd="pinclr" data-v="hl">비우기</button></div><div class="hlgrid">${S.hlPins.map(c=>btn(c)).join('')}</div>`:''}
     <div class="lab">테마 추천 <button class="pinx" data-cmd="pinadd" data-v="hl">지금 색 고정</button></div><div class="hlgrid">${hlRec(S.theme).map(c=>btn(c)).join('')}</div>
     <div class="lab">기본</div><div class="hlgrid">${HL_BASE.map(x=>btn(...x)).join('')}</div>
-    <div class="lab">추가 색상</div><div class="hlgrid">${HL_KP.map(x=>btn(...x)).join('')}</div><label class="custom">직접 고르기 <input type="color" id="hlCustom" value="${cur}"></label>`;
+    <details class="palfold"${S.palOpen?' open':''}><summary class="lab">추가 색상 <i class="pf-chev"></i></summary><div class="hlgrid">${HL_KP.map(x=>btn(...x)).join('')}</div></details><label class="custom">직접 고르기 <input type="color" id="hlCustom" value="${cur}"></label>`;
+  {const pf=$('#hlpop .palfold');if(pf)pf.ontoggle=()=>{S.palOpen=pf.open;save()}}
   $('#hlCustom').onchange=e=>{const v=e.target.value;S.hlLast=v;save();exec('hl',S.hlSoft?rgba(v,.45):v);hlPop();$('#hlpop').classList.remove('on')};
   $$('.hldot').forEach(d=>d.style.background=S.hlSoft?rgba(cur,.45):cur)}
 const TC=['#ffffff','#000000','#d03a2f','#e8552f','#f08c00','#c9a400','#2e7d32','#00838f','#2f5fb3','#3f51b5','#7b4bb3','#c2185b','#e57399','#8d6e63','#6d4c41','#555555','#999999'];
