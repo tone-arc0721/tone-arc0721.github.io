@@ -41,13 +41,13 @@ if(siteAcc){
   if(!d.querySelector('link[href*="Gowun+Batang"]')){const l=d.createElement("link");l.rel="stylesheet";l.href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap";(d.head||root).appendChild(l)}
   /* A · 책갈피 서재: 종이 톤 + 반투명 그림자 + 사이트별 책갈피 리본. 야간은 '밤의 종이'. */
   const paper=`
-html.sc-paper:not(.ui-dark){--page:#F5F2EC;--card:#FFFDFA;--ink:#23201C;--sub:#6B645B;--faint:#9A9083;--line:#E8E1D5;--line2:#DCD3C4;--soft:#ECE7DD;--code:#FBF8F2;--acc:var(--site);--accs:color-mix(in srgb,var(--site) 11%,#fff)}
+html.sc-paper:not(.ui-dark){--page:#f7f7f8;--card:#ffffff;--ink:#18181b;--sub:#71717a;--faint:#a1a1aa;--line:#e7e7ea;--line2:#dcdce0;--soft:#efeff1;--code:#fafafa;--paper:#ffffff;--acc:var(--site);--accs:color-mix(in srgb,var(--site) 11%,#fff)}
 html.sc-paper.ui-dark{--page:#191714;--card:#24211D;--ink:#EEE8DE;--sub:#A79F92;--faint:#7D766B;--line:#2F2B26;--line2:#3B362F;--soft:#2B2722;--code:#1E1B18;--acc:color-mix(in srgb,var(--site) 62%,#fff);--accs:color-mix(in srgb,var(--site) 26%,#24211D)}
-html.sc-paper-p:not(.ui-dark){--bg:#F5F2EC;--paper:#FBF8F2;--surface:#FFFDFA;--muted:#6B645B;--rule:#DCD3C4;--dash:#E8E1D5;--accent:#23201C}
+html.sc-paper-p:not(.ui-dark){--bg:#f7f7f8;--paper:#fafafa;--surface:#ffffff;--muted:#71717a;--rule:#dcdce0;--dash:#e7e7ea;--accent:#18181b}
 html.sc-paper-p.ui-dark{--bg:#191714;--paper:#1E1B18;--surface:#24211D;--muted:#A79F92;--rule:#3B362F;--dash:#2F2B26;--accent:#EEE8DE}
 html.sc-paper body{background-color:var(--page);background-image:none}
 html.sc-paper-p body{background-color:var(--bg)}
-html.sc-paper:not(.ui-dark) .appbar{background:rgba(245,242,236,.92);box-shadow:0 1px 0 rgba(35,32,28,.07)}
+html.sc-paper:not(.ui-dark) .appbar{background:rgba(247,247,248,.92);box-shadow:0 1px 0 rgba(24,24,27,.07)}
 html.sc-paper.ui-dark .appbar{background:rgba(25,23,20,.94);box-shadow:0 1px 0 rgba(238,232,222,.07)}
 html.sc-paper .appbar::after{display:none}
 html.sc-paper .logo{font-family:'Gowun Batang','Noto Serif KR','Nanum Myeongjo',serif!important;font-size:18px!important;font-weight:700!important;letter-spacing:-.3px!important}
@@ -63,7 +63,7 @@ html.sc-paper :is(.ib,.btn,.chip):active{transform:scale(.97)}
   const st2=d.createElement("style");st2.id="sc-paper";st2.textContent=paper;(d.head||root).appendChild(st2);
 }
 /* ---------- 저장 도장: 이미지를 저장하면 화면 구석에 '저장했어요' 도장이 찍혀요 ---------- */
-const stampCss=`.sc-stamp{position:fixed;right:22px;bottom:calc(30px + env(safe-area-inset-bottom));z-index:95;pointer-events:none;width:138px;box-sizing:border-box;padding:12px 8px 10px;text-align:center;border-radius:10px;color:#8E2F28;background:rgba(255,253,250,.94);box-shadow:inset 0 0 0 2.5px #8E2F28,inset 0 0 0 5px rgba(255,253,250,.94),inset 0 0 0 6px #8E2F28,0 10px 30px -14px rgba(35,32,28,.45);font-family:'Gowun Batang','Noto Serif KR',serif;font-weight:700;font-size:17px;letter-spacing:.06em;line-height:1.35;opacity:0;transform:rotate(-7deg) scale(1.45);transition:transform 260ms cubic-bezier(.34,1.56,.64,1),opacity 120ms ease}
+const stampCss=`.sc-stamp{position:fixed;right:22px;bottom:calc(30px + env(safe-area-inset-bottom));z-index:95;pointer-events:none;width:138px;box-sizing:border-box;padding:12px 8px 10px;text-align:center;border-radius:10px;color:#8E2F28;background:rgba(255,255,255,.95);box-shadow:inset 0 0 0 2.5px #8E2F28,inset 0 0 0 5px rgba(255,255,255,.95),inset 0 0 0 6px #8E2F28,0 10px 30px -14px rgba(35,32,28,.45);font-family:'Gowun Batang','Noto Serif KR',serif;font-weight:700;font-size:17px;letter-spacing:.06em;line-height:1.35;opacity:0;transform:rotate(-7deg) scale(1.45);transition:transform 260ms cubic-bezier(.34,1.56,.64,1),opacity 120ms ease}
 .sc-stamp small{display:block;font-family:'Noto Sans KR',system-ui,sans-serif;font-weight:500;font-size:11.5px;letter-spacing:0}
 .sc-stamp.on{opacity:1;transform:rotate(-7deg) scale(1)}
 .sc-stamp.off{opacity:0;transform:rotate(-7deg) scale(.96);transition:transform 200ms ease,opacity 200ms ease}
