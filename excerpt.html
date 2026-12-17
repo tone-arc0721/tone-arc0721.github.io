@@ -114,6 +114,8 @@ html.L-mo .logbar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
 .appmode button.on{background:var(--ink);color:var(--page);box-shadow:0 6px 16px -8px rgba(0,0,0,.45)}
 html.L-mo .appmode{margin-bottom:8px}html.L-mo .appmode button{padding:8px 10px;font-size:13px}
 html.am-chat #modeSeg{display:none}
+html.am-chat #themeTab [data-v=ilwon],html.am-chat #themeTab [data-v=moto],html.am-chat #themeTab [data-v=front]{display:none}
+#themes.swatches:not(:has(.mtg)){display:grid;grid-template-columns:repeat(auto-fill,40px);justify-content:space-between;row-gap:10px;column-gap:6px}
 html.am-text #modeSeg .fmt[data-v="chat"]{display:none}
 html.am-text #modeSeg{grid-template-columns:repeat(3,1fr)}
 @media (prefers-reduced-motion:reduce){.appmode button{transition:none}}
@@ -1606,7 +1608,7 @@ let themeEdit=false;
 function getTOrder(){try{return JSON.parse(localStorage.getItem('excerpt-themeorder')||'null')}catch(e){return null}}
 function themeKeys(){const def=Object.keys(THEMES),o=getTOrder();if(!Array.isArray(o))return def;const k=o.filter(x=>THEMES[x]);def.forEach(x=>{if(!k.includes(x))k.push(x)});return k}
 function saveTOrder(keys){try{localStorage.setItem('excerpt-themeorder',JSON.stringify(keys))}catch(e){}}
-function renderThemes(){const tab=S.themeTab||(isMotoT(S.theme)?'moto':isIlT(S.theme)?'ilwon':isFlT(S.theme)?'front':isDarkT(S.theme)?'dark':'light'),dk=tab==='dark';$$('#themeTab button').forEach(b=>b.classList.toggle('on',b.dataset.v===tab));
+function renderThemes(){let tab=S.themeTab||(isMotoT(S.theme)?'moto':isIlT(S.theme)?'ilwon':isFlT(S.theme)?'front':isDarkT(S.theme)?'dark':'light');if(S.mode==='chat'&&!['light','dark'].includes(tab))tab=isDarkT(S.theme)?'dark':'light';const dk=tab==='dark';$$('#themeTab button').forEach(b=>b.classList.toggle('on',b.dataset.v===tab));
 $('#themes').classList.toggle('editing',themeEdit);$('#tThemeEdit').classList.toggle('on',themeEdit);$('#themeEditBar').style.display=themeEdit?'':'none';
 const swH=([k,t])=>`<button class="sw" data-t="${k}" style="background:${t.bg}" aria-label="${k}"><i style="left:5px;top:8px;background:${t.ai};border:1px solid rgba(0,0,0,.06)"></i><i style="right:5px;top:21px;background:${t.me}"></i></button>`;$('#themes').innerHTML=(tab==='moto'||tab==='ilwon'||tab==='front')?(tab==='moto'?MOTO_T.map(([n,c,m])=>[n,c,m,'mt_'+n.toLowerCase()]):(tab==='front'?FL_T:IL_T).map(([n,c,m,ids])=>{const p=tab==='front'?'fl_':'il_';return[n,c,m,ids.flatMap(id=>[p+id,p+id+'D'])]})).map(([n,c,m,k])=>{const ks=Array.isArray(k)?k:[k,k+'D'];return `<div class="mtg${ks.length>2?' wide':''}"><div class="mtn"><i style="background:${c}"></i><b>${n}</b><small>${m}</small></div><div class="mts">${ks.filter(x=>THEMES[x]).map(x=>swH([x,thm(x)])).join('')}</div></div>`}).join(''):themeKeys().filter(k=>!isMotoT(k)&&!isIlT(k)&&!isFlT(k)&&isDarkT(k)===dk).map(k=>[k,thm(k)]).map(swH).join('');
 }
@@ -1699,7 +1701,7 @@ function onWidth(){const k=S.w/prevW,prevW0=prevW;prevW=S.w;
 function setWide(){S.w=600;onWidth();toast('옆 배치라서 가로 폭을 600으로 넓혔어요')}
 
 let lastMode=S.mode;
-function syncAppMode(){const am=S.mode==='chat'?'chat':'text';document.documentElement.classList.toggle('am-chat',am==='chat');document.documentElement.classList.toggle('am-text',am!=='chat');$$('#appMode [data-am]').forEach(b=>{const on=b.dataset.am===am;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});if(S.mode!=='chat')S.lastNonChat=S.mode;if(typeof renderTpls==='function'&&window.__amLast!==am){window.__amLast=am;renderTpls()}}
+function syncAppMode(){const am=S.mode==='chat'?'chat':'text';document.documentElement.classList.toggle('am-chat',am==='chat');document.documentElement.classList.toggle('am-text',am!=='chat');$$('#appMode [data-am]').forEach(b=>{const on=b.dataset.am===am;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});if(S.mode!=='chat')S.lastNonChat=S.mode;if(typeof renderTpls==='function'&&window.__amLast!==am){window.__amLast=am;renderTpls();typeof renderThemes==='function'&&renderThemes()}}
 function onModeChange(){setTimeout(syncAppMode,0);
   if(S.mode==='chat'&&S.theme==='paper'){S.theme={bubble:'basic',script:'script',kakao:'talk',insta:'insta',timeline:'tl',feed:'feed'}[S.chatStyle]||'basic';save()}
   const from=lastMode;lastMode=S.mode;if(from===S.mode)return;
@@ -2134,7 +2136,7 @@ const tplRecent=()=>{try{return JSON.parse(localStorage.getItem('excerpt-tplrece
 let tplOpen=null;try{tplOpen=localStorage.getItem('excerpt-tplopen')}catch(e){}
 const tplBg=t=>{const x=t.s||{};return x.bgType==='grad'?`linear-gradient(${x.gAngle||160}deg,${x.g1},${x.g2})`:(x.bgColor||t.bg)};
 const tplCard=k=>{const t=TPL[k],x=t.s||{},c1=x.decoC1||(x.panel?x.panelColor:''),c2=x.decoC2||x.frameColor||'';return `<button class="tcard" data-tpl="${k}"><i class="tpv" style="background:${tplBg(t)}">${c1?`<b style="background:${c1};${c2?`box-shadow:inset 0 3px 0 ${c2},0 3px 8px -3px rgba(0,0,0,.35)`:''}"></b>`:''}</i><span>${t.n}</span></button>`};
-function renderTpls(){const am=S.mode==='chat'?'chat':'text',fit=k=>{const m=(TPL[k].s||{}).mode;return !m||(am==='chat'?m==='chat':m!=='chat')};const rc=tplRecent().filter(fit);
+function renderTpls(){const am=S.mode==='chat'?'chat':'text',fit=k=>{const m=(TPL[k].s||{}).mode;if(k==='clean')return true;return am==='chat'?m==='chat':m!=='chat'};const rc=tplRecent().filter(fit);
   $('#tpls').innerHTML=(rc.length?`<div class="tplg">최근 쓴</div><div class="tplc">${rc.map(k=>{const t=TPL[k];return `<button class="tpl" data-tpl="${k}"><i style="background:${tplBg(t)};box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)"></i>${t.n}</button>`}).join('')}</div>`:'')
   +TPL_GROUPS.map(([g,ks],i)=>{ks=ks.filter(k=>TPL[k]&&fit(k));if(!ks.length)return'';if(g==='기본')return `<button class="tclean" data-tpl="clean">꾸밈 기본으로 되돌리기</button>`;const on=tplOpen===g;return `<div class="tgrp${on?' open':''}"><button class="tgh" data-tg="${esc(g)}" aria-expanded="${on}"><span>${g}</span><small>${ks.length}</small><span class="dots">${ks.slice(0,5).map(k=>`<i style="background:${tplBg(TPL[k])}"></i>`).join('')}</span><i class="chev"></i></button><div class="tgb">${on?ks.map(tplCard).join(''):''}</div></div>`}).join('')}
 renderTpls();
