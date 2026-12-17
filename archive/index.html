@@ -133,7 +133,7 @@ html.L-mo .big{grid-template-columns:1fr;overflow:auto;max-height:100vh;border-r
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--card);border-radius:999px;padding:9px 16px;font-size:13px;opacity:0;transition:.2s;pointer-events:none;z-index:60;max-width:calc(100vw - 32px);text-align:center}
 .toast.on{opacity:1}
 html.L-mo .toast{bottom:80px}
-/* ✨ AI와 대화하며 고치기 */
+/* AI와 대화하며 고치기 */
 .aiov{position:fixed;inset:0;z-index:45;background:rgba(10,8,20,.55);display:none;align-items:stretch;justify-content:center;padding:16px}
 .aiov.on{display:flex}
 .aibox{background:var(--card);border-radius:18px;width:min(1180px,100%);display:grid;grid-template-columns:minmax(0,1fr) 380px;overflow:hidden;max-height:calc(100vh - 32px)}
@@ -192,7 +192,7 @@ html.L-mo .aip{border-left:0;border-top:1px solid var(--line)}
   <div class="purbar" id="purbar"></div>
   <div class="work">
     <aside class="form" id="form" aria-label="내용">
-      <h3>✏️ 내용 <button class="btn" id="formX" type="button" hidden>닫기</button></h3>
+      <h3>내용 <button class="btn" id="formX" type="button" hidden>닫기</button></h3>
       <p class="d">한 번 적으면 모든 디자인에 들어가요 · 이름·태그는 모든 용도에 같이, 나머지는 용도마다 따로 저장돼요</p>
       <div class="f"><label>이름</label><input data-k="name"></div>
       <div class="f"><label>영문 이름</label><input data-k="en"></div>
@@ -204,7 +204,7 @@ html.L-mo .aip{border-left:0;border-top:1px solid var(--line)}
         <div class="f"><label>이야기</label><textarea data-k="story"></textarea></div>
       </div>
       <div id="purFields"></div>
-      <details class="gx" id="gxBox"><summary>🧬 특수물 항목 <span style="font-weight:400;color:var(--sub);font-size:12px">· 특수물 디자인에만 쓰여요</span></summary>
+      <details class="gx" id="gxBox"><summary>특수물 항목 <span style="font-weight:400;color:var(--sub);font-size:12px">· 특수물 디자인에만 쓰여요</span></summary>
         <div class="chips" id="gxTabs" style="margin:8px 0"></div><div id="gxFields"></div></details>
       <div class="row" style="margin-top:12px"><button class="btn" id="resetBtn" type="button">처음 예시로 되돌리기</button></div>
     </aside>
@@ -218,15 +218,15 @@ html.L-mo .aip{border-left:0;border-top:1px solid var(--line)}
   </div>
 </main>
 <div class="formdim" id="formdim"></div>
-<button class="mfab" id="mfab" type="button">✏️ 내용 고치기</button>
+<button class="mfab" id="mfab" type="button">내용 고치기</button>
 <div class="ov" id="ov" role="dialog" aria-modal="true"><div class="big" id="big"></div></div>
 <div class="aiov" id="aiov" role="dialog" aria-modal="true" aria-label="AI와 대화하며 고치기"><div class="aibox">
   <div class="aipv" id="aipv"></div>
   <div class="aip">
-    <div class="aihd"><div class="row"><h3 id="aiTitle">✨ AI로 고치기</h3><div class="row"><button class="ib" type="button" id="aiMore" aria-label="저장 · 내보내기">⋯</button><button class="ib" type="button" id="aiClose" aria-label="닫기">✕</button></div></div>
+    <div class="aihd"><div class="row"><h3 id="aiTitle">AI로 고치기</h3><div class="row"><button class="ib" type="button" id="aiMore" aria-label="저장 · 내보내기">⋯</button><button class="ib" type="button" id="aiClose" aria-label="닫기">✕</button></div></div>
       <div class="vers" id="aiVers"></div>
       <div id="aiMoreBox" hidden>
-        <div class="aiacts"><button class="ib" type="button" id="aiToHtml">🖼 HTML 미리보기로</button><button class="ib" type="button" id="aiDl">HTML 파일 저장</button><button class="ib" type="button" id="aiCp">HTML 복사</button><button class="ib" type="button" id="aiReset">원본에서 다시</button></div>
+        <div class="aiacts"><button class="ib" type="button" id="aiToHtml">HTML 미리보기로</button><button class="ib" type="button" id="aiDl">HTML 파일 저장</button><button class="ib" type="button" id="aiCp">HTML 복사</button><button class="ib" type="button" id="aiReset">원본에서 다시</button></div>
         <div id="aiExtra" style="margin-top:8px"></div>
       </div></div>
     <div class="ailog" id="aiLog" aria-live="polite"></div>
@@ -234,7 +234,7 @@ html.L-mo .aip{border-left:0;border-top:1px solid var(--line)}
       <div id="aiPaste" hidden><textarea id="aiPasteIn" placeholder="Claude·ChatGPT에서 받은 답을 그대로 붙여넣으세요"></textarea><div class="row" style="justify-content:flex-end;margin-top:6px"><button class="btn" type="button" id="aiPasteX">닫기</button><button class="ib ink" type="button" id="aiPasteGo">붙여넣은 답 적용</button></div></div>
       <textarea id="aiReq" placeholder="바꾸고 싶은 걸 말해 주세요. 예: HP 아래에 소지품 칸 추가, 2열로 배치"></textarea>
       <div class="row"><span class="aibusy" id="aiBusy" hidden><span id="aiBusyTx">보내는 중…</span><button class="btn" type="button" id="aiStop">멈추기</button></span><span class="sp"></span><button class="btn" type="button" id="aiCopyReq">요청문 복사</button><button class="ib ink" type="button" id="aiSend">보내기</button></div>
-      <details class="aiset" id="aiSet"><summary id="aiSetSum">⚙️ AI 연결</summary><div class="in" id="aiSetIn"></div></details>
+      <details class="aiset" id="aiSet"><summary id="aiSetSum">AI 연결</summary><div class="in" id="aiSetIn"></div></details>
     </div>
   </div>
 </div></div>
@@ -257,7 +257,7 @@ let saveT=0;const save=()=>{clearTimeout(saveT);saveT=setTimeout(()=>{try{localS
 const S=()=>st.S;
 /* ---------- 용도 ---------- */
 function drawPur(){const h=Object.entries(A.PUR).map(([k,v])=>`<button class="chip" data-pur="${k}" aria-pressed="${S().pur===k}">${v.n}</button>`).join("");
-  $("#purbar").innerHTML=`<b>📋 용도</b>${h}<span class="hint">테마는 그대로 · 들어가는 항목만 바뀌어요</span>`;
+  $("#purbar").innerHTML=`<b>용도</b>${h}<span class="hint">테마는 그대로 · 들어가는 항목만 바뀌어요</span>`;
   $("#profOnly").hidden=S().pur!=="profile";
   const pur=S().pur,P=A.PUR[pur],d=S().PD[pur];
   $("#purFields").innerHTML=(pur==="profile"?"":P.f.map(([k,l,ty])=>`<div class="f"><label>${l}${ty==="g"?`<b data-gv="${k}">${d[k]}%</b>`:""}</label>${ty==="a"?`<textarea data-pk="${k}">${E(d[k])}</textarea>`:ty==="g"?`<input type="range" min="0" max="100" value="${+d[k]||0}" data-pk="${k}">`:`<input value="${E(d[k])}" data-pk="${k}">`}</div>`).join(""))+xtHtml()}
@@ -300,10 +300,10 @@ $("#mfab").onclick=()=>formOpen(true);$("#formdim").onclick=()=>formOpen(false);
 let sel=null,selSt=null,pw=360;
 function drawGrid(){
   $("#views").innerHTML=[["all","전체 디자인"],["fav","★ 즐겨찾기"],["recent","최근 사용"]].map(([v,l])=>`<button class="chip" data-view="${v}" aria-pressed="${st.view===v}">${l}${v==="fav"&&st.fav.length?` ${st.fav.length}`:""}</button>`).join("");
-  $("#cats").innerHTML=A.CATS.map(c=>`<button class="chip" data-cat="${c}" aria-pressed="${st.cat===c}">${c}${A.SPECIAL.has(c)||c.startsWith("✨")?'<span class="newb">특수물</span>':""}</button>`).join("");
+  $("#cats").innerHTML=A.CATS.map(c=>`<button class="chip" data-cat="${c}" aria-pressed="${st.cat===c}">${c}${A.SPECIAL.has(c)||c==="특수물 전체"?'<span class="newb">특수물</span>':""}</button>`).join("");
   let list=A.TH.map(x=>x[0]);
   if(st.view==="fav")list=st.fav.filter(id=>list.includes(id));if(st.view==="recent")list=st.recent.filter(id=>list.includes(id));
-  if(st.cat==="✨ 특수물 전체")list=list.filter(i=>A.SPECIAL.has(A.themeObj(i).cat));else if(st.cat!=="전체")list=list.filter(i=>A.themeObj(i).cat===st.cat);
+  if(st.cat==="특수물 전체")list=list.filter(i=>A.SPECIAL.has(A.themeObj(i).cat));else if(st.cat!=="전체")list=list.filter(i=>A.themeObj(i).cat===st.cat);
   const q=st.q.trim().toLowerCase();if(q)list=list.filter(i=>{const t=A.themeObj(i);return (t.n+" "+t.cat).toLowerCase().includes(q)});
   $("#cnt").textContent=list.length+"개";
   $("#grid").innerHTML=list.length?list.map(id=>{const t=A.themeObj(id);const sn=(A.STRU.find(s=>s[0]===t.st)||[0,""])[1];const f=st.fav.includes(id);
@@ -331,12 +331,12 @@ function drawBig(){const t=A.themeObj(sel);const f=st.fav.includes(sel);
    <div><div class="lab">같은 분류의 다른 테마</div><div class="thm">${A.TH.filter(x=>x[2]===t.cat||x[0]===sel).map(x=>`<button type="button" data-th="${x[0]}" aria-pressed="${x[0]===sel}" title="${E(x[1])}" aria-label="${E(x[1])}"><span style="background:${x[4].ban}"></span></button>`).join("")}</div></div>
    <div><div class="lab">보는 폭</div><div class="chips"><button class="chip" type="button" data-pw="360" aria-pressed="${pw===360}">모바일</button><button class="chip" type="button" data-pw="480" aria-pressed="${pw===480}">넓게</button></div></div>
    <div class="acts">
-     <button class="ib ink full" type="button" id="toAI">✨ AI와 대화하며 고치기${window.__aiInfo?window.__aiInfo():""}</button>
-     <button class="ib dk full" type="button" id="toHtml">🖼 HTML 미리보기로 → 이미지 저장 · 고치기</button>
-     <button class="ib" type="button" id="toWidget">🧩 위젯 만들기로</button>
+     <button class="ib ink full" type="button" id="toAI">AI와 대화하며 고치기${window.__aiInfo?window.__aiInfo():""}</button>
+     <button class="ib dk full" type="button" id="toHtml">HTML 미리보기로 → 이미지 저장 · 고치기</button>
+     <button class="ib" type="button" id="toWidget">위젯 만들기로</button>
      <button class="ib" type="button" id="cpHtml">HTML 복사</button>
      <button class="ib" type="button" id="dlHtml">HTML 파일 저장</button>
-     <button class="ib" type="button" id="editMo" ${root.classList.contains("L-mo")?"":"hidden"}>✏️ 내용 고치기</button>
+     <button class="ib" type="button" id="editMo" ${root.classList.contains("L-mo")?"":"hidden"}>내용 고치기</button>
    </div>
    <p class="count" style="margin:0">서랍에 보관하려면 HTML 미리보기로 보낸 뒤, 프롬 서랍 › HTML 디자인 › “HTML 미리보기에서 가져오기”를 누르세요.</p></div>`;
   drawBigPreview()}
@@ -358,7 +358,7 @@ function sendHtml(){const code=A.fullHtml(sel,selSt,S());try{const k="html-viewe
 function sendWidget(){const s=S();const t=A.themeObj(sel);const code=A.widgetHtml(sel,selSt,s);
   try{const k="widget-v1";const o=JSON.parse(localStorage.getItem(k)||"{}");Object.assign(o,{mode:"html",code,disp:`${s.base.name} ${A.PUR[s.pur].n.replace(/^\S+\s/,"")} · ${t.n}`,desc:"",pdesc:{},vals:{},curId:null,dirty:true,kind:{status:"status",relation:"rel"}[s.pur]||"free",pane:"pv",otab:"code"});if(o.plat&&["rofan","cave","tp","bloom","lumo","etc"].indexOf(o.plat)<0)o.plat="tp";localStorage.setItem(k,JSON.stringify(o))}catch(e){toast("보내지 못했어요");return}
   location.href="../widget/"}
-/* ---------- ✨ AI와 대화하며 고치기 ----------
+/* ---------- AI와 대화하며 고치기 ----------
    고른 디자인의 HTML을 AI에게 보내 요청대로 고쳐요. 바로 대화(Claude·ChatGPT·Gemini 키) 또는 요청문 복사 → 받은 답 붙여넣기.
    키는 HTML 미리보기와 같이 써요(html-ai-v1). 수정본은 디자인·구조·용도마다 버전으로 쌓여요(archive-ai-v1).
    data-f 칸은 왼쪽 내용과 계속 연결돼요. AI가 새로 만든 칸(data-f="x.…")은 ⋯ 안에서 고쳐요. */
@@ -401,7 +401,7 @@ function docOf(frag){const full=A.fullHtml(sel,selSt,S()),orig=A.render(sel,selS
   return doc.replace(/<script[^>]*id=["']scrap-data["'][^>]*>[\s\S]*?<\/script>/i,"")}
 function openAI(){const k=sKey();ses=AS.sess[k];
   if(!ses){ses=AS.sess[k]={theme:sel,st:selSt,pur:S().pur,at:Date.now(),cur:0,vers:[{html:A.render(sel,selSt,S()),req:"원본",at:Date.now()}],chat:[],extra:{}}}
-  ses.at=Date.now();saveAS();$("#aiov").classList.add("on");$("#aiTitle").textContent="✨ "+A.themeObj(sel).n+" 고치기";$("#aiMoreBox").hidden=true;$("#aiPaste").hidden=true;
+  ses.at=Date.now();saveAS();$("#aiov").classList.add("on");$("#aiTitle").textContent=""+A.themeObj(sel).n+" 고치기";$("#aiMoreBox").hidden=true;$("#aiPaste").hidden=true;
   drawAI();drawSet();setTimeout(()=>$("#aiReq").focus(),50)}
 function closeAI(){if(busy&&aiAbort)try{aiAbort.abort()}catch(e){}$("#aiov").classList.remove("on");if($("#ov").classList.contains("on"))drawBig()}
 function drawPrev(){const f=document.createElement("iframe");f.setAttribute("sandbox","allow-same-origin");f.title="수정본 미리보기";f.style.setProperty("--pw",pw+"px");f.style.maxWidth=pw+"px";
@@ -415,9 +415,9 @@ function drawAI(){drawPrev();
    :`<div class="aiempty">고르신 디자인을 대화로 고쳐요. 요청할 때마다 새 버전이 생기고, 위 버전 칩으로 언제든 돌아갈 수 있어요.<br>예시 요청<br>${["HP 바 아래에 소지품 칸 추가해줘","항목을 2열로 배치해줘","전체적으로 조금 더 어둡고 차분하게","제목 글씨를 더 크게, 가운데 정렬"].map(t=>`<button class="btn" type="button" data-ex="${E(t)}">${E(t)}</button>`).join("")}</div>`;
   lg.scrollTop=lg.scrollHeight;
   const ex=Object.keys(ses.extra||{}).filter(f=>ses.vers[ses.cur].html.includes(`data-f="${f}"`));
-  $("#aiExtra").innerHTML=ex.length?`<div class="lab">AI가 만든 칸 · 여기서 내용을 고쳐요</div>${ex.map(f=>`<div class="aix"><label title="${E(f)}">${E(f.replace(/^x\./,""))}</label><input data-aix="${E(f)}" value="${E(ses.extra[f])}"></div>`).join("")}`:`<p class="count" style="margin:0">원래 칸(이름·항목 등)은 왼쪽 ✏️ 내용에서 고치면 수정본에도 그대로 들어가요.</p>`}
+  $("#aiExtra").innerHTML=ex.length?`<div class="lab">AI가 만든 칸 · 여기서 내용을 고쳐요</div>${ex.map(f=>`<div class="aix"><label title="${E(f)}">${E(f.replace(/^x\./,""))}</label><input data-aix="${E(f)}" value="${E(ses.extra[f])}"></div>`).join("")}`:`<p class="count" style="margin:0">원래 칸(이름·항목 등)은 왼쪽 내용에서 고치면 수정본에도 그대로 들어가요.</p>`}
 function drawSet(){const P=PROV[K.prov],api=AS.mode==="api";
-  $("#aiSetSum").textContent=api?`⚙️ ${P.name}${curKey()?" · 연결됨":" · 키 필요"}`:"⚙️ 복사해서 쓰기";
+  $("#aiSetSum").textContent=api?`${P.name}${curKey()?" · 연결됨":" · 키 필요"}`:"복사해서 쓰기";
   $("#aiSetIn").innerHTML=`<div class="seg">${Object.entries(PROV).map(([k,v])=>`<button type="button" data-aip="${k}" aria-pressed="${api&&K.prov===k}">${v.name}${(K.keys[k]||"").trim()?" ✓":""}${k==="gemini"?" · 무료 키 가능":""}</button>`).join("")}<button type="button" data-aip="copy" aria-pressed="${!api}">복사해서 쓰기 · 무료</button></div>
    ${api?`<input type="password" id="aiKeyIn" placeholder="${P.ph}" value="${E(K.keys[K.prov]||"")}" autocomplete="off">
    <select id="aiModel">${P.models.map(([v,l])=>`<option value="${v}" ${curModel()===v?"selected":""}>${l}</option>`).join("")}</select>
@@ -449,7 +449,7 @@ function errText(st,m){const P=PROV[K.prov].name;
   if(st===401||/invalid.*key|API key not valid|incorrect api key/i.test(m))return"키가 맞지 않아요. "+P+" 키를 다시 확인해 주세요";
   if(/credit|balance|billing|quota|insufficient/i.test(m))return P+" 계정의 크레딧(잔액)이나 무료 한도가 부족해요";
   if(st===429)return"요청이 많아요. 잠시 뒤 다시 해 주세요";
-  if(st===404||/model.*(not found|does not exist)|not found for API version/i.test(m))return"모델 이름을 찾지 못했어요. ⚙️에서 다른 모델을 골라 주세요";
+  if(st===404||/model.*(not found|does not exist)|not found for API version/i.test(m))return"모델 이름을 찾지 못했어요. 에서 다른 모델을 골라 주세요";
   if(st===529||st===503)return P+"가 지금 바빠요. 잠시 뒤 다시 해 주세요";
   return"고치지 못했어요 ("+st+(m?" · "+m:"")+")"}
 const kfmt=n=>n==null?"?":n>=1000?(n/1000).toFixed(1)+"천":String(n);
@@ -494,7 +494,7 @@ $("#aiov").addEventListener("click",e=>{if(e.target.id==="aiov")closeAI();const 
   else if(b.id==="aiDl"){const u=URL.createObjectURL(new Blob([docOf(curHtml())],{type:"text/html;charset=utf-8"}));const a=document.createElement("a");a.href=u;a.download=(S().base.name||"design")+"_"+A.themeObj(sel).n+"_AI수정.html";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),3000);toast("HTML 파일을 저장했어요")}
   else if(b.id==="aiToHtml"){try{const k="html-viewer-v1";const o=JSON.parse(localStorage.getItem(k)||"{}");o.code=docOf(curHtml());o.dev="custom";o.w=pw===480?480:390;o.h=844;o.autoH=true;o.range="card";o.pane="view";localStorage.setItem(k,JSON.stringify(o))}catch(e){toast("보내지 못했어요");return}location.href="../html/"}});
 $("#aiov").addEventListener("input",e=>{const t=e.target;
-  if(t.id==="aiKeyIn"){K.keys[K.prov]=t.value.trim();saveK();$("#aiSetSum").textContent=`⚙️ ${PROV[K.prov].name}${curKey()?" · 연결됨":" · 키 필요"}`}
+  if(t.id==="aiKeyIn"){K.keys[K.prov]=t.value.trim();saveK();$("#aiSetSum").textContent=`${PROV[K.prov].name}${curKey()?" · 연결됨":" · 키 필요"}`}
   else if(t.id==="aiCap"){AS.cap=Math.max(1,Math.min(500,+t.value||30));saveAS()}
   else if(t.dataset.aix){ses.extra[t.dataset.aix]=t.value;saveAS();clearTimeout(window.__aixT);window.__aixT=setTimeout(drawPrev,200)}});
 $("#aiov").addEventListener("change",e=>{if(e.target.id==="aiModel"){K.models[K.prov]=e.target.value;saveK()}});
@@ -506,12 +506,12 @@ const THEMES=["system","light","dark"],TH_LABEL={system:"시스템",light:"라�
 const TH_ICON={system:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4v16" /><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg>',light:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',dark:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>'};
 function th(){let u="system";try{u=localStorage.getItem("excerpt-ui")||"system"}catch(e){}$("#themeBtn").innerHTML=TH_ICON[u]||TH_ICON.system;$("#themeBtn").title="화면 모드: "+(TH_LABEL[u]||"시스템")}
 $("#themeBtn").onclick=()=>{let u="system";try{u=localStorage.getItem("excerpt-ui")||"system"}catch(e){}const n=THEMES[(THEMES.indexOf(u)+1)%3];try{localStorage.setItem("excerpt-ui",n)}catch(e){}window.__applyUI();th();toast("화면 모드: "+TH_LABEL[n])};
-function lay(){const mo=root.classList.contains("L-mo");$("#layBtn").textContent=mo?"📱":"💻";$("#layBtn").title=mo?"지금 모바일 화면 · 눌러서 PC 화면으로":"지금 PC 화면 · 눌러서 모바일 화면으로";if(!mo)formOpen(false);fitThumbs()}
+function lay(){const mo=root.classList.contains("L-mo");$("#layBtn").innerHTML=mo?'<svg class="sic" viewBox="0 0 24 24" width="1.15em" height="1.15em" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg>':'<svg class="sic" viewBox="0 0 24 24" width="1.15em" height="1.15em" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>';$("#layBtn").title=mo?"지금 모바일 화면 · 눌러서 PC 화면으로":"지금 PC 화면 · 눌러서 모바일 화면으로";if(!mo)formOpen(false);fitThumbs()}
 $("#layBtn").onclick=()=>{const mo=root.classList.contains("L-mo");try{localStorage.setItem("excerpt-layout",mo?"pc":"mo")}catch(e){}window.__lay();lay();toast(mo?"PC 화면으로 바꿨어요":"모바일 화면으로 바꿨어요")};
 addEventListener("resize",lay);
 $("#q").value=st.q||"";drawPur();drawForm();drawGx();drawGrid();th();lay();
 }
 </script>
-<script>window.SCRAP_COMMON&&SCRAP_COMMON.coachLater("archive",[{"s": ["#purbar"], "t": "📋 용도", "d": "프로필 카드·상태창·관계도 등 용도를 바꾸면 테마는 그대로, 항목만 바뀌어요."}, {"s": ["#form", "#mfab"], "t": "✏️ 내용", "d": "한 번 적으면 모든 디자인에 들어가요."}, {"s": ["#views"], "t": "즐겨찾기 · 최근", "d": "★ 즐겨찾기한 테마와 최근에 쓴 테마만 모아 봐요."}, {"s": ["#grid"], "t": "디자인 고르기", "d": "카드를 누르면 크게 보고, HTML 미리보기나 위젯 만들기로 바로 보내요."}],1400);</script>
+<script>window.SCRAP_COMMON&&SCRAP_COMMON.coachLater("archive",[{"s": ["#purbar"], "t": "용도", "d": "프로필 카드·상태창·관계도 등 용도를 바꾸면 테마는 그대로, 항목만 바뀌어요."}, {"s": ["#form", "#mfab"], "t": "내용", "d": "한 번 적으면 모든 디자인에 들어가요."}, {"s": ["#views"], "t": "즐겨찾기 · 최근", "d": "★ 즐겨찾기한 테마와 최근에 쓴 테마만 모아 봐요."}, {"s": ["#grid"], "t": "디자인 고르기", "d": "카드를 누르면 크게 보고, HTML 미리보기나 위젯 만들기로 바로 보내요."}],1400);</script>
 </body>
 </html>

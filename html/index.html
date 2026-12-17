@@ -216,13 +216,13 @@ html.L-mo .sizes>*{flex:none}
   <section class="ed" aria-label="HTML 코드">
     <div class="edbar">
       <b>HTML 코드</b>
-      <button class="chip ai" id="aiBtn" type="button">✨ AI로 만들기</button>
-      <button class="chip" id="arcEdit" type="button" hidden aria-pressed="false" title="코드를 몰라도 칸에서 내용을 고쳐요">✏️ 내용</button>
-      <button class="chip tg" id="liveEdit" type="button" hidden aria-pressed="false" title="미리보기 글자를 눌러 바로 고쳐요">✍️ 바로 고치기</button>
-      <button class="chip" id="arcDesign" type="button" title="디자인 아카이브의 템플릿">🗂 템플릿</button>
-      <button class="chip" id="recolorBtn" type="button" title="코드 속 색을 팔레트 색으로 한 번에 바꿔요 (AI 없이)">🎨 색 바꾸기</button>
-      <button class="chip" id="openBtn" type="button">📂 파일 열기</button>
-      <button class="chip" id="pasteBtn" type="button">📋 붙여넣기</button>
+      <button class="chip ai" id="aiBtn" type="button">AI로 만들기</button>
+      <button class="chip" id="arcEdit" type="button" hidden aria-pressed="false" title="코드를 몰라도 칸에서 내용을 고쳐요">내용</button>
+      <button class="chip tg" id="liveEdit" type="button" hidden aria-pressed="false" title="미리보기 글자를 눌러 바로 고쳐요">바로 고치기</button>
+      <button class="chip" id="arcDesign" type="button" title="디자인 아카이브의 템플릿">템플릿</button>
+      <button class="chip" id="recolorBtn" type="button" title="코드 속 색을 팔레트 색으로 한 번에 바꿔요 (AI 없이)">색 바꾸기</button>
+      <button class="chip" id="openBtn" type="button">파일 열기</button>
+      <button class="chip" id="pasteBtn" type="button">붙여넣기</button>
       <button class="chip" id="sampleBtn" type="button">예시</button>
       <button class="chip" id="clearBtn" type="button">지우기</button>
       <input type="file" id="fileIn" accept=".html,.htm,text/html,.svg,.txt" hidden>
@@ -238,7 +238,7 @@ html.L-mo .sizes>*{flex:none}
   <section class="pv" aria-label="미리보기">
     <div class="pvbar">
       <div class="sizes" id="sizes" role="group" aria-label="미리보기 크기">
-        <span class="grp">기기</span><div class="seg"><button type="button" data-dev="mo">📱 모바일</button><button type="button" data-dev="tab">태블릿</button><button type="button" data-dev="pc">💻 PC</button></div>
+        <span class="grp">기기</span><div class="seg"><button type="button" data-dev="mo">모바일</button><button type="button" data-dev="tab">태블릿</button><button type="button" data-dev="pc">PC</button></div>
         <span class="grp">이미지</span><div class="seg"><button type="button" data-dev="c34">3:4</button><button type="button" data-dev="c45">4:5</button><button type="button" data-dev="c11">1:1</button><button type="button" data-dev="c916">9:16</button><button type="button" data-dev="c169">16:9</button></div>
         <span class="grp">직접</span><div class="stp"><button type="button" data-st="w" data-d="-10" aria-label="가로 줄이기">−</button><input id="wIn" type="number" min="200" max="3000" inputmode="numeric" aria-label="가로(px)"><button type="button" data-st="w" data-d="10" aria-label="가로 늘리기">＋</button></div><span style="color:var(--faint)">×</span><div class="stp"><button type="button" data-st="h" data-d="-10" aria-label="세로 줄이기">−</button><input id="hIn" type="number" min="200" max="6000" inputmode="numeric" aria-label="세로(px)"><button type="button" data-st="h" data-d="10" aria-label="세로 늘리기">＋</button></div>
         <button class="chip tg" id="autoHBtn" type="button" title="내용이 세로보다 길면 미리보기를 내용 끝까지 늘려요">↕ 길면 늘리기</button>
@@ -252,7 +252,7 @@ html.L-mo .sizes>*{flex:none}
       <div class="frame" id="frame"><span class="rh" id="rh" title="끌어서 가로 크기 바꾸기" aria-hidden="true"></span><span class="rv" id="rv" title="끌어서 세로 크기 바꾸기" aria-hidden="true"></span><div class="clip"><iframe id="pv" title="HTML 미리보기" sandbox="allow-scripts allow-popups allow-forms allow-modals"></iframe><div class="empty" id="empty">HTML을 넣으면 여기에 보여요.<br>왼쪽에 붙여넣거나 ‘예시’를 눌러 보세요.</div></div></div>
     </div>
     <div class="savebar">
-      <button class="ib" id="soptBtn" type="button" aria-expanded="false" aria-label="저장 설정">⚙<span class="lg">&nbsp;저장 설정</span></button>
+      <button class="ib" id="soptBtn" type="button" aria-expanded="false" aria-label="저장 설정"><svg class="sic" viewBox="0 0 24 24" width="1.15em" height="1.15em" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9 7 7M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1"/></svg><span class="lg">&nbsp;저장 설정</span></button>
       <div class="sopt"><span class="lab">이미지</span>
       <div class="seg" id="rangeSeg" role="group" aria-label="저장 범위"><button type="button" data-v="card" title="바깥 여백 없이 내용(카드)만 잘라서 저장해요">카드만</button><button type="button" data-v="full">전체 길이</button><button type="button" data-v="view">보이는 화면</button></div>
       <div class="seg" id="scaleSeg" role="group" aria-label="배율"><button type="button" data-v="1">1배</button><button type="button" data-v="2">2배</button><button type="button" data-v="3">3배</button></div>
@@ -450,14 +450,14 @@ const THEMES=["system","light","dark"],TH_LABEL={system:"시스템",light:"라�
 const TH_ICON={system:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4v16" /><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg>',light:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',dark:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>'};
 function th(){let u="system";try{u=localStorage.getItem("excerpt-ui")||"system"}catch(e){}$("#themeBtn").innerHTML=TH_ICON[u]||TH_ICON.system;$("#themeBtn").title="화면 모드: "+(TH_LABEL[u]||"시스템")}
 $("#themeBtn").onclick=()=>{let u="system";try{u=localStorage.getItem("excerpt-ui")||"system"}catch(e){}const n=THEMES[(THEMES.indexOf(u)+1)%3];try{localStorage.setItem("excerpt-ui",n)}catch(e){}window.__applyUI();th();toast("화면 모드: "+TH_LABEL[n])};
-function lay(){const mo=root.classList.contains("L-mo");$("#layBtn").textContent=mo?"📱":"💻";$("#layBtn").title=mo?"지금 모바일 화면 · 눌러서 PC 화면으로":"지금 PC 화면 · 눌러서 모바일 화면으로";setPane(st.pane||"code",true);setTimeout(fit,30)}
+function lay(){const mo=root.classList.contains("L-mo");$("#layBtn").innerHTML=mo?'<svg class="sic" viewBox="0 0 24 24" width="1.15em" height="1.15em" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg>':'<svg class="sic" viewBox="0 0 24 24" width="1.15em" height="1.15em" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>';$("#layBtn").title=mo?"지금 모바일 화면 · 눌러서 PC 화면으로":"지금 PC 화면 · 눌러서 모바일 화면으로";setPane(st.pane||"code",true);setTimeout(fit,30)}
 $("#layBtn").onclick=()=>{const mo=root.classList.contains("L-mo");try{localStorage.setItem("excerpt-layout",mo?"pc":"mo")}catch(e){}window.__lay();lay();toast(mo?"PC 화면으로 바꿨어요":"모바일 화면으로 바꿨어요")};
 addEventListener("resize",()=>{lay()});
 function setPane(p,quiet){st.pane=p;$("#work").dataset.pane=p;$$("#mtabs [data-pane]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.pane===p));if(!quiet)save();if(p==="view")setTimeout(fit,20)}
 $("#mtabs").onclick=e=>{const b=e.target.closest("[data-pane]");if(b)setPane(b.dataset.pane)};
 
 
-/* ---------- ✨ AI로 만들기 : 바로 만들기(Claude 키) + 요청문 복사 + 만든 것 모아 보기 ---------- */
+/* ---------- AI로 만들기 : 바로 만들기(Claude 키) + 요청문 복사 + 만든 것 모아 보기 ---------- */
 const AI_KEY="html-ai-v1",AI_HIST="html-ai-history";
 let ai={prov:"claude",keys:{},models:{},key:"",model:"claude-sonnet-5-5",ooc:"",sty:"rc",mood:"설렘",col:"#f472b6",size:"c34",wish:"",dsty:"",dpal:"",dchar:""};
 const SK=window.SCRAP_STYLE||null;
@@ -470,10 +470,10 @@ const PROV={
 const curKey=()=>(ai.keys[ai.prov]||"").trim();
 const curModel=()=>ai.models[ai.prov]||PROV[ai.prov].models[0][0];
 const aiSave=()=>{try{localStorage.setItem(AI_KEY,JSON.stringify(ai))}catch(e){}};
-const AI_STY=[["rc","🧾 영수증"],["mg","📰 잡지 표지"],["gm","🎮 게임 상태창"],["lt","💌 편지"],["ms","💬 메신저 캡처"],["free","🎲 AI에게 맡기기"]];
+const AI_STY=[["rc","영수증"],["mg","잡지 표지"],["gm","게임 상태창"],["lt","편지"],["ms","메신저 캡처"],["free","AI에게 맡기기"]];
 const AI_MOOD=["설렘","잔잔","어두움","장난스러움","고급스러움"];
 const AI_COL=["#f472b6","#f59e0b","#22c55e","#3b82f6","#8b5cf6","#18181b"];
-const AI_SIZE=[["c34","3:4 카드",1080,1440],["c45","4:5",1080,1350],["c11","정사각",1080,1080],["c916","스토리 9:16",1080,1920],["free","길이 자유",1080,0],["auto","🎲 AI에게 맡기기",0,0]];
+const AI_SIZE=[["c34","3:4 카드",1080,1440],["c45","4:5",1080,1350],["c11","정사각",1080,1080],["c916","스토리 9:16",1080,1920],["free","길이 자유",1080,0],["auto","AI에게 맡기기",0,0]];
 function aiHist(){try{const a=JSON.parse(localStorage.getItem(AI_HIST)||"[]");return Array.isArray(a)?a:[]}catch(e){return[]}}
 function aiHistAdd(html,how){const a=aiHist();const t=(/<title[^>]*>([\s\S]*?)<\/title>/i.exec(html)||[])[1];const sty=AI_STY.find(x=>x[0]===ai.sty);
   a.unshift({id:Date.now().toString(36),at:Date.now(),title:(t||"").replace(/<[^>]+>/g,"").trim().slice(0,40)||((ai.ooc.split("\n").find(l=>l.trim())||"카드").replace(/^[^:：]*[:：]\s*/,"").slice(0,30)),sty:sty?sty[1]:"",how,html});
@@ -502,8 +502,8 @@ function aiDsum(){const t=AK&&ai.dtheme?AK.themeObj(ai.dtheme).n:"";const p=ai.d
 function aiPrevS(){const S=AK.defaults();if(SK&&ai.ooc.trim()){const v=SK.parseOOC(ai.ooc);S.base.name=v.name;S.base.quote=v.line;S.base.title=v.role.trim()||S.base.title}return S}
 function aiPalRow(){return SK.palRow(ai.dpal==="hex"?"__x":ai.dpal,`<button type="button" class="sk-pal" data-skpal="hex" aria-pressed="${ai.dpal==="hex"}"><div class="sk-bar"><i style="background:${esc(ai.col)}"></i></div><span>직접 (HEX)</span></button>`).replace("<span>스타일 원래 색</span>","<span>테마 색 · AI에게</span>")}
 function aiModal(){const H=aiHist();const conn=!!curKey();const P=PROV[ai.prov];const mLabel=(P.models.find(m=>m[0]===curModel())||[0,curModel()])[1];
-  modal(`<div class="aih"><b>✨ AI로 만들기</b><button class="ib" data-close aria-label="닫기">✕</button></div>
-  <details class="aicon" ${conn?"":"open"}><summary>${conn?`🔗 ${P.name} 연결됨 · ${esc(mLabel.split(" · ")[0])}`:"🔌 AI 연결 (바로 만들기를 쓰려면 한 번만)"}</summary>
+  modal(`<div class="aih"><b>AI로 만들기</b><button class="ib" data-close aria-label="닫기">✕</button></div>
+  <details class="aicon" ${conn?"":"open"}><summary>${conn?`${P.name} 연결됨 · ${esc(mLabel.split(" · ")[0])}`:"AI 연결 (바로 만들기를 쓰려면 한 번만)"}</summary>
     <div class="seg aiprov" role="group" aria-label="AI 고르기">${Object.entries(PROV).map(([k,v])=>`<button type="button" data-prov="${k}" aria-pressed="${ai.prov===k}">${v.name}${(ai.keys[k]||"").trim()?" ✓":""}</button>`).join("")}</div>
     <p class="hint">${P.name} API 키를 넣어요. 키는 <b>이 브라우저에만</b> 저장되고, 사용료는 내 ${P.name} 개발자 계정에서 나가요(채팅 구독과 별도). 키가 없으면 아래 ‘요청문 복사’로 구독 중인 채팅에서 무료로 만들 수 있어요.<br>키 받는 곳: <a href="${P.url}" target="_blank" rel="noopener">${P.where}</a></p>
     <div class="airow"><input type="password" id="aiKey" placeholder="${P.ph}" value="${esc(ai.keys[ai.prov]||"")}" autocomplete="off"><button class="ib" id="aiKeyShow" type="button">보기</button></div>
@@ -513,7 +513,7 @@ function aiModal(){const H=aiHist();const conn=!!curKey();const P=PROV[ai.prov];
   <label class="flab">OOC 결과 (AI 채팅방에서 받은 답)</label><textarea id="aiOoc" class="aita" placeholder="예)&#10;제목: 우석의 2026 결산&#10;호감도: 87&#10;한 줄: “…들켰네.”">${esc(ai.ooc)}</textarea>
   <label class="flab">형식</label><div class="aichips" data-k="sty">${AI_STY.map(([v,l])=>`<button type="button" class="chip" data-v="${v}" aria-pressed="${ai.sty===v}">${l}</button>`).join("")}</div>
   <label class="flab">분위기</label><div class="aichips" data-k="mood">${AI_MOOD.map(v=>`<button type="button" class="chip" data-v="${v}" aria-pressed="${ai.mood===v}">${v}</button>`).join("")}</div>
-  <details class="aicon" id="aiDesign" ${ai.dtheme||ai.dpal?"open":""}><summary>🎨 디자인 참고 <span style="font-weight:400" id="aiDsum">${aiDsum()}</span></summary>
+  <details class="aicon" id="aiDesign" ${ai.dtheme||ai.dpal?"open":""}><summary>디자인 참고 <span style="font-weight:400" id="aiDsum">${aiDsum()}</span></summary>
   ${SK&&SK.charSelect(ai.dchar)?`<div class="airow" style="margin-top:8px">${SK.charSelect(ai.dchar).replace('class="sk-char"','class="sk-char aiin"')}</div>`:""}
   ${AK?`<label class="flab" style="display:block;margin:10px 0 6px">아카이브 테마 <span style="font-weight:400">· 이 느낌으로 새로 만들어요 · ★즐겨찾기·최근 먼저</span></label><div id="akTh">${AK.themeRow(ai.dtheme,aiPrevS())}</div>`:""}
   ${SK?`<label class="flab" style="display:block;margin:10px 0 6px">색</label><div id="skPal">${aiPalRow()}</div>`:""}
@@ -521,7 +521,7 @@ function aiModal(){const H=aiHist();const conn=!!curKey();const P=PROV[ai.prov];
   </details>
   <label class="flab">크기</label><div class="aichips" data-k="size">${AI_SIZE.map(([v,l])=>`<button type="button" class="chip" data-v="${v}" aria-pressed="${ai.size===v}">${l}</button>`).join("")}</div>
   <label class="flab">더 바라는 점 (선택)</label><input type="text" id="aiWish" class="aiin" value="${esc(ai.wish)}" placeholder="예: 호감도를 하트 게이지로, 글씨는 손글씨 느낌">
-  <div class="aibtns"><button class="ib dk" id="aiGo" type="button">✨ 바로 만들기</button><button class="ib" id="aiCopy" type="button">📋 요청문 복사</button><button class="ib" id="aiPaste" type="button">📥 받은 답 붙여넣기</button></div>
+  <div class="aibtns"><button class="ib dk" id="aiGo" type="button">바로 만들기</button><button class="ib" id="aiCopy" type="button">요청문 복사</button><button class="ib" id="aiPaste" type="button">받은 답 붙여넣기</button></div>
   <div class="aiprog" id="aiProg" hidden><span id="aiProgTx">만드는 중…</span><button class="ib" id="aiStop" type="button">멈추기</button></div>
   <p class="hint" id="aiHint">‘요청문 복사’ → Claude·ChatGPT·Gemini 채팅에 붙여넣기 → 받은 답 전체를 복사해서 ‘받은 답 붙여넣기’. 설명 글이 섞여 있어도 HTML만 골라 넣어요.</p>
   ${H.length?`<label class="flab">만든 것 ${H.length}개</label><div class="aihist">${H.map(h=>`<div class="aihi" data-id="${h.id}"><button type="button" class="aiho" data-open="${h.id}"><b>${esc(h.title)}</b><small>${esc(h.sty)} · ${new Date(h.at).toLocaleString("ko-KR",{month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit"})} · ${h.how==="api"?"바로 만들기":"붙여넣기"}</small></button><button type="button" class="ib" data-del="${h.id}" aria-label="지우기">✕</button></div>`).join("")}</div>`:""}`,()=>{
@@ -563,7 +563,7 @@ function aiSizeOf(html){const m=/<meta[^>]+name=["']scrap-size["'][^>]*>/i.exec(
 function aiAutoSize(html){const z=aiSizeOf(html)||{w:1080,h:0};
   if(z.h){const k=Object.keys(DEV).find(k=>/^c/.test(k)&&DEV[k][0]===z.w&&DEV[k][1]===z.h);st.autoH=false;if(k){setDev(k);return}st.w=z.w;st.h=z.h;setDev("custom");return}
   st.w=z.w;st.h=Math.min(st.h||1080,1080);setDev("custom");st.autoH=true;save();fit();sizeSync()}
-function aiHistKeep(html){const a=aiHist();a.unshift({id:Date.now().toString(36)+"k",at:Date.now(),title:((/<title[^>]*>([\s\S]*?)<\/title>/i.exec(html)||[])[1]||"이전 코드").slice(0,40),sty:"📄 이전 코드",how:"paste",html});while(a.length>20)a.pop();try{localStorage.setItem(AI_HIST,JSON.stringify(a))}catch(e){}}
+function aiHistKeep(html){const a=aiHist();a.unshift({id:Date.now().toString(36)+"k",at:Date.now(),title:((/<title[^>]*>([\s\S]*?)<\/title>/i.exec(html)||[])[1]||"이전 코드").slice(0,40),sty:"이전 코드",how:"paste",html});while(a.length>20)a.pop();try{localStorage.setItem(AI_HIST,JSON.stringify(a))}catch(e){}}
 const AI_SYS="너는 한 장짜리 SNS용 카드를 만드는 웹 디자이너야. 요청받은 내용을 정확히 담은, 완성된 하나의 HTML 문서만 답해. 설명은 쓰지 마.";
 function aiReq(){const k=curKey(),m=curModel(),u=aiPrompt();
   if(ai.prov==="openai")return {url:"https://api.openai.com/v1/chat/completions",headers:{"content-type":"application/json","authorization":"Bearer "+k},body:{model:m,stream:true,messages:[{role:"developer",content:AI_SYS},{role:"user",content:u}]},
@@ -591,16 +591,16 @@ async function aiGenerate(){const prog=$("#aiProg"),tx=$("#aiProgTx");prog.hidde
       while((i=buf.indexOf("\n"))>=0){const line=buf.slice(0,i).trim();buf=buf.slice(i+1);if(!line.startsWith("data:"))continue;const d=line.slice(5).trim();if(!d||d==="[DONE]")continue;let j;try{j=JSON.parse(d)}catch(e){continue}
         const em=q.err(j);if(em)throw new Error(aiErrText(0,em));const t=q.pick(j);if(t){out+=t;tx.textContent=`만드는 중… ${out.length.toLocaleString()}자 · ${Math.round((Date.now()-t0)/1000)}초`}}}
     const html=extractHtml(out);if(!/<[a-z]/i.test(html))throw new Error("HTML이 오지 않았어요. 다시 해 주세요");
-    aiHistAdd(html,"api");closeModal();aiApply(html,"완성했어요! 마음에 안 들면 ✨에서 다시 만들기");
+    aiHistAdd(html,"api");closeModal();aiApply(html,"완성했어요! 마음에 안 들면 에서 다시 만들기");
   }catch(e){if(!$("#aiProg"))return;prog.hidden=true;$("#aiGo").disabled=false;
     if(e.name==="AbortError"){toast("멈췄어요");return}
-    const msg=e.message&&!/Failed to fetch|NetworkError|Load failed/i.test(e.message)?e.message:"연결하지 못했어요. 인터넷 연결이나 키를 확인해 주세요";$("#aiHint").textContent="⚠️ "+msg;toast(msg)}}
+    const msg=e.message&&!/Failed to fetch|NetworkError|Load failed/i.test(e.message)?e.message:"연결하지 못했어요. 인터넷 연결이나 키를 확인해 주세요";$("#aiHint").textContent=""+msg;toast(msg)}}
 
-/* ---------- 🗂 디자인 아카이브 연결: 내용 칸 · 바로 고치기 · 디자인 바꾸기 ---------- */
+/* ---------- 디자인 아카이브 연결: 내용 칸 · 바로 고치기 · 디자인 바꾸기 ---------- */
 const AK=window.SCRAP_ARCHIVE||null;
 let arc=null,arcGen="",arcMode=false,liveOn=false,arcAsked=false,arcRe=null;
 function arcSync(){arc=AK?AK.parseData(st.code):null;arcGen=arc?AK.fullHtml(arc.theme,arc.struct,arc.state):"";arcAsked=false;
-  $("#arcEdit").hidden=!arc;$("#liveEdit").hidden=!arc;$("#arcDesign").textContent=arc?"🗂 디자인 바꾸기":"🗂 템플릿";$("#arcDesign").title=arc?"내용은 그대로, 디자인만 바꿔요":"디자인 아카이브의 템플릿을 넣어요";
+  $("#arcEdit").hidden=!arc;$("#liveEdit").hidden=!arc;$("#arcDesign").textContent=arc?"디자인 바꾸기":"템플릿";$("#arcDesign").title=arc?"내용은 그대로, 디자인만 바꿔요":"디자인 아카이브의 템플릿을 넣어요";
   if(!arc){arcMode=false;if(liveOn)liveOff()}else if(arcMode)arcForm();paneMode()}
 function paneMode(){$("#arcPane").hidden=!arcMode;$("#arcEdit").setAttribute("aria-pressed",arcMode);$("#liveEdit").setAttribute("aria-pressed",liveOn)}
 function arcForm(){const box=$("#arcForm");if(!arcRe||!box._b){box.innerHTML="";const nb=box.cloneNode(false);box.replaceWith(nb);nb._b=1;arcRe=AK.bindForm(nb,()=>arc.state,redraw=>arcApply(false),()=>arc.struct)}else arcRe()}
@@ -618,23 +618,23 @@ let dCat="전체";
 function designModal(){if(!AK){toast("디자인 도구를 불러오지 못했어요 · 새로고침해 주세요");return}
   const pref=AK.arcPrefs();const S0=arc?arc.state:(pref.S||AK.defaults());
   const draw=()=>{let ids=AK.TH.map(x=>x[0]);const q=($("#dQ")||{}).value||"";
-    if(dCat==="★ 즐겨찾기")ids=pref.fav.filter(i=>ids.includes(i));else if(dCat==="✨ 특수물 전체")ids=ids.filter(i=>AK.SPECIAL.has(AK.themeObj(i).cat));else if(dCat!=="전체")ids=ids.filter(i=>AK.themeObj(i).cat===dCat);
+    if(dCat==="★ 즐겨찾기")ids=pref.fav.filter(i=>ids.includes(i));else if(dCat==="특수물 전체")ids=ids.filter(i=>AK.SPECIAL.has(AK.themeObj(i).cat));else if(dCat!=="전체")ids=ids.filter(i=>AK.themeObj(i).cat===dCat);
     if(q.trim())ids=ids.filter(i=>(AK.themeObj(i).n+AK.themeObj(i).cat).toLowerCase().includes(q.trim().toLowerCase()));
     $("#dCats").innerHTML=["전체","★ 즐겨찾기",...AK.CATS.slice(1)].map(c=>`<button type="button" class="chip" data-dcat="${esc(c)}" aria-pressed="${dCat===c}">${esc(c)}</button>`).join("");
     $("#dGrid").innerHTML=ids.length?ids.map(id=>{const t=AK.themeObj(id);return `<button type="button" class="dg${arc&&arc.theme===id?" on":""}" data-dpick="${id}"><div class="tv"><div>${AK.render(id,null,S0)}</div></div><b>${pref.fav.includes(id)?"★ ":""}${esc(t.n)}</b><small>${esc(t.cat)}</small></button>`}).join(""):`<p class="hint">맞는 디자인이 없어요</p>`;
     requestAnimationFrame(()=>$$("#dGrid .tv").forEach(tv=>{tv.firstElementChild.style.transform=`scale(${tv.clientWidth/360})`}))};
-  modal(`<div class="aih"><b>${arc?"🗂 디자인 바꾸기":"🗂 아카이브 템플릿"}</b><button class="ib" data-close aria-label="닫기">✕</button></div>
-    <p class="hint">${arc?"내용은 그대로 두고 디자인만 바꿔요.":"디자인 아카이브에 적어 둔 내용으로 템플릿을 넣어요. 내용은 넣은 뒤 ✏️ 내용 칸에서 고칠 수 있어요."} <a href="../archive/">아카이브 열기 →</a></p>
+  modal(`<div class="aih"><b>${arc?"디자인 바꾸기":"아카이브 템플릿"}</b><button class="ib" data-close aria-label="닫기">✕</button></div>
+    <p class="hint">${arc?"내용은 그대로 두고 디자인만 바꿔요.":"디자인 아카이브에 적어 둔 내용으로 템플릿을 넣어요. 내용은 넣은 뒤 내용 칸에서 고칠 수 있어요."} <a href="../archive/">아카이브 열기 →</a></p>
     <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center"><input class="aiin" id="dQ" placeholder="디자인 이름 찾기" style="flex:1;min-width:150px;height:34px"></div>
     <div class="aichips" id="dCats" style="max-height:76px;overflow:auto"></div>
     <div class="dgrid" id="dGrid"></div>`,()=>{$("#mbox").classList.add("wide");draw();
     $("#dQ").oninput=draw;$("#dCats").onclick=e=>{const b=e.target.closest("[data-dcat]");if(b){dCat=b.dataset.dcat;draw()}};
     $("#dGrid").onclick=e=>{const b=e.target.closest("[data-dpick]");if(!b)return;const id=b.dataset.dpick;closeModal();
       if(arc){if(!arcCheck())return;arc.theme=id;const ts=AK.themeObj(id).st;if(arc.struct.startsWith("g_")||ts.startsWith("g_"))arc.struct=ts;arcApply(false);toast(`‘${AK.themeObj(id).n}’로 바꿨어요 · 내용은 그대로예요`)}
-      else{if(st.code&&st.code.trim()&&!confirm("지금 코드 대신 템플릿을 넣을까요? (지금 코드는 사라져요)"))return;st.dev="custom";st.w=390;st.h=844;st.autoH=true;st.range="card";setCode(AK.fullHtml(id,null,S0),`‘${AK.themeObj(id).n}’ 템플릿을 넣었어요 · ✏️ 내용에서 고쳐 보세요`);sizeSync();fit();transSync()}}})}
+      else{if(st.code&&st.code.trim()&&!confirm("지금 코드 대신 템플릿을 넣을까요? (지금 코드는 사라져요)"))return;st.dev="custom";st.w=390;st.h=844;st.autoH=true;st.range="card";setCode(AK.fullHtml(id,null,S0),`‘${AK.themeObj(id).n}’ 템플릿을 넣었어요 · 내용에서 고쳐 보세요`);sizeSync();fit();transSync()}}})}
 $("#arcDesign").onclick=designModal;
 $("#aiBtn").onclick=aiModal;
-/* ---------- 🎨 색 바꾸기 (AI 없이 코드 속 색을 팔레트로) ---------- */
+/* ---------- 색 바꾸기 (AI 없이 코드 속 색을 팔레트로) ---------- */
 function recolorModal(){if(!SK){toast("스타일 도구를 불러오지 못했어요 · 새로고침해 주세요");return}const src=st.code||"";if(!src.trim()){toast("먼저 HTML을 넣어 주세요");return}
   const cols=SK.findColors(src);if(!cols.length){toast("코드에서 #색 코드를 찾지 못했어요");return}
   let pal=(SK.allPals()[0]||{}).id,map=SK.autoMap(cols);const lim=cols.slice(0,24);
@@ -644,7 +644,7 @@ function recolorModal(){if(!SK){toast("스타일 도구를 불러오지 못했�
     $("#rcPal").innerHTML=SK.palRow(pal).replace(/<button type="button" class="sk-pal" data-skpal="" [^>]*>[\s\S]*?<\/button>/,"");
     $("#rcMap").innerHTML=lim.map(c=>`<div class="rcm"><i style="background:${c.c}"></i><code>${c.c}</code><span>→</span><select data-rc="${c.c}">${SK.SLOT.map(([k,n])=>`<option value="${k}" ${map[c.c]===k?"selected":""}>${n}</option>`).join("")}<option value="" ${map[c.c]?"":"selected"}>그대로</option></select><i style="background:${map[c.c]&&pc[map[c.c]]||c.c}"></i></div>`).join("")+(cols.length>lim.length?`<p class="hint">색이 많아서 자주 쓴 ${lim.length}개만 보여요</p>`:"");
     $("#rcB").srcdoc=doc(src);$("#rcA").srcdoc=doc(out())};
-  modal(`<div class="aih"><b>🎨 색 바꾸기</b><button class="ib" data-close aria-label="닫기">✕</button></div>
+  modal(`<div class="aih"><b>색 바꾸기</b><button class="ib" data-close aria-label="닫기">✕</button></div>
     <p class="hint">코드 속 색을 팔레트 색으로 한 번에 바꿔요. AI를 쓰지 않아서 바로 되고, 사용료도 없어요. 모양은 그대로이고 색만 바뀌어요.</p>
     <div id="rcPal"></div>
     <div class="rcv"><div><span>바꾸기 전</span><iframe id="rcB" sandbox="" title="바꾸기 전"></iframe></div><div><span>바꾼 뒤</span><iframe id="rcA" sandbox="" title="바꾼 뒤"></iframe></div></div>
@@ -660,6 +660,6 @@ $("#recolorBtn").onclick=recolorModal;
 stat();setTimeout(arcSync,0);setDev(st.dev||"mo");if(st.dev==="custom"){st.w=st.w||390;st.h=st.h||844;fit()}th();lay();render();
 }
 </script>
-<script>window.SCRAP_COMMON&&SCRAP_COMMON.coachLater("html",[{"s": ["#code"], "t": "HTML 넣기", "d": "HTML 코드를 붙여 넣거나 파일을 끌어다 놓으면 바로 미리 봐요."}, {"s": ["#aiBtn"], "t": "✨ AI 메이커", "d": "원하는 내용을 적으면 AI가 HTML을 만들어 줘요. 🎨 디자인 참고에서 아카이브 테마·팔레트를 고를 수 있어요."}, {"s": ["#liveEdit"], "t": "✍️ 바로 고치기", "d": "미리보기 글자를 눌러 그 자리에서 고쳐요."}, {"s": ["#imgSave"], "t": "🖼 이미지 저장", "d": "카드만·배경·화질을 골라 이미지로 저장해요."}],1400);</script>
+<script>window.SCRAP_COMMON&&SCRAP_COMMON.coachLater("html",[{"s": ["#code"], "t": "HTML 넣기", "d": "HTML 코드를 붙여 넣거나 파일을 끌어다 놓으면 바로 미리 봐요."}, {"s": ["#aiBtn"], "t": "AI 메이커", "d": "원하는 내용을 적으면 AI가 HTML을 만들어 줘요. 디자인 참고에서 아카이브 테마·팔레트를 고를 수 있어요."}, {"s": ["#liveEdit"], "t": "바로 고치기", "d": "미리보기 글자를 눌러 그 자리에서 고쳐요."}, {"s": ["#imgSave"], "t": "이미지 저장", "d": "카드만·배경·화질을 골라 이미지로 저장해요."}],1400);</script>
 </body>
 </html>

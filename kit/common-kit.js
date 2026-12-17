@@ -1,7 +1,7 @@
 /* 스크랩 공통 도구 (common-kit.js)
-   - 🙈 사진·내용 가리기: 모든 페이지 위쪽 막대에 버튼. html.scrap-hide 가 켜지면 사진은 흐리게, .scrap-secret 글은 흐리게. 기기마다 기억(scrap-hide).
-   - 💬 처음 안내 말풍선: SCRAP_COMMON.coach(키, 단계들) — 페이지마다 처음 한 번만. 첫 화면의 '안내 다시 보기'로 초기화(scrap-coach).
-   - 📲 앱 설치·오프라인: 서비스워커(sw.js) 등록. 새 버전이 올라오면 아래에 안내. */
+   - 사진·내용 가리기: 모든 페이지 위쪽 막대에 버튼. html.scrap-hide 가 켜지면 사진은 흐리게, .scrap-secret 글은 흐리게. 기기마다 기억(scrap-hide).
+   - 처음 안내 말풍선: SCRAP_COMMON.coach(키, 단계들) — 페이지마다 처음 한 번만. 첫 화면의 '안내 다시 보기'로 초기화(scrap-coach).
+   - 앱 설치·오프라인: 서비스워커(sw.js) 등록. 새 버전이 올라오면 아래에 안내. */
 (function(){
 if(window.SCRAP_COMMON)return;
 const d=document,root=d.documentElement;
@@ -30,7 +30,7 @@ html.scrap-hide .scrap-secret:hover{filter:blur(3px)!important}
 html.L-mo .sc-upd{bottom:84px}
 @media print{.sc-hide,.sc-upd{display:none!important}}`;
 const st=d.createElement("style");st.textContent=css;(d.head||root).appendChild(st);
-/* ---------- 📚 첫 화면과 같은 종이·책장 디자인 (첫 화면 제외 모든 사이트) ----------
+/* ---------- 첫 화면과 같은 종이·책장 디자인 (첫 화면 제외 모든 사이트) ----------
    바탕·카드·선·글자색을 따뜻한 종이 톤으로, 로고·큰 제목은 세리프(Gowun Batang)로,
    포인트색은 첫 화면 카드 색(사이트별)으로 맞춰요. 본문 글꼴·크기와 결과물(미리보기·템플릿)은 그대로예요. */
 const SITE_ACC=[[/\/log\//,"#2F3F5E"],[/\/persona\//,"#556B4F"],[/\/html\//,"#9C6E22"],[/\/widget\//,"#644456"],[/\/archive\//,"#355955"],[/\/profile\//,"#6F5435"],[/excerpt\.html/,"#7E2F2B"]];
@@ -62,7 +62,7 @@ html.sc-paper :is(.ib,.btn,.chip):active{transform:scale(.97)}
 @media (prefers-reduced-motion:reduce){html.sc-paper :is(.ib,.btn,.chip){transition:none}html.sc-paper :is(.ib,.btn,.chip):active{transform:none}}`;
   const st2=d.createElement("style");st2.id="sc-paper";st2.textContent=paper;(d.head||root).appendChild(st2);
 }
-/* ---------- 🔖 저장 도장: 이미지를 저장하면 화면 구석에 '저장했어요' 도장이 찍혀요 ---------- */
+/* ---------- 저장 도장: 이미지를 저장하면 화면 구석에 '저장했어요' 도장이 찍혀요 ---------- */
 const stampCss=`.sc-stamp{position:fixed;right:22px;bottom:calc(30px + env(safe-area-inset-bottom));z-index:95;pointer-events:none;width:138px;box-sizing:border-box;padding:12px 8px 10px;text-align:center;border-radius:10px;color:#8E2F28;background:rgba(255,253,250,.94);box-shadow:inset 0 0 0 2.5px #8E2F28,inset 0 0 0 5px rgba(255,253,250,.94),inset 0 0 0 6px #8E2F28,0 10px 30px -14px rgba(35,32,28,.45);font-family:'Gowun Batang','Noto Serif KR',serif;font-weight:700;font-size:17px;letter-spacing:.06em;line-height:1.35;opacity:0;transform:rotate(-7deg) scale(1.45);transition:transform 260ms cubic-bezier(.34,1.56,.64,1),opacity 120ms ease}
 .sc-stamp small{display:block;font-family:'Noto Sans KR',system-ui,sans-serif;font-weight:500;font-size:11.5px;letter-spacing:0}
 .sc-stamp.on{opacity:1;transform:rotate(-7deg) scale(1)}
@@ -78,10 +78,10 @@ function stamp(title,sub){
   clearTimeout(stampT);stampT=setTimeout(()=>{stampEl.classList.add("off");stampEl.classList.remove("on")},1900)}
 
 
-/* ---------- 🙈 가리기 ---------- */
+/* ---------- 가리기 ---------- */
 let hid=ls.get("scrap-hide",0)===1;
-function applyHide(){root.classList.toggle("scrap-hide",hid);d.querySelectorAll(".sc-hide").forEach(b=>{b.setAttribute("aria-pressed",hid);b.title=hid?"가린 것 다시 보기":"사진·내용 가리기";b.textContent=hid?"🙈":"👁"})}
-function setHide(v,quiet){hid=!!v;ls.set("scrap-hide",hid?1:0);applyHide();if(!quiet)note(hid?"🙈 사진과 프롬 내용을 가렸어요 · 다시 누르면 보여요":"가린 것을 다시 보여 줘요");try{dispatchEvent(new CustomEvent("scrap-hide",{detail:hid}))}catch(e){}}
+function applyHide(){root.classList.toggle("scrap-hide",hid);d.querySelectorAll(".sc-hide").forEach(b=>{b.setAttribute("aria-pressed",hid);b.title=hid?"가린 것 다시 보기":"사진·내용 가리기";b.innerHTML=hid?'<svg class="sic" viewBox="0 0 24 24" width="1.15em" height="1.15em" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18M10.6 5.1A10 10 0 0 1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-3.1 4M6.6 6.6A17 17 0 0 0 2 12s3.5 7 10 7a9.7 9.7 0 0 0 5.4-1.6M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>':'<svg class="sic" viewBox="0 0 24 24" width="1.15em" height="1.15em" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>'})}
+function setHide(v,quiet){hid=!!v;ls.set("scrap-hide",hid?1:0);applyHide();if(!quiet)note(hid?"사진과 프롬 내용을 가렸어요 · 다시 누르면 보여요":"가린 것을 다시 보여 줘요");try{dispatchEvent(new CustomEvent("scrap-hide",{detail:hid}))}catch(e){}}
 applyHide();
 addEventListener("storage",e=>{if(e.key==="scrap-hide"){hid=ls.get("scrap-hide",0)===1;applyHide()}});
 function mountHide(){if(d.querySelector(".sc-hide")||window.__noHideBtn)return;
@@ -90,7 +90,7 @@ function mountHide(){if(d.querySelector(".sc-hide")||window.__noHideBtn)return;
   const th=bar.querySelector("#themeBtn,#uiBtn,.uipop");const sp=bar.querySelector(".sp");
   if(th&&th.parentNode===bar)bar.insertBefore(b,th);else if(sp&&sp.nextSibling)bar.insertBefore(b,sp.nextSibling);else bar.appendChild(b);applyHide()}
 
-/* ---------- 💬 처음 안내 ---------- */
+/* ---------- 처음 안내 ---------- */
 let CO=null;
 function vis(el){if(!el)return false;const r=el.getBoundingClientRect();if(!(r.width>0&&r.height>0))return false;const cs=getComputedStyle(el);return cs.visibility!=="hidden"&&cs.display!=="none"}
 function pick(s){if(typeof s==="function")return s();const list=[].concat(s);for(const q of list){const els=d.querySelectorAll(q);for(const el of els)if(vis(el))return el}return null}
@@ -122,16 +122,18 @@ function note(msg,act){if(nEl)nEl.remove();clearTimeout(nT);const n=d.createElem
   if(act){n.querySelector(".go").textContent=act.label;n.querySelector(".go").onclick=()=>{n.remove();act.run()}}
   n.querySelector(".x").onclick=()=>n.remove();d.body.appendChild(n);nEl=n;if(!act)nT=setTimeout(()=>n.remove(),2600)}
 
-/* ---------- 📲 서비스워커 ---------- */
+/* ---------- 서비스워커 ---------- */
 function sw(){try{swGo()}catch(e){}}
 function swGo(){if(window.top!==window.self||navigator.webdriver)return;if(!("serviceWorker" in navigator)||!/^https?:$/.test(location.protocol)||window.__noSW)return;
   const had=!!navigator.serviceWorker.controller;
   navigator.serviceWorker.register(BASE+"sw.js",{scope:BASE}).then(reg=>{
-    reg.addEventListener("updatefound",()=>{const w=reg.installing;if(!w)return;w.addEventListener("statechange",()=>{if(w.state==="installed"&&navigator.serviceWorker.controller)note("✨ 스크랩 새 버전이 있어요",{label:"새로고침",run:()=>location.reload()})})});
+    reg.addEventListener("updatefound",()=>{const w=reg.installing;if(!w)return;w.addEventListener("statechange",()=>{if(w.state==="installed"&&navigator.serviceWorker.controller)note("스크랩 새 버전이 있어요",{label:"새로고침",run:()=>location.reload()})})});
     setInterval(()=>{try{reg.update()}catch(e){}},30*60*1000)}).catch(()=>{});
-  addEventListener("online",()=>note("📶 다시 연결됐어요"));addEventListener("offline",()=>note("📴 인터넷이 끊겼어요 · 저장해 둔 화면으로 계속 쓸 수 있어요"));void had}
+  addEventListener("online",()=>note("다시 연결됐어요"));addEventListener("offline",()=>note("인터넷이 끊겼어요 · 저장해 둔 화면으로 계속 쓸 수 있어요"));void had}
 
 function boot(){mountHide();sw()}
 if(d.readyState==="loading")d.addEventListener("DOMContentLoaded",boot);else boot();
+/* 선 아이콘 공통 모양 */
+{const st4=d.createElement("style");st4.textContent=".sic{display:inline-block;flex:none;vertical-align:-.2em;width:1.15em;height:1.15em}";(d.head||root).appendChild(st4)}
 window.SCRAP_COMMON={coach,coachLater,coachReset,setHide,isHidden:()=>hid,note,mountHide,BASE,stamp};
 })();

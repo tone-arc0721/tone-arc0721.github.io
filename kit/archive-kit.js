@@ -9,7 +9,7 @@ const FONT={sans:"'Noto Sans KR',system-ui,sans-serif",serif:"'Nanum Myeongjo','
 /* 테마: bg 바탕, cd 카드, ink 글자, sub 보조, ac 포인트, ac2 보조 포인트, ln 선, ban 배너, f 제목 글꼴, dk 어두움, dec 장식 문자, r 둥글기 */
 const TH=[
  ['sugar','슈가 리본','뽀용·파스텔','center',{bg:'#fbe7ef',cd:'#fffafc',ink:'#5b3a4a',sub:'#b0899a',ac:'#e68aa8',ac2:'#f6c9d8',ln:'#f1d3de',ban:'linear-gradient(135deg,#f6c9d8,#fde4ec,#e9c4d4)',f:'serif',dec:'♡',r:18}],
- ['cloud','구름 솜사탕','뽀용·파스텔','cards',{bg:'#e8f1fd',cd:'#ffffff',ink:'#2f3e5c',sub:'#8a9bb8',ac:'#7aa2e3',ac2:'#d6e4fb',ln:'#dbe6f7',ban:'linear-gradient(135deg,#c9dcfa,#eef4ff,#d9d4f7)',f:'sans',dec:'☁',r:18}],
+ ['cloud','구름 솜사탕','뽀용·파스텔','cards',{bg:'#e8f1fd',cd:'#ffffff',ink:'#2f3e5c',sub:'#8a9bb8',ac:'#7aa2e3',ac2:'#d6e4fb',ln:'#dbe6f7',ban:'linear-gradient(135deg,#c9dcfa,#eef4ff,#d9d4f7)',f:'sans',dec:'◌',r:18}],
  ['milky','밀키 크림','뽀용·파스텔','letter',{bg:'#f7efe0',cd:'#fffaf1',ink:'#5a4630',sub:'#a8916f',ac:'#c9a46b',ac2:'#efe1c6',ln:'#eadcc3',ban:'linear-gradient(135deg,#ead7b5,#fbf3e4,#e3cfae)',f:'serif',dec:'❀',r:14}],
  ['peach','복숭아 소다','뽀용·파스텔','social',{bg:'#fdeee7',cd:'#fffaf7',ink:'#6a3b2c',sub:'#c08c7a',ac:'#f08a6c',ac2:'#fbd5c6',ln:'#f6ddd2',ban:'linear-gradient(135deg,#fbc8b6,#fde8de,#f9d7e0)',f:'round',dec:'✿',r:20}],
  ['amethyst','자수정 별빛','반짝이·보석','cards',{bg:'#1f1a3d',cd:'#2b2452',ink:'#ece8ff',sub:'#a99fd6',ac:'#b69cff',ac2:'#4b3f86',ln:'#3e3570',ban:'linear-gradient(135deg,#5b47b0,#8e6fe0,#3a2f78)',f:'sans',dec:'✦',r:12,dk:1}],
@@ -23,15 +23,15 @@ const TH=[
  ['gothic','고딕 장미','고딕·판타지','center',{bg:'#120c10',cd:'#1d1419',ink:'#ecdfe3',sub:'#9a8088',ac:'#b3123b',ac2:'#3a1c26',ln:'#3a252d',ban:'linear-gradient(135deg,#3a0b1a,#7a1030,#1a0a10)',f:'serif',dec:'✠',r:2,dk:1}],
  ['grimoire','마법서','고딕·판타지','letter',{bg:'#163126',cd:'#1d3d30',ink:'#efe6c8',sub:'#b5a878',ac:'#d8b25a',ac2:'#2b5242',ln:'#3d6553',ban:'linear-gradient(135deg,#2b5242,#d8b25a,#1d3d30)',f:'serif',dec:'✧',r:6,dk:1}],
  ['feed','인스타 피드','SNS·일상','social',{bg:'#fafafa',cd:'#ffffff',ink:'#262626',sub:'#8e8e8e',ac:'#e1306c',ac2:'#fde3ec',ln:'#efefef',ban:'linear-gradient(135deg,#feda75,#fa7e1e,#d62976,#962fbf)',f:'sans',dec:'♥',r:14}],
- ['vlog','브이로그 일상','SNS·일상','cards',{bg:'#f1ede4',cd:'#ffffff',ink:'#3a3631',sub:'#948c80',ac:'#6b8f71',ac2:'#e3ebdf',ln:'#e6e0d4',ban:'linear-gradient(135deg,#c9d8c5,#f1e7d2,#d6c4a8)',f:'round',dec:'☕',r:16}],
+ ['vlog','브이로그 일상','SNS·일상','cards',{bg:'#f1ede4',cd:'#ffffff',ink:'#3a3631',sub:'#948c80',ac:'#6b8f71',ac2:'#e3ebdf',ln:'#e6e0d4',ban:'linear-gradient(135deg,#c9d8c5,#f1e7d2,#d6c4a8)',f:'round',dec:'◍',r:16}],
  ['darkphone','다크 모드 폰','휴대폰·디지털','phone',{bg:'#0e0e10',cd:'#1c1c1f',ink:'#f2f2f5',sub:'#8d8d95',ac:'#0a84ff',ac2:'#2c2c30',ln:'#2c2c30',ban:'linear-gradient(135deg,#1e3a8a,#0a84ff)',f:'sans',dec:'●',r:20,dk:1}],
  ['pixel','픽셀 게임기','휴대폰·디지털','cards',{bg:'#c9d6b1',cd:'#e2ebcf',ink:'#1f2a12',sub:'#55683a',ac:'#3d5a1e',ac2:'#b5c697',ln:'#8fa06c',ban:'linear-gradient(135deg,#8fa06c,#b5c697)',f:'mono',dec:'▶',r:0}],
  ['campus','노트 필기','캠퍼스·청춘','letter',{bg:'#eef3fb',cd:'#ffffff',ink:'#1f3a6b',sub:'#7a8fb3',ac:'#3b82f6',ac2:'#dbe7fb',ln:'#cfdcf2',ban:'linear-gradient(135deg,#93c5fd,#e0ecff)',f:'hand',dec:'✎',r:8}],
- ['summer','여름 교복','캠퍼스·청춘','social',{bg:'#e9f7f6',cd:'#ffffff',ink:'#14403e',sub:'#6aa09c',ac:'#14b8a6',ac2:'#ccf0ec',ln:'#d4eeeb',ban:'linear-gradient(135deg,#7dd3c8,#e0f7f4,#fde68a)',f:'round',dec:'☀',r:16}],
- ['survive','생존 기록','아포칼립스·생존','file',{bg:'#3a352b',cd:'#4a4437',ink:'#e6dcc2',sub:'#a99c7c',ac:'#d97706',ac2:'#5c5442',ln:'#5c5442',ban:'linear-gradient(135deg,#5c5442,#8a6a2e)',f:'mono',dec:'⚠',r:2,dk:1}],
+ ['summer','여름 교복','캠퍼스·청춘','social',{bg:'#e9f7f6',cd:'#ffffff',ink:'#14403e',sub:'#6aa09c',ac:'#14b8a6',ac2:'#ccf0ec',ln:'#d4eeeb',ban:'linear-gradient(135deg,#7dd3c8,#e0f7f4,#fde68a)',f:'round',dec:'✺',r:16}],
+ ['survive','생존 기록','아포칼립스·생존','file',{bg:'#3a352b',cd:'#4a4437',ink:'#e6dcc2',sub:'#a99c7c',ac:'#d97706',ac2:'#5c5442',ln:'#5c5442',ban:'linear-gradient(135deg,#5c5442,#8a6a2e)',f:'mono',dec:'△',r:2,dk:1}],
  ['ink','먹과 인장','동양풍·신령','center',{bg:'#efe9dc',cd:'#f8f4ea',ink:'#1f1f1f',sub:'#7a7468',ac:'#b91c1c',ac2:'#e6dfcf',ln:'#d6cdb8',ban:'linear-gradient(135deg,#2b2b2b,#6b6b6b,#d6cdb8)',f:'serif',dec:'印',r:2}],
  ['celadon','청자 신령','동양풍·신령','letter',{bg:'#dde9e3',cd:'#f3f8f5',ink:'#1e3a34',sub:'#6f8c84',ac:'#4f8f80',ac2:'#cfe3dc',ln:'#bcd5cc',ban:'linear-gradient(135deg,#9ec7bb,#e6f1ec,#b08d57)',f:'serif',dec:'❖',r:12}],
- ['royal','왕실 문장','서양·로판','center',{bg:'#14213d',cd:'#1b2b4d',ink:'#f3ead6',sub:'#b9ae92',ac:'#d4af37',ac2:'#263a63',ln:'#33497a',ban:'linear-gradient(135deg,#263a63,#d4af37,#14213d)',f:'serif',dec:'⚜',r:6,dk:1}],
+ ['royal','왕실 문장','서양·로판','center',{bg:'#14213d',cd:'#1b2b4d',ink:'#f3ead6',sub:'#b9ae92',ac:'#d4af37',ac2:'#263a63',ln:'#33497a',ban:'linear-gradient(135deg,#263a63,#d4af37,#14213d)',f:'serif',dec:'❖',r:6,dk:1}],
  ['blossom','장미 정원 로판','서양·로판','cards',{bg:'#f7eef2',cd:'#fffbfd',ink:'#4a2236',sub:'#a8788f',ac:'#a8456f',ac2:'#f2dbe6',ln:'#ead2dd',ban:'linear-gradient(135deg,#e7b3c8,#fff,#c58aa6)',f:'serif',dec:'❀',r:16}],
  ['office','사원증','현대·전문직','file',{bg:'#eef1f5',cd:'#ffffff',ink:'#0f172a',sub:'#64748b',ac:'#2563eb',ac2:'#dbe7fb',ln:'#e2e8f0',ban:'linear-gradient(135deg,#1e3a8a,#2563eb)',f:'sans',dec:'▣',r:12}],
  ['doctor','메디컬 차트','현대·전문직','cards',{bg:'#e9f5f3',cd:'#ffffff',ink:'#0f3b37',sub:'#5f8f89',ac:'#0d9488',ac2:'#d1efe9',ln:'#d4ebe7',ban:'linear-gradient(135deg,#5eead4,#ccfbf1)',f:'sans',dec:'✚',r:10}],
@@ -39,18 +39,20 @@ const TH=[
  ['film','필름 사진관','레트로·청춘','letter',{bg:'#2a2520',cd:'#f3ecdf',ink:'#2a2520',sub:'#8a7e6c',ac:'#c2410c',ac2:'#e5dccb',ln:'#d8ccb6',ban:'linear-gradient(135deg,#6b5a45,#c9b38f)',f:'serif',dec:'◎',r:4}]];
 
 
-const STRU=[['center','센터','◎'],['cards','카드','▦'],['letter','편지','✉'],['social','SNS','◍'],['file','파일','▤'],['phone','휴대폰','▯']];
+const STRU=[['center','센터','◎'],['cards','카드','▦'],['letter','편지','▱'],['social','SNS','◍'],['file','파일','▤'],['phone','휴대폰','▯']];
 
-/* 공용 조각 */
+/* 공용 조각 · 세련 v2: 단단한 1px 테두리 대신 반투명 머리카락 선 + 두 겹 그림자 */
+const SH=t=>`0 0 0 1px ${t.ln}${t.dk?'':'cc'},0 1px 2px rgba(0,0,0,${t.dk?.3:.04}),0 16px 30px -22px rgba(0,0,0,${t.dk?.8:.32})`;
+const SHEEN='linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,0) 55%)';
 const F=k=>`<span data-f="${k}">${E(C[k])}</span>`;
 const tags=()=>C.tags.split(/[,，\s]+/).map(x=>x.trim()).filter(Boolean).map(x=>x[0]==='#'?x:'#'+x);
-const pill=(t,x)=>`<span style="display:inline-block;border:1px solid ${t.ln};background:${t.cd};color:${t.sub};border-radius:999px;padding:2px 9px;font-size:11px;margin:2px">${E(x)}</span>`;
-const box=(t,inner,extra='')=>`<div style="background:${t.cd};border:1px solid ${t.ln};border-radius:${t.r}px;padding:16px 18px;${extra}">${inner}</div>`;
-const sec=(t,ttl)=>`<div style="font-family:${FONT[t.f]};color:${t.ac};font-size:12px;font-weight:700;letter-spacing:.12em;margin-bottom:8px">${t.dec} ${ttl}</div>`;
+const pill=(t,x)=>`<span style="display:inline-block;background:${t.dk?'rgba(255,255,255,.08)':t.ac2};color:${t.dk?t.sub:t.ink};border-radius:999px;padding:3px 10px;font-size:11px;letter-spacing:.01em;margin:2px;opacity:.92">${E(x)}</span>`;
+const box=(t,inner,extra='')=>`<div style="background:${t.cd};box-shadow:${SH(t)};border-radius:${t.r}px;padding:16px 18px;${extra}">${inner}</div>`;
+const sec=(t,ttl)=>`<div style="display:flex;align-items:center;gap:8px;font-family:${FONT[t.f]};color:${t.ac};font-size:11px;font-weight:700;letter-spacing:.18em;margin-bottom:10px"><span style="font-size:10px;opacity:.8">${t.dec}</span><span>${ttl}</span><span style="flex:1;height:1px;background:${t.ln};opacity:.9"></span></div>`;
 const isPct=v=>/^\d{1,3}%$/.test(String(v).trim());
-const val=(t,b)=>isPct(b)?`<span style="display:inline-flex;align-items:center;gap:6px;width:100%"><span style="flex:1;height:7px;border-radius:9px;background:${t.dk?'rgba(255,255,255,.14)':t.ac2};overflow:hidden"><span style="display:block;width:${parseInt(b)}%;height:100%;background:${t.ac}"></span></span><b style="font-size:11px;color:${t.ac}">${E(b)}</b></span>`:E(b);
+const val=(t,b)=>isPct(b)?`<span style="display:inline-flex;align-items:center;gap:6px;width:100%"><span style="flex:1;height:5px;border-radius:9px;background:${t.dk?'rgba(255,255,255,.12)':t.ac2};overflow:hidden"><span style="display:block;width:${parseInt(b)}%;height:100%;background:${t.ac}"></span></span><b style="font-size:11px;color:${t.ac}">${E(b)}</b></span>`:E(b);
 const rows=t=>C.pf.map(([a,b],i)=>`<div style="display:flex;gap:12px;padding:7px 0;${i?`border-top:1px solid ${t.ln};`:''}font-size:12.5px;align-items:center"><span style="width:56px;flex:none;color:${t.ac};font-weight:700">${E(a)}</span><span style="color:${t.ink};flex:1;min-width:0" data-f="pf.${i}">${val(t,b)}</span></div>`).join('');
-const banner=(t,h=70)=>`<div style="height:${h}px;border-radius:${Math.max(t.r-4,0)}px;background:${t.ban};display:grid;place-items:center;color:rgba(255,255,255,.9);font-size:18px">${t.dec}</div>`;
+const banner=(t,h=70)=>`<div style="height:${h}px;border-radius:${Math.max(t.r-4,0)}px;background:${SHEEN},repeating-linear-gradient(135deg,rgba(255,255,255,.07) 0 1px,transparent 1px 9px),${t.ban};box-shadow:inset 0 0 0 1px rgba(255,255,255,.18);position:relative;overflow:hidden"><span style="position:absolute;right:4%;top:50%;transform:translateY(-50%);font-size:${Math.round(h*1.15)}px;line-height:1;color:rgba(255,255,255,.3);font-family:${FONT.serif}">${t.dec}</span><span style="position:absolute;left:14px;bottom:10px;font-size:9.5px;letter-spacing:.32em;color:rgba(255,255,255,.88);font-weight:600">${E((C.en||'').toUpperCase())}</span></div>`;
 /* 구조 6가지 */
 const R={
 center:t=>`<div style="background:${t.bg};padding:18px;font-family:'Noto Sans KR',sans-serif;color:${t.ink};display:flex;flex-direction:column;gap:12px">
@@ -62,8 +64,8 @@ cards:t=>`<div style="background:${t.bg};padding:16px;font-family:'Noto Sans KR'
  ${box(t,sec(t,L[0])+C.pf.map(([a,b])=>`<div style="font-size:11px;color:${t.ac};font-weight:700;margin-top:6px">${E(a)}</div><div style="font-size:12.5px">${val(t,b)}</div>`).join(''),'padding:13px')}
  ${box(t,sec(t,L[1])+`<div style="font-size:12px;line-height:1.75">${F('story')}</div>`,'padding:13px')}</div>`,
 letter:t=>`<div style="background:${t.bg};padding:18px;font-family:${FONT[t.f]};color:${t.ink}">
- <div style="background:${t.cd} repeating-linear-gradient(transparent 0 27px,${t.ln} 27px 28px);border:1px solid ${t.ln};border-radius:${t.r}px;padding:22px 20px;box-shadow:0 6px 18px rgba(0,0,0,.08);position:relative">
-  <div style="position:absolute;top:-10px;left:50%;transform:translateX(-50%) rotate(-2deg);width:90px;height:20px;background:${t.ac2};opacity:.85"></div>
+ <div style="background:${t.cd} repeating-linear-gradient(transparent 0 27px,${t.ln}${t.dk?'':'99'} 27px 28px);border-radius:${t.r}px;padding:24px 22px;box-shadow:${SH(t)};position:relative">
+  <div style="position:absolute;top:-10px;left:50%;transform:translateX(-50%) rotate(-2deg);width:92px;height:20px;background:linear-gradient(90deg,${t.ac2},${t.cd} 50%,${t.ac2});opacity:.88;box-shadow:0 2px 4px -2px rgba(0,0,0,.2)"></div>
   <div style="text-align:center;color:${t.ac};font-size:12px;letter-spacing:.3em">${t.dec} ${F('title')} ${t.dec}</div>
   <div style="margin:16px 0 4px;font-size:13px;color:${t.sub}">To. 당신에게</div>
   <div style="font-size:15px;line-height:28px">“${F('quote')}”<br>${F('story')}</div>
@@ -72,27 +74,27 @@ letter:t=>`<div style="background:${t.bg};padding:18px;font-family:${FONT[t.f]};
   <div style="text-align:right;margin-top:14px"><div style="font-size:12px;color:${t.sub}">From.</div><div style="font-size:22px;font-weight:700">${F('name')}</div><div style="font-size:10px;letter-spacing:.3em;color:${t.ac}">${E(C.en)}</div></div>
   <div style="margin-top:8px">${tags().map(x=>pill(t,x)).join('')}</div></div></div>`,
 social:t=>`<div style="background:${t.bg};padding:16px;font-family:'Noto Sans KR',sans-serif;color:${t.ink}">
- <div style="background:${t.cd};border:1px solid ${t.ln};border-radius:${t.r}px;overflow:hidden">
+ <div style="background:${t.cd};box-shadow:${SH(t)};border-radius:${t.r}px;overflow:hidden">
   <div style="height:90px;background:${t.ban}"></div>
   <div style="padding:0 16px 16px"><div style="width:74px;height:74px;border-radius:50%;background:${t.ban};border:4px solid ${t.cd};margin-top:-37px;display:grid;place-items:center;color:#fff;font-size:22px">${t.dec}</div>
-   <div style="font-family:${FONT[t.f]};font-size:20px;font-weight:700;margin-top:6px">${F('name')} <span style="color:${t.ac};font-size:14px">✔</span></div>
+   <div style="font-family:${FONT[t.f]};font-size:20px;font-weight:700;margin-top:6px">${F('name')} <span style="color:${t.ac};font-size:14px">✓</span></div>
    <div style="font-size:11.5px;color:${t.sub}">@${E(C.en.toLowerCase().replace(/\s+/g,'_'))} · ${F('title')}</div>
    <div style="font-size:13px;margin:8px 0">${F('quote')} ${tags().map(x=>`<span style="color:${t.ac}">${E(x)}</span>`).join(' ')}</div>
    <div style="display:flex;justify-content:space-around;text-align:center;border-top:1px solid ${t.ln};border-bottom:1px solid ${t.ln};padding:8px 0;font-size:11px;color:${t.sub}"><div><b style="display:block;color:${t.ink};font-size:14px">29</b>게시물</div><div><b style="display:block;color:${t.ink};font-size:14px">1.2k</b>팔로워</div><div><b style="display:block;color:${t.ink};font-size:14px">1</b>팔로잉</div></div>
    <div style="display:flex;gap:10px;margin:12px 0;overflow:hidden">${C.pf.map(([a,b])=>`<div style="text-align:center;width:64px;flex:none"><div style="width:52px;height:52px;margin:0 auto;border-radius:50%;border:2px solid ${t.ac};padding:3px"><div style="width:100%;height:100%;border-radius:50%;background:${t.ac2};display:grid;place-items:center;font-size:10px;color:${t.ink};text-align:center;line-height:1.2;overflow:hidden;padding:2px">${E(b.slice(0,8))}</div></div><div style="font-size:10.5px;color:${t.sub};margin-top:3px">${E(a)}</div></div>`).join('')}</div>
-   <div style="background:${t.ac2};border-radius:${Math.max(t.r-6,0)}px;padding:10px 12px;font-size:12px;line-height:1.7">📌 ${F('story')}</div></div></div></div>`,
+   <div style="background:${t.ac2};border-radius:${Math.max(t.r-6,0)}px;padding:10px 12px;font-size:12px;line-height:1.7"><b style="display:block;font-size:10px;letter-spacing:.2em;color:${t.ac};margin-bottom:3px">PINNED</b>${F('story')}</div></div></div></div>`,
 file:t=>`<div style="background:${t.bg};padding:16px;font-family:${FONT.mono};color:${t.ink}">
- <div style="background:${t.cd};border:1px solid ${t.ln};border-radius:${t.r}px;padding:16px;position:relative">
+ <div style="background:${t.cd};box-shadow:${SH(t)};border-radius:${t.r}px;padding:16px;position:relative">
   <div style="display:flex;justify-content:space-between;font-size:10.5px;color:${t.sub};border-bottom:2px solid ${t.ink};padding-bottom:6px"><span>FILE NO. 0429</span><span>${F('title')}</span></div>
-  <div style="position:absolute;right:14px;top:34px;border:2px solid ${t.ac};color:${t.ac};font-weight:800;font-size:12px;padding:2px 8px;transform:rotate(8deg);letter-spacing:.15em">CLASSIFIED</div>
-  <div style="display:flex;gap:12px;margin-top:14px"><div style="width:78px;height:96px;flex:none;background:${t.ban};border:1px solid ${t.ln};display:grid;place-items:center;color:#fff">${t.dec}</div>
+  <div style="position:absolute;right:14px;top:34px;border:1.5px solid ${t.ac};box-shadow:inset 0 0 0 2px ${t.cd},inset 0 0 0 3px ${t.ac};color:${t.ac};font-weight:800;font-size:11px;padding:4px 10px;transform:rotate(8deg);letter-spacing:.2em;opacity:.88">CLASSIFIED</div>
+  <div style="display:flex;gap:12px;margin-top:14px"><div style="width:78px;height:96px;flex:none;background:repeating-linear-gradient(135deg,${t.ac2} 0 6px,${t.cd} 6px 12px);box-shadow:inset 0 0 0 1px ${t.ln};display:grid;place-items:center"><span style="background:${t.cd};color:${t.sub};font-size:9px;letter-spacing:.25em;padding:3px 6px;box-shadow:0 0 0 1px ${t.ln}">PHOTO</span></div>
    <div style="min-width:0"><div style="font-size:10px;color:${t.sub}">NAME</div><div style="font-family:${FONT[t.f]};font-size:20px;font-weight:700">${F('name')}</div><div style="font-size:10px;letter-spacing:.2em;color:${t.ac}">${E(C.en)}</div><div style="font-size:11px;margin-top:6px">${tags().join(' ')}</div></div></div>
   <div style="margin-top:12px;font-size:12px">${C.pf.map(([a,b])=>`<div style="display:flex;gap:8px;padding:4px 0;border-bottom:1px dashed ${t.ln}"><span style="width:64px;flex:none;color:${t.sub}">${E(a)}</span><span style="flex:1">${val(t,b)}</span></div>`).join('')}</div>
   <div style="margin-top:12px;font-size:10px;color:${t.sub}">${L[1]}</div><div style="font-size:12px;line-height:1.75">${F('story')} <span style="background:${t.ink};color:${t.ink}">████████</span></div>
   <div style="margin-top:10px;font-size:12px;border-left:3px solid ${t.ac};padding-left:8px">"${F('quote')}"</div></div></div>`,
 phone:t=>`<div style="background:${t.bg};padding:18px;font-family:'Noto Sans KR',sans-serif;color:${t.ink}">
- <div style="background:${t.cd};border:1px solid ${t.ln};border-radius:30px;padding:10px 12px 14px;max-width:300px;margin:0 auto;box-shadow:0 10px 30px rgba(0,0,0,.25)">
-  <div style="display:flex;justify-content:space-between;font-size:10px;color:${t.sub};padding:0 8px"><span>23:41</span><span>▮▮▮ ◔</span></div>
+ <div style="background:${t.cd};border:1px solid ${t.ln};border-radius:32px;padding:12px 12px 14px;max-width:300px;margin:0 auto;box-shadow:0 0 0 1px ${t.ln},0 0 0 5px ${t.dk?'#000':'rgba(0,0,0,.82)'},0 24px 40px -22px rgba(0,0,0,.55)">
+  <div style="display:flex;justify-content:space-between;font-size:10px;color:${t.sub};padding:0 8px"><span style="font-weight:600">23:41</span><span style="display:flex;align-items:flex-end;gap:2px;height:8px">${[35,55,78,100].map(h=>`<i style="display:block;width:2.5px;height:${h}%;border-radius:1px;background:${t.sub}"></i>`).join('')}<i style="display:block;width:15px;height:8px;margin-left:4px;border-radius:2.5px;box-shadow:inset 0 0 0 1px ${t.sub};padding:1.5px;box-sizing:border-box"><i style="display:block;width:65%;height:100%;border-radius:1px;background:${t.sub}"></i></i></span></div>
   <div style="display:flex;align-items:center;gap:8px;padding:10px 6px;border-bottom:1px solid ${t.ln}"><div style="width:34px;height:34px;border-radius:50%;background:${t.ban};display:grid;place-items:center;color:#fff;font-size:13px">${t.dec}</div><div><div style="font-weight:700;font-size:14px;font-family:${FONT[t.f]}">${F('name')}</div><div style="font-size:10px;color:${t.ac}">${E(C.en)} · 온라인</div></div></div>
   <div style="display:flex;flex-direction:column;gap:7px;padding:12px 4px;font-size:12.5px">
    <div style="align-self:center;font-size:10px;color:${t.sub}">${F('title')}</div>
@@ -107,9 +109,9 @@ const DEF_GX={
  omega:{sg:'알파',scent:'젖은 삼나무 · 위스키 · 담배',cycle:'러트 예정 · 3주 후',mark:'각인 전',supp:'억제제 복용 중',dom:80},
  hunter:{rank:'S',cls:'암살자',lv:87,gate:'S급 게이트 3회 클리어',skill:'그림자 이동 · 은신',guild:'무명 길드'},
  regress:{n:7,point:'원작 1부 시작 1년 전',goal:'주인공의 죽음 막기',left:3,know:'원작 결말을 아는 사람'},
- beast:{species:'늑대 수인',form:'귀와 꼬리만 남김',instinct:60,trait:'달 밝은 밤 예민해짐',ears:'🐺'},
+ beast:{species:'늑대 수인',form:'귀와 꼬리만 남김',instinct:60,trait:'달 밝은 밤 예민해짐',ears:'늑대'},
  idol:{agency:'STAR ENT.',pos:'메인보컬 · 리더',fandom:'세라',debut:'2021.04.29',group:'LUMINA'},
- rofan:{family:'에르하르트',title:'공작',crest:'🦅',domain:'북부 설원령',engage:'황녀와 정략 혼약 중',rep:78,role:'원작 남주의 정적',flag:40,motto:'검은 늘 북쪽을 향한다'}};
+ rofan:{family:'에르하르트',title:'공작',crest:'독수리',domain:'북부 설원령',engage:'황녀와 정략 혼약 중',rep:78,role:'원작 남주의 정적',flag:40,motto:'검은 늘 북쪽을 향한다'}};
 const GX=[['sentinel','센티넬버스',[['type','구분',['센티넬','가이드']],['rank','등급',['S','A','B','C']],['ability','능력'],['center','소속'],['guide','가이딩 안정도','r'],['rampage','폭주 위험','r'],['match','매칭률','r']]],
  ['omega','오메가버스',[['sg','2차 성별',['알파','베타','오메가','우성 알파','열성 오메가']],['scent','페로몬 향'],['cycle','주기'],['mark','각인',['각인 전','각인 완료','임시 각인']],['supp','억제제'],['dom','페로몬 세기','r']]],
  ['hunter','헌터·게이트',[['rank','각성 등급',['S','A','B','C','F']],['cls','클래스'],['lv','레벨','n'],['skill','스킬'],['gate','기록'],['guild','길드']]],
@@ -122,22 +124,22 @@ const head=(t,sz=24)=>`<div style="font-family:${FONT[t.f]}"><div style="font-si
 const SGN={'알파':'α','우성 알파':'α','베타':'β','오메가':'Ω','열성 오메가':'Ω'};
 Object.assign(R,{
 g_sentinel:t=>{const g=C.gx.sentinel;const sen=g.type==='센티넬';return `<div style="background:${t.bg};padding:16px;font-family:'Noto Sans KR',sans-serif;color:${t.ink}">
- <div style="background:${t.cd};border:1px solid ${t.ln};border-radius:${t.r}px;overflow:hidden">
+ <div style="background:${t.cd};box-shadow:${SH(t)};border-radius:${t.r}px;overflow:hidden">
   <div style="background:${t.ban};color:#fff;padding:9px 14px;display:flex;justify-content:space-between;font-size:10.5px;letter-spacing:.15em"><span>${E(g.center)}</span><span>${sen?'SENTINEL':'GUIDE'} REGISTRY</span></div>
   <div style="display:flex;gap:14px;padding:14px">
    <div style="width:84px;flex:none;text-align:center"><div style="width:84px;height:84px;border-radius:${t.r}px;border:2px solid ${t.ac};display:grid;place-items:center;font-size:46px;font-weight:900;color:${t.ac};font-family:${FONT[t.f]};background:${t.ac2}">${E(g.rank)}</div><div style="font-size:10px;color:${t.sub};margin-top:4px">등급</div></div>
-   <div style="min-width:0;flex:1">${head(t,22)}<div style="margin-top:6px;display:inline-block;background:${sen?t.ac:t.ac2};color:${sen?'#fff':t.ink};border-radius:999px;padding:2px 10px;font-size:11px;font-weight:700">${E(g.type)}</div><div style="font-size:12px;margin-top:6px">⚡ ${E(g.ability)}</div></div></div>
+   <div style="min-width:0;flex:1">${head(t,22)}<div style="margin-top:6px;display:inline-block;background:${sen?t.ac:t.ac2};color:${sen?'#fff':t.ink};border-radius:999px;padding:2px 10px;font-size:11px;font-weight:700">${E(g.type)}</div><div style="font-size:12px;margin-top:6px">↯ ${E(g.ability)}</div></div></div>
   <div style="padding:0 14px 12px">${gauge(t,sen?'가이딩 안정도':'가이딩 여력',g.guide,t.ac,t.dk)}${sen?gauge(t,'폭주 위험',g.rampage,'#ef4444',t.dk):''}
    <div style="display:flex;align-items:center;gap:10px;margin-top:10px;padding:10px;border-radius:${t.r}px;background:${t.ac2}"><div style="width:52px;height:52px;border-radius:50%;background:conic-gradient(${t.ac} ${g.match*3.6}deg,${t.dk?'rgba(255,255,255,.15)':'#fff'} 0);display:grid;place-items:center"><div style="width:40px;height:40px;border-radius:50%;background:${t.ac2};display:grid;place-items:center;font-size:12px;font-weight:800">${E(g.match)}%</div></div><div style="font-size:12px;line-height:1.6"><b>매칭률</b><br>“${F('quote')}”</div></div>
    <div style="font-size:12px;margin-top:10px;line-height:1.75;color:${t.sub}">${F('story')}</div></div></div></div>`},
 g_omega:t=>{const g=C.gx.omega;const sym=SGN[g.sg]||'·';const notes=g.scent.split(/[·,]/).map(x=>x.trim()).filter(Boolean);return `<div style="background:${t.bg};padding:16px;font-family:'Noto Sans KR',sans-serif;color:${t.ink}">
- <div style="background:${t.cd};border:1px solid ${t.ln};border-radius:${t.r}px;padding:16px;position:relative;overflow:hidden">
+ <div style="background:${t.cd};box-shadow:${SH(t)};border-radius:${t.r}px;padding:16px;position:relative;overflow:hidden">
   <div style="position:absolute;right:-14px;top:-28px;font-size:150px;font-family:${FONT.serif};color:${t.ac};opacity:.13;line-height:1">${sym}</div>
   <div style="display:flex;gap:12px;align-items:center"><div style="width:62px;height:62px;flex:none;border-radius:50%;background:${t.ban};display:grid;place-items:center;color:#fff;font-size:30px;font-family:${FONT.serif}">${sym}</div><div>${head(t,22)}</div></div>
-  <div style="margin:12px 0 4px;display:flex;gap:6px;flex-wrap:wrap"><span style="background:${t.ac};color:#fff;border-radius:999px;padding:2px 11px;font-size:11.5px;font-weight:700">${E(g.sg)}</span><span style="border:1px solid ${t.ln};border-radius:999px;padding:2px 10px;font-size:11.5px">${E(g.mark)}</span><span style="border:1px solid ${t.ln};border-radius:999px;padding:2px 10px;font-size:11.5px">💊 ${E(g.supp)}</span></div>
+  <div style="margin:12px 0 4px;display:flex;gap:6px;flex-wrap:wrap"><span style="background:${t.ac};color:#fff;border-radius:999px;padding:2px 11px;font-size:11.5px;font-weight:700">${E(g.sg)}</span><span style="border:1px solid ${t.ln};border-radius:999px;padding:2px 10px;font-size:11.5px">${E(g.mark)}</span><span style="border:1px solid ${t.ln};border-radius:999px;padding:2px 10px;font-size:11.5px">${E(g.supp)}</span></div>
   <div style="margin-top:10px;border:1px solid ${t.ln};border-radius:${Math.max(t.r-4,0)}px;padding:10px 12px;background:${t.ac2}"><div style="font-size:10px;letter-spacing:.25em;color:${t.ac};margin-bottom:6px">PHEROMONE NOTES</div>${notes.map((n,i)=>`<div style="display:flex;justify-content:space-between;font-size:12px;padding:3px 0;${i?`border-top:1px dashed ${t.ln}`:''}"><span style="color:${t.sub}">${['TOP','MIDDLE','BASE','+'][Math.min(i,3)]}</span><span>${E(n)}</span></div>`).join('')}</div>
   ${gauge(t,'페로몬 세기',g.dom,t.ac,t.dk)}
-  <div style="display:flex;gap:4px;margin-top:8px">${Array.from({length:14},(_,i)=>`<span style="flex:1;height:18px;border-radius:4px;background:${i>=10&&i<13?t.ac:t.ac2}"></span>`).join('')}</div><div style="font-size:11px;color:${t.sub};margin-top:4px">🗓 ${E(g.cycle)}</div>
+  <div style="display:flex;gap:4px;margin-top:8px">${Array.from({length:14},(_,i)=>`<span style="flex:1;height:18px;border-radius:4px;background:${i>=10&&i<13?t.ac:t.ac2}"></span>`).join('')}</div><div style="font-size:11px;color:${t.sub};margin-top:4px">${E(g.cycle)}</div>
   <div style="font-style:italic;font-size:13px;margin-top:10px">“${F('quote')}”</div></div></div>`},
 g_hunter:t=>{const g=C.gx.hunter;return `<div style="background:${t.bg};padding:16px;font-family:${FONT.mono};color:${t.ink}">
  <div style="border:1px solid ${t.ac};border-radius:${t.r}px;background:${t.cd};box-shadow:0 0 18px ${t.ac}55,inset 0 0 18px ${t.ac}22;padding:14px">
@@ -148,35 +150,35 @@ g_hunter:t=>{const g=C.gx.hunter;return `<div style="background:${t.bg};padding:
   ${gauge(t,'HP',88,'#ef4444',t.dk)}${gauge(t,'MP',64,t.ac,t.dk)}
   <div style="margin-top:8px;border:1px solid ${t.ac}66;padding:8px;font-size:12px">▶ 시스템: “${F('quote')}”</div></div></div>`},
 g_regress:t=>{const g=C.gx.regress;const n=Math.max(1,Math.min(12,+g.n||1));return `<div style="background:${t.bg};padding:16px;font-family:${FONT[t.f]};color:${t.ink}">
- <div style="background:${t.cd};border:1px solid ${t.ln};border-radius:${t.r}px;padding:16px">
+ <div style="background:${t.cd};box-shadow:${SH(t)};border-radius:${t.r}px;padding:16px">
   <div style="display:flex;justify-content:space-between;align-items:flex-end"><div>${head(t,22)}</div><div style="text-align:right"><div style="font-size:42px;font-weight:900;color:${t.ac};line-height:1">${n}</div><div style="font-size:10px;color:${t.sub};letter-spacing:.2em">회차</div></div></div>
   <div style="display:flex;gap:3px;margin:12px 0">${Array.from({length:n},(_,i)=>`<span style="flex:1;height:6px;border-radius:3px;background:${i<n-1?t.sub:t.ac};opacity:${i<n-1?.45:1}"></span>`).join('')}</div>
-  <div style="border-left:2px solid ${t.ac};padding-left:12px;font-size:12.5px;line-height:1.9"><div>⏪ <b>돌아온 시점</b> ${E(g.point)}</div><div>🎯 <b>목표</b> ${E(g.goal)}</div><div>📜 <b>남은 시나리오</b> ${E(g.left)}개</div><div>🔒 <b>비밀</b> ${E(g.know)}</div></div>
+  <div style="border-left:2px solid ${t.ac};padding-left:12px;font-size:12.5px;line-height:1.9"><div><b>돌아온 시점</b> ${E(g.point)}</div><div><b>목표</b> ${E(g.goal)}</div><div><b>남은 시나리오</b> ${E(g.left)}개</div><div><b>비밀</b> ${E(g.know)}</div></div>
   <div style="margin-top:12px;font-size:12.5px;line-height:1.8;color:${t.sub}">${F('story')}</div>
   <div style="margin-top:10px;text-align:center;font-style:italic">“${F('quote')}”</div></div></div>`},
 g_beast:t=>{const g=C.gx.beast;return `<div style="background:${t.bg};padding:16px;font-family:'Noto Sans KR',sans-serif;color:${t.ink}">
- <div style="background:${t.cd};border:1px solid ${t.ln};border-radius:${t.r}px;padding:16px;position:relative">
+ <div style="background:${t.cd};box-shadow:${SH(t)};border-radius:${t.r}px;padding:16px;position:relative">
   <div style="position:absolute;right:12px;top:10px;font-size:40px">${E(g.ears)}</div>
   ${head(t,24)}<div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap"><span style="background:${t.ac};color:#fff;border-radius:999px;padding:2px 10px;font-size:11.5px;font-weight:700">${E(g.species)}</span><span style="border:1px solid ${t.ln};border-radius:999px;padding:2px 10px;font-size:11.5px">${E(g.form)}</span></div>
   ${gauge(t,'본능',g.instinct,t.ac,t.dk)}
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;font-size:12px">${C.pf.slice(0,2).map(([a,b])=>`<div style="background:${t.ac2};border-radius:${Math.max(t.r-6,0)}px;padding:8px"><div style="color:${t.sub};font-size:10.5px">${E(a)}</div>${E(b)}</div>`).join('')}</div>
-  <div style="margin-top:10px;font-size:12.5px">🌙 ${E(g.trait)}</div><div style="margin-top:8px;font-style:italic;font-size:13px">“${F('quote')}”</div></div></div>`},
+  <div style="margin-top:10px;font-size:12.5px">☾ ${E(g.trait)}</div><div style="margin-top:8px;font-style:italic;font-size:13px">“${F('quote')}”</div></div></div>`},
 g_idol:t=>{const g=C.gx.idol;return `<div style="background:${t.bg};padding:18px;font-family:'Noto Sans KR',sans-serif;color:${t.ink}">
  <div style="background:${t.cd};border-radius:${t.r}px;padding:10px;box-shadow:0 10px 26px rgba(0,0,0,.15);max-width:270px;margin:0 auto">
   <div style="height:250px;border-radius:${Math.max(t.r-4,0)}px;background:${t.ban};position:relative;overflow:hidden"><div style="position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.55) 45%,transparent 60%)"></div><div style="position:absolute;left:12px;top:10px;color:#fff;font-weight:900;letter-spacing:.2em;font-size:12px">${E(g.group)}</div><div style="position:absolute;left:12px;bottom:12px;color:#fff"><div style="font-size:26px;font-weight:900;font-family:${FONT[t.f]}">${F('name')}</div><div style="font-size:10px;letter-spacing:.3em">${E(C.en)}</div></div></div>
   <div style="padding:10px 4px 2px;font-size:12px;display:grid;grid-template-columns:62px 1fr;gap:3px 8px"><span style="color:${t.sub}">포지션</span><b>${E(g.pos)}</b><span style="color:${t.sub}">소속사</span><span>${E(g.agency)}</span><span style="color:${t.sub}">팬덤</span><span style="color:${t.ac};font-weight:700">${E(g.fandom)}</span><span style="color:${t.sub}">데뷔</span><span>${E(g.debut)}</span></div>
   <div style="text-align:center;font-size:12.5px;margin-top:8px;font-style:italic">“${F('quote')}” ♡</div></div></div>`}});
-STRU.push(['g_sentinel','센티넬','⚡'],['g_omega','오메가버스','Ω'],['g_hunter','상태창','▣'],['g_regress','회귀','⏪'],['g_beast','수인','🐾'],['g_idol','포토카드','✦']);
+STRU.push(['g_sentinel','센티넬','↯'],['g_omega','오메가버스','Ω'],['g_hunter','상태창','▣'],['g_regress','회귀','↺'],['g_beast','수인','✿'],['g_idol','포토카드','✦']);
 TH.push(
  ['s_center','센터 등록증','센티넬버스','g_sentinel',{bg:'#eef3f8',cd:'#ffffff',ink:'#0f2338',sub:'#6b7f95',ac:'#1d6fd6',ac2:'#e3eefb',ln:'#dbe5f1',ban:'linear-gradient(90deg,#0f2338,#1d6fd6)',f:'sans',dec:'◆',r:12}],
- ['s_alarm','폭주 경보','센티넬버스','g_sentinel',{bg:'#120708',cd:'#1d0d0f',ink:'#f5e6e6',sub:'#b08a8d',ac:'#ef4444',ac2:'#3a1417',ln:'#3a1a1d',ban:'repeating-linear-gradient(135deg,#ef4444 0 14px,#1d0d0f 14px 28px)',f:'mono',dec:'⚠',r:4,dk:1}],
+ ['s_alarm','폭주 경보','센티넬버스','g_sentinel',{bg:'#120708',cd:'#1d0d0f',ink:'#f5e6e6',sub:'#b08a8d',ac:'#ef4444',ac2:'#3a1417',ln:'#3a1a1d',ban:'repeating-linear-gradient(135deg,#ef4444 0 14px,#1d0d0f 14px 28px)',f:'mono',dec:'△',r:4,dk:1}],
  ['s_guide','가이딩 블루','센티넬버스','g_sentinel',{bg:'#0c1a2e',cd:'#11243f',ink:'#e6f1ff',sub:'#8aa6c8',ac:'#38bdf8',ac2:'#173254',ln:'#1d3a60',ban:'linear-gradient(90deg,#0ea5e9,#6366f1)',f:'sans',dec:'◈',r:16,dk:1}],
  ['o_alpha','알파 블랙','오메가버스','g_omega',{bg:'#0f0f10',cd:'#18181b',ink:'#f4ede0',sub:'#a39a8a',ac:'#c9a24d',ac2:'#26231e',ln:'#2f2b24',ban:'linear-gradient(135deg,#3a2f1a,#c9a24d)',f:'serif',dec:'α',r:6,dk:1}],
  ['o_peach','오메가 피치','오메가버스','g_omega',{bg:'#fdf0ee',cd:'#fffaf8',ink:'#5c2f33',sub:'#b48a8c',ac:'#e9788a',ac2:'#fbe1e2',ln:'#f3d6d6',ban:'linear-gradient(135deg,#f9b4bf,#fde2d3)',f:'serif',dec:'Ω',r:22}],
  ['o_label','페로몬 라벨','오메가버스','g_omega',{bg:'#ece6da',cd:'#f8f4ec',ink:'#2b2620',sub:'#8a8070',ac:'#6b5a45',ac2:'#e6dece',ln:'#d4c9b4',ban:'linear-gradient(135deg,#6b5a45,#b8a483)',f:'serif',dec:'β',r:2}],
  ['h_system','시스템 상태창','헌터·게이트','g_hunter',{bg:'#050a18',cd:'rgba(15,40,90,.55)',ink:'#dbeafe',sub:'#7fa2d6',ac:'#3b82f6',ac2:'#0f2750',ln:'#1e3a8a',ban:'linear-gradient(90deg,#1e3a8a,#3b82f6)',f:'mono',dec:'▣',r:4,dk:1}],
- ['r_time','회귀 타임라인','회귀·빙의','g_regress',{bg:'#1c1814',cd:'#26211b',ink:'#efe4d0',sub:'#a8977b',ac:'#d4a253',ac2:'#3a3226',ln:'#3d3428',ban:'linear-gradient(135deg,#3a3226,#d4a253)',f:'serif',dec:'⏪',r:8,dk:1}],
- ['b_wolf','수인 등록증','수인·이종족','g_beast',{bg:'#f3ece2',cd:'#fffaf3',ink:'#3a2a1c',sub:'#957c63',ac:'#a0522d',ac2:'#efe2d1',ln:'#e4d4bd',ban:'linear-gradient(135deg,#a0522d,#e2b07f)',f:'round',dec:'🐾',r:18}],
+ ['r_time','회귀 타임라인','회귀·빙의','g_regress',{bg:'#1c1814',cd:'#26211b',ink:'#efe4d0',sub:'#a8977b',ac:'#d4a253',ac2:'#3a3226',ln:'#3d3428',ban:'linear-gradient(135deg,#3a3226,#d4a253)',f:'serif',dec:'↺',r:8,dk:1}],
+ ['b_wolf','수인 등록증','수인·이종족','g_beast',{bg:'#f3ece2',cd:'#fffaf3',ink:'#3a2a1c',sub:'#957c63',ac:'#a0522d',ac2:'#efe2d1',ln:'#e4d4bd',ban:'linear-gradient(135deg,#a0522d,#e2b07f)',f:'round',dec:'✿',r:18}],
  ['i_card','홀로 포토카드','아이돌·연예계','g_idol',{bg:'#f2eefc',cd:'#ffffff',ink:'#2a2240',sub:'#8a80a8',ac:'#a855f7',ac2:'#f3e8ff',ln:'#e9e1fb',ban:'linear-gradient(135deg,#f0abfc,#93c5fd,#fde68a,#f9a8d4)',f:'round',dec:'✦',r:14}]);
 const SPECIAL=new Set(['센티넬버스','오메가버스','헌터·게이트','회귀·빙의','수인·이종족','아이돌·연예계']);
 const RF=()=>C.gx.rofan;
@@ -222,31 +224,31 @@ g_gossip:t=>{const g=RF();return `<div style="background:${t.bg};padding:14px;fo
   <div style="display:grid;grid-template-columns:96px 1fr;gap:10px"><div style="height:110px;background:${t.ban};filter:grayscale(.5) sepia(.4);display:grid;place-items:center;font-size:34px">${E(g.crest)}</div><div style="font-size:11.5px;line-height:1.7;text-align:justify">${F('story')} 사교계 평판은 <b>${E(g.rep)}점</b>. 목격담에 따르면 ${E(g.domain)}의 겨울보다 차갑다는 소문이…</div></div>
   <div style="margin-top:8px;border-top:1px solid ${t.ln};padding-top:6px;font-size:10.5px;color:${t.sub}">${C.pf.map(([a,b])=>`${E(a)} ${E(b)}`).join(' · ')}</div></div></div>`},
 g_villain:t=>{const g=RF();return `<div style="background:${t.bg};padding:16px;font-family:'Noto Sans KR',sans-serif;color:${t.ink}">
- <div style="background:${t.cd};border:1px solid ${t.ln};border-radius:${t.r}px;padding:14px">
+ <div style="background:${t.cd};box-shadow:${SH(t)};border-radius:${t.r}px;padding:14px">
   <div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:10.5px;letter-spacing:.2em;color:${t.ac}">♛ 원작 『${F('title')}』</span><span style="font-size:10px;background:${t.ac};color:#fff;border-radius:999px;padding:1px 8px">빙의 중</span></div>
   <div style="font-family:${FONT.serif};margin-top:8px"><div style="font-size:24px;font-weight:700">${F('name')}</div><div style="font-size:11px;color:${t.sub}">${E(g.family)} ${E(g.title)}가 · ${E(C.en)}</div></div>
-  <div style="margin-top:10px;background:${t.ac2};border-radius:${Math.max(t.r-6,0)}px;padding:10px;font-size:12px;line-height:1.75"><div>📖 <b>원작 속 역할</b> ${E(g.role)}</div><div>💍 <b>혼약</b> ${E(g.engage)}</div><div>🏰 <b>영지</b> ${E(g.domain)}</div></div>
-  ${gauge(t,'💀 사망 플래그',g.flag,'#e11d48',t.dk)}${gauge(t,'사교계 평판',g.rep,t.ac,t.dk)}
-  <div style="margin-top:10px;font-size:12px;border:1px dashed ${t.ac};border-radius:8px;padding:8px">⚠ 원작대로라면 3장에서 처형. 지금 선택지: “${F('quote')}”</div></div></div>`}});
-STRU.push(['g_noble','귀족 명부','⚜'],['g_invite','초대장','✉'],['g_decree','칙서·계약서','📜'],['g_gossip','사교계 신문','📰'],['g_villain','빙의 상태','♛']);
+  <div style="margin-top:10px;background:${t.ac2};border-radius:${Math.max(t.r-6,0)}px;padding:10px;font-size:12px;line-height:1.75"><div><b>원작 속 역할</b> ${E(g.role)}</div><div><b>혼약</b> ${E(g.engage)}</div><div><b>영지</b> ${E(g.domain)}</div></div>
+  ${gauge(t,'사망 플래그',g.flag,'#e11d48',t.dk)}${gauge(t,'사교계 평판',g.rep,t.ac,t.dk)}
+  <div style="margin-top:10px;font-size:12px;border:1px dashed ${t.ac};border-radius:8px;padding:8px">※ 원작대로라면 3장에서 처형. 지금 선택지: “${F('quote')}”</div></div></div>`}});
+STRU.push(['g_noble','귀족 명부','❖'],['g_invite','초대장','▱'],['g_decree','칙서·계약서','▤'],['g_gossip','사교계 신문','▥'],['g_villain','빙의 상태','♛']);
 TH.push(
- ['rf_gold','황금 귀족 명부','로판물','g_noble',{bg:'#14213d',cd:'#1b2b4d',ink:'#f3ead6',sub:'#b9ae92',ac:'#d4af37',ac2:'#263a63',ln:'#33497a',ban:'linear-gradient(135deg,#263a63,#d4af37)',f:'serif',dec:'⚜',r:6,dk:1}],
+ ['rf_gold','황금 귀족 명부','로판물','g_noble',{bg:'#14213d',cd:'#1b2b4d',ink:'#f3ead6',sub:'#b9ae92',ac:'#d4af37',ac2:'#263a63',ln:'#33497a',ban:'linear-gradient(135deg,#263a63,#d4af37)',f:'serif',dec:'❖',r:6,dk:1}],
  ['rf_rose','공작가 흑장미','로판물','g_noble',{bg:'#0f0a0c',cd:'#1a1013',ink:'#f1e4e6',sub:'#a8868c',ac:'#9f1239',ac2:'#3a1820',ln:'#3a1f26',ban:'linear-gradient(135deg,#3a0b1a,#9f1239)',f:'serif',dec:'❦',r:4,dk:1}],
  ['rf_ball','무도회 초대장','로판물','g_invite',{bg:'#efe6d6',cd:'#fffaf0',ink:'#3b2f22',sub:'#8a7a63',ac:'#b8923a',ac2:'#9f1d2d',ln:'#e8dcc4',ban:'linear-gradient(135deg,#e8d4a8,#fffaf0)',f:'serif',dec:'✦',r:6}],
  ['rf_moon','달빛 무도회','로판물','g_invite',{bg:'#262447',cd:'#f4f1fb',ink:'#2e2a4f',sub:'#7c76a8',ac:'#8b7fd6',ac2:'#5b4bb0',ln:'#e4def5',ban:'linear-gradient(135deg,#c4b5fd,#f4f1fb)',f:'serif',dec:'☾',r:10}],
  ['rf_decree','황실 칙서','로판물','g_decree',{bg:'#3a2c1d',cd:'#efe0bf',ink:'#3a2a14',sub:'#7d6542',ac:'#8b1a1a',ac2:'#e2cf9f',ln:'#cdb382',ban:'linear-gradient(135deg,#cdb382,#efe0bf)',f:'serif',dec:'♛',r:2}],
- ['rf_contract','혼약 계약서','로판물','g_decree',{bg:'#ead9d9',cd:'#fbf4ee',ink:'#3d1f26',sub:'#8f6b72',ac:'#7a1f33',ac2:'#f1dfe0',ln:'#e3cccd',ban:'linear-gradient(135deg,#e3cccd,#fbf4ee)',f:'serif',dec:'💍',r:4,doc:'contract'}],
+ ['rf_contract','혼약 계약서','로판물','g_decree',{bg:'#ead9d9',cd:'#fbf4ee',ink:'#3d1f26',sub:'#8f6b72',ac:'#7a1f33',ac2:'#f1dfe0',ln:'#e3cccd',ban:'linear-gradient(135deg,#e3cccd,#fbf4ee)',f:'serif',dec:'◎',r:4,doc:'contract'}],
  ['rf_news','사교계 소식지','로판물','g_gossip',{bg:'#d8cfbd',cd:'#f3ecdc',ink:'#2a241b',sub:'#776b58',ac:'#8b1a1a',ac2:'#e6dcc6',ln:'#cbbfa6',ban:'linear-gradient(135deg,#a8977b,#e6dcc6)',f:'serif',dec:'§',r:0}],
  ['rf_villain','악녀 빙의','로판물','g_villain',{bg:'#1a1016',cd:'#251720',ink:'#fbe7f0',sub:'#b892a8',ac:'#f472b6',ac2:'#3a2232',ln:'#3d2535',ban:'linear-gradient(135deg,#f472b6,#1a1016)',f:'serif',dec:'♛',r:14,dk:1}]);
 SPECIAL.add('로판물');
 const PUR={
- profile:{n:'🪪 프로필 카드',lab:['PROFILE','STORY'],f:null},
- intro:{n:'🙋 인물 소개',lab:['ABOUT','TMI'],f:[['oneline','한 줄 소개','t','차가워 보이지만 제일 오래 남는 사람'],['look','외형','t','검은 머리, 날카로운 눈매, 186cm'],['pers','성격','t','무뚝뚝 · 책임감 · 은근한 다정함'],['like','좋아하는 것','t','블랙커피, 조용한 새벽'],['hate','싫어하는 것','t','거짓말, 단 음식'],['rel','나와의 관계','t','같은 팀 사수와 신입'],['tmi','TMI','a','회식에선 늘 먼저 계산한다. 고양이를 은근히 무서워한다.']]},
- status:{n:'📊 상태창',lab:['STATUS','NOW'],f:[['place','장소','t','사무실'],['time','시간','t','밤 11:20'],['outfit','의상','t','풀어 헤친 넥타이'],['act','지금 하는 일','t','서류 정리 중'],['love','호감도','g',72],['tension','긴장감','g',40],['inner','속마음','t','…왜 자꾸 신경 쓰이지'],['scene','상황','a','모두 퇴근한 사무실, 둘만 남았다.']]},
- relation:{n:'🕸 관계도',lab:['RELATIONS','NOTE'],f:[['r1','인물 1','t','한서윤 — 짝사랑 상대'],['r2','인물 2','t','강민재 — 동기이자 라이벌'],['r3','인물 3','t','최팀장 — 껄끄러운 상사'],['key','핵심 한마디','t','셋 다 서로를 오해하고 있다'],['note','관계 요약','a','셋 사이에 묘한 긴장이 흐른다. 누구도 먼저 말하지 않는다.']]},
- record:{n:'📔 기록·일지',lab:['RECORD','DIARY'],f:[['date','날짜','t','12월 8일 (월)'],['weather','날씨','t','눈 ❄'],['place','장소','t','회사 옥상'],['who','함께한 사람','t','한서윤'],['event','오늘의 사건','t','처음으로 이름을 불렀다'],['feel','한 줄 감상','t','생각보다 떨렸다'],['body','일지','a','퇴근길에 눈이 내렸다. 우산 하나를 같이 썼다.']]}};
+ profile:{n:'프로필 카드',lab:['PROFILE','STORY'],f:null},
+ intro:{n:'인물 소개',lab:['ABOUT','TMI'],f:[['oneline','한 줄 소개','t','차가워 보이지만 제일 오래 남는 사람'],['look','외형','t','검은 머리, 날카로운 눈매, 186cm'],['pers','성격','t','무뚝뚝 · 책임감 · 은근한 다정함'],['like','좋아하는 것','t','블랙커피, 조용한 새벽'],['hate','싫어하는 것','t','거짓말, 단 음식'],['rel','나와의 관계','t','같은 팀 사수와 신입'],['tmi','TMI','a','회식에선 늘 먼저 계산한다. 고양이를 은근히 무서워한다.']]},
+ status:{n:'상태창',lab:['STATUS','NOW'],f:[['place','장소','t','사무실'],['time','시간','t','밤 11:20'],['outfit','의상','t','풀어 헤친 넥타이'],['act','지금 하는 일','t','서류 정리 중'],['love','호감도','g',72],['tension','긴장감','g',40],['inner','속마음','t','…왜 자꾸 신경 쓰이지'],['scene','상황','a','모두 퇴근한 사무실, 둘만 남았다.']]},
+ relation:{n:'관계도',lab:['RELATIONS','NOTE'],f:[['r1','인물 1','t','한서윤 — 짝사랑 상대'],['r2','인물 2','t','강민재 — 동기이자 라이벌'],['r3','인물 3','t','최팀장 — 껄끄러운 상사'],['key','핵심 한마디','t','셋 다 서로를 오해하고 있다'],['note','관계 요약','a','셋 사이에 묘한 긴장이 흐른다. 누구도 먼저 말하지 않는다.']]},
+ record:{n:'기록·일지',lab:['RECORD','DIARY'],f:[['date','날짜','t','12월 8일 (월)'],['weather','날씨','t','눈'],['place','장소','t','회사 옥상'],['who','함께한 사람','t','한서윤'],['event','오늘의 사건','t','처음으로 이름을 불렀다'],['feel','한 줄 감상','t','생각보다 떨렸다'],['body','일지','a','퇴근길에 눈이 내렸다. 우산 하나를 같이 썼다.']]}};
 const TYN={t:'글자',a:'긴 글',g:'게이지',tg:'태그'};
-const CATS=['전체','✨ 특수물 전체',...[...new Set(TH.map(t=>t[2]))]];
+const CATS=['전체','특수물 전체',...[...new Set(TH.map(t=>t[2]))]];
 const clone=o=>JSON.parse(JSON.stringify(o));
 function defaults(){const PD={};Object.entries(PUR).forEach(([k,v])=>{if(v.f)PD[k]=Object.fromEntries(v.f.map(x=>[x[0],x[3]]))});
   return {pur:'profile',base:{name:'윤서준',en:'YOON SEOJUN',tags:'#오피스, #무뚝뚝',title:'우리의 계절',quote:'아직 안 갔어?',story:'야근이 일상인 팀장. 늘 마지막까지 남아 있는 당신이 자꾸 신경 쓰인다.',pf:[['나이','29세'],['직업','마케팅 2팀 팀장'],['성격','무뚝뚝하지만 다정함']]},PD,XT:{intro:[],status:[['체력','g',85]],relation:[],record:[]},gx:clone(DEF_GX)}}
@@ -257,7 +259,7 @@ function compose(S,slots){const b=S.base,pur=S.pur,d=S.PD[pur];L=PUR[pur].lab;
   C={name:b.name,en:b.en,tags:b.tags,gx:S.gx,title:'',quote:'',story:'',pf:[]};
   if(pur==='profile')Object.assign(C,{title:b.title,quote:b.quote,pf:b.pf.map(x=>x.slice()),story:b.story});
   if(pur==='intro')Object.assign(C,{title:'인물 소개',quote:d.oneline,pf:[['외형',d.look],['성격',d.pers],['좋아함',d.like],['싫어함',d.hate],['관계',d.rel]],story:d.tmi});
-  if(pur==='status')Object.assign(C,{title:`📍 ${d.place} · ${d.time}`,quote:d.inner,pf:[['의상',d.outfit],['행동',d.act],['호감도',d.love+'%'],['긴장감',d.tension+'%']],story:d.scene});
+  if(pur==='status')Object.assign(C,{title:`${d.place} · ${d.time}`,quote:d.inner,pf:[['의상',d.outfit],['행동',d.act],['호감도',d.love+'%'],['긴장감',d.tension+'%']],story:d.scene});
   if(pur==='relation')Object.assign(C,{title:'관계도',quote:d.key,pf:['r1','r2','r3'].map(k=>{const [a,...r]=String(d[k]||'').split(/\s*[—-]\s*/);return [a||'',r.join(' - ')]}).filter(x=>x[0].trim()),story:d.note});
   if(pur==='record')Object.assign(C,{title:`${d.date} · ${d.weather}`,quote:d.feel,pf:[['장소',d.place],['함께',d.who],['사건',d.event]],story:d.body});
   C.pf=C.pf.filter(x=>String(x[1]??'').trim()&&x[1]!=='%').concat((S.XT[pur]||[]).filter(x=>String(x[2]).trim()).map(([l,ty,v])=>[l,ty==='g'?v+'%':ty==='tg'?String(v).split(/[,，]/).map(z=>z.trim()).filter(Boolean).map(z=>'#'+z.replace(/^#/,'')).join(' '):v]));
@@ -310,7 +312,7 @@ function css(){if(typeof document==='undefined'||document.getElementById('ak-css
 function arcPrefs(){try{const o=JSON.parse(localStorage.getItem('archive-v1')||'null')||{};return {fav:Array.isArray(o.fav)?o.fav:[],recent:Array.isArray(o.recent)?o.recent:[],S:o.S?fix(o.S):null}}catch(e){return {fav:[],recent:[],S:null}}}
 function themeOrder(first){const p=arcPrefs();const ids=TH.map(x=>x[0]);const out=[];[first,...p.fav,...p.recent,...ids].forEach(i=>{if(i&&ids.includes(i)&&!out.includes(i))out.push(i)});return {list:out,fav:p.fav}}
 function themeRow(sel,S,opt){css();opt=opt||{};const {list,fav}=themeOrder(opt.first||sel);S=S||defaults();
-  return `<div class="ak-row" role="group" aria-label="아카이브 테마"><button type="button" class="ak-th ak-none" data-akth="" aria-pressed="${!sel}"><div class="ak-tv">🎲</div><span>AI에게 맡기기</span><small>디자인 참고 없음</small></button>${list.slice(0,opt.limit||60).map(id=>{const t=themeObj(id);return `<button type="button" class="ak-th" data-akth="${id}" aria-pressed="${sel===id}" title="${E(t.n)} · ${E(t.cat)}"><div class="ak-tv"><div>${render(id,null,S)}</div></div><span>${fav.includes(id)?'★ ':''}${E(t.n)}</span><small>${E(t.cat)}</small></button>`}).join('')}</div>`}
+  return `<div class="ak-row" role="group" aria-label="아카이브 테마"><button type="button" class="ak-th ak-none" data-akth="" aria-pressed="${!sel}"><div class="ak-tv">AI</div><span>AI에게 맡기기</span><small>디자인 참고 없음</small></button>${list.slice(0,opt.limit||60).map(id=>{const t=themeObj(id);return `<button type="button" class="ak-th" data-akth="${id}" aria-pressed="${sel===id}" title="${E(t.n)} · ${E(t.cat)}"><div class="ak-tv"><div>${render(id,null,S)}</div></div><span>${fav.includes(id)?'★ ':''}${E(t.n)}</span><small>${E(t.cat)}</small></button>`}).join('')}</div>`}
 const GXOF={g_sentinel:'sentinel',g_omega:'omega',g_hunter:'hunter',g_regress:'regress',g_beast:'beast',g_idol:'idol',g_noble:'rofan',g_invite:'rofan',g_decree:'rofan',g_gossip:'rofan',g_villain:'rofan'};
 function formHtml(S,opt){css();opt=opt||{};const b=S.base,pur=S.pur,P=PUR[pur],d=S.PD[pur];
   let h=`<div class="ak-chips">${Object.entries(PUR).map(([k,v])=>`<button type="button" class="ak-chip" data-akpur="${k}" aria-pressed="${pur===k}">${v.n}</button>`).join('')}</div>`;
@@ -319,7 +321,7 @@ function formHtml(S,opt){css();opt=opt||{};const b=S.base,pur=S.pur,P=PUR[pur],d
   else{h+=P.f.map(([k,l,ty])=>`<div class="ak-f"><label>${l}${ty==='g'?`<b data-akgv="${k}">${d[k]}%</b>`:''}</label>${ty==='a'?`<textarea data-akp="${k}">${E(d[k])}</textarea>`:ty==='g'?`<input type="range" min="0" max="100" value="${+d[k]||0}" data-akp="${k}">`:`<input value="${E(d[k])}" data-akp="${k}">`}</div>`).join('');
     const L2=S.XT[pur]||[];h+=`<div class="ak-sec">＋ 내가 추가한 항목</div>${L2.map(([l,ty,v],i)=>`<div class="ak-xt"><input value="${E(l)}" data-akxl="${i}" aria-label="항목 이름"><select data-akxty="${i}" aria-label="종류">${Object.entries(TYN).map(([k,n])=>`<option value="${k}" ${ty===k?'selected':''}>${n}</option>`).join('')}</select>${ty==='g'?`<input type="range" min="0" max="100" value="${+v||0}" data-akxv="${i}">`:ty==='a'?`<textarea data-akxv="${i}">${E(v)}</textarea>`:`<input value="${E(v)}" data-akxv="${i}" placeholder="${ty==='tg'?'쉼표로 여러 개':'내용'}">`}<span class="xb"><button type="button" data-akxm="${i}|-1" aria-label="위로">↑</button><button type="button" data-akxm="${i}|1" aria-label="아래로">↓</button><button type="button" data-akxd="${i}" aria-label="빼기">✕</button></span></div>`).join('')}<div class="ak-chips"><button type="button" class="ak-btn" data-akxadd="t">+ 글자</button><button type="button" class="ak-btn" data-akxadd="g">+ 게이지</button><button type="button" class="ak-btn" data-akxadd="tg">+ 태그</button><button type="button" class="ak-btn" data-akxadd="a">+ 긴 글</button></div>`}
   const gk=opt.struct&&GXOF[opt.struct];
-  if(gk){const G=GX.find(x=>x[0]===gk);const g=S.gx[gk];h+=`<div class="ak-sec">🧬 ${G[1]} 항목</div>`+G[2].map(([f,l,o])=>`<div class="ak-f"><label>${l}</label>${Array.isArray(o)?`<select data-akgk="${gk}" data-akgf="${f}">${o.map(v=>`<option ${g[f]===v?'selected':''}>${v}</option>`).join('')}</select>`:o==='r'?`<input type="range" min="0" max="100" value="${E(g[f])}" data-akgk="${gk}" data-akgf="${f}">`:`<input ${o==='n'?'type="number"':''} value="${E(g[f])}" data-akgk="${gk}" data-akgf="${f}">`}</div>`).join('')}
+  if(gk){const G=GX.find(x=>x[0]===gk);const g=S.gx[gk];h+=`<div class="ak-sec">${G[1]} 항목</div>`+G[2].map(([f,l,o])=>`<div class="ak-f"><label>${l}</label>${Array.isArray(o)?`<select data-akgk="${gk}" data-akgf="${f}">${o.map(v=>`<option ${g[f]===v?'selected':''}>${v}</option>`).join('')}</select>`:o==='r'?`<input type="range" min="0" max="100" value="${E(g[f])}" data-akgk="${gk}" data-akgf="${f}">`:`<input ${o==='n'?'type="number"':''} value="${E(g[f])}" data-akgk="${gk}" data-akgf="${f}">`}</div>`).join('')}
   return h}
 /* 내용 칸 이벤트: change(S, redraw) — redraw true면 칸을 다시 그려야 함 */
 function bindForm(box,getS,onChange,getStruct){

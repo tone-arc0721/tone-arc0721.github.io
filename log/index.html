@@ -168,8 +168,8 @@ html.L-mo .work:not(.reading)~.mfab{display:block}
 <main>
   <div class="work" id="work">
     <section class="lib" id="lib" aria-label="서재">
-      <div class="libtop"><h2>📚 <span>로그 보관함</span></h2>
-        <div class="seg" id="libTabs"><button data-v="shelf">서가</button><button data-v="bm">🔖 북마크</button><button data-v="ul">🖍 밑줄</button></div></div>
+      <div class="libtop"><h2><span>로그 보관함</span></h2>
+        <div class="seg" id="libTabs"><button data-v="shelf">서가</button><button data-v="bm">북마크</button><button data-v="ul">밑줄</button></div></div>
       <div id="libBody"></div>
     </section>
     <section class="read" id="read" aria-label="읽기"></section>
@@ -230,11 +230,11 @@ function tocHtml(s){const eps=s.eps.map((id,i)=>[id,i]).filter(([id])=>st.eps[id
   return `<div class="toc"><div class="tochead"><div class="t"><b><i class="sdot" style="background:${E(s.col)}"></i>${E(s.t)}</b><small>${E(s.pair||"")}${s.pair?" · ":""}${s.eps.length}화${s.me?` · 내 이름 ${E(s.me)}`:""}</small></div><button class="btn" data-act="serEdit" title="시리즈 고치기">⋯</button></div>
    <div class="row" style="margin-bottom:10px">${s.eps.length?`<button class="btn a" data-act="cont">▶ 이어 보기 · ${ri+1}화</button>`:""}<button class="btn" data-act="rev">${s.rev?"최신화부터":"1화부터"} ⇅</button><button class="btn" data-act="addHere">＋ 화 추가</button></div>
    ${eps.map(([id,i])=>{const e=st.eps[id];const cur=st.cur===id;const hn=Object.keys(st.hl[id]||{}).length;
-     return `<button class="ep ${cur?"cur":""}" data-ep="${id}"><span class="n">${i+1}</span><b>${E(e.t)}</b>${st.bm[id]?"🔖":""}${hn?`<span>🖍${hn}</span>`:""}<span class="${i===ri?"st-r":""}">${i<ri?"읽음":i===ri?"읽는 중":""}</span></button>`}).join("")||`<div class="empty">이 시리즈에 아직 화가 없어요</div>`}</div>`}
+     return `<button class="ep ${cur?"cur":""}" data-ep="${id}"><span class="n">${i+1}</span><b>${E(e.t)}</b>${st.bm[id]?'<svg class="sic" viewBox="0 0 24 24" width="1.15em" height="1.15em" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z" fill="currentColor"/></svg>':""}${hn?`<span>밑줄 ${hn}</span>`:""}<span class="${i===ri?"st-r":""}">${i<ri?"읽음":i===ri?"읽는 중":""}</span></button>`}).join("")||`<div class="empty">이 시리즈에 아직 화가 없어요</div>`}</div>`}
 function drawBm(b){const list=Object.keys(st.bm).filter(id=>st.bm[id]&&st.eps[id]);
-  b.innerHTML=list.length?`<div class="list">${list.map(id=>{const e=st.eps[id],s=ser(e.sid)||{};return `<button class="item" data-ep="${id}"><b>🔖 ${E(e.t)}</b><small><i class="sdot" style="background:${E(s.col)}"></i>${E(s.t||"")}${st.bm[id]&&st.bm[id].p!=null?` · ${st.bm[id].p+1}번째 문단`:""}</small></button>`}).join("")}</div>`:`<div class="empty">읽다가 🔖를 누르면 여기 모여요</div>`}
+  b.innerHTML=list.length?`<div class="list">${list.map(id=>{const e=st.eps[id],s=ser(e.sid)||{};return `<button class="item" data-ep="${id}"><b>${E(e.t)}</b><small><i class="sdot" style="background:${E(s.col)}"></i>${E(s.t||"")}${st.bm[id]&&st.bm[id].p!=null?` · ${st.bm[id].p+1}번째 문단`:""}</small></button>`}).join("")}</div>`:`<div class="empty">읽다가 북마크를 누르면 여기 모여요</div>`}
 function drawUl(b){const out=[];st.series.forEach(s=>s.eps.forEach((id,ei)=>{const H=st.hl[id]||{};Object.keys(H).sort((a,b)=>a-b).forEach(i=>out.push({s,id,ei,i:+i,h:H[i]}))}));
-  b.innerHTML=out.length?`<div class="row" style="margin-bottom:8px"><span class="hint" style="flex:1">${out.length}개 · 누르면 그 자리로 가요</span><button class="btn" data-act="ulCopy">모두 복사</button></div><div class="list">${out.map(x=>`<button class="item uline" style="--c:${E(x.h.c)}" data-ep="${x.id}" data-p="${x.i}">${md(x.h.t||"")}<small>${E(x.s.t)} · ${x.ei+1}화 ${E(st.eps[x.id].t)}${x.h.memo?` · 📝 ${E(x.h.memo)}`:""}</small></button>`).join("")}</div>`:`<div class="empty">읽으면서 문단을 고르고 밑줄·형광펜을 그으면<br>시리즈별로 여기 모여요</div>`}
+  b.innerHTML=out.length?`<div class="row" style="margin-bottom:8px"><span class="hint" style="flex:1">${out.length}개 · 누르면 그 자리로 가요</span><button class="btn" data-act="ulCopy">모두 복사</button></div><div class="list">${out.map(x=>`<button class="item uline" style="--c:${E(x.h.c)}" data-ep="${x.id}" data-p="${x.i}">${md(x.h.t||"")}<small>${E(x.s.t)} · ${x.ei+1}화 ${E(st.eps[x.id].t)}${x.h.memo?` · ${E(x.h.memo)}`:""}</small></button>`).join("")}</div>`:`<div class="empty">읽으면서 문단을 고르고 밑줄·형광펜을 그으면<br>시리즈별로 여기 모여요</div>`}
 
 /* ---------- 읽기 ---------- */
 let P=[],sel=[],anchor=null;
@@ -249,10 +249,10 @@ function drawRead(){const r=$("#read");const e=st.eps[st.cur];
   const s=ser(e.sid)||{t:"",eps:[]};const i=s.eps.indexOf(st.cur);const H=st.hl[st.cur]||{};const v=st.view;const me=(s.me||"").trim();
   r.innerHTML=`<div class="rbar"><button class="btn" data-act="back" ${isMo()?"":"hidden"}>‹ 서재</button><button class="btn" data-act="prev" ${i>0?"":"disabled"} aria-label="이전 화">‹</button>
     <div class="tt"><b>${i+1}화 · ${E(e.t)}</b><small>${E(s.t)}${s.pair?" · "+E(s.pair):""}</small></div>
-    <button class="btn" data-act="next" ${i<s.eps.length-1?"":"disabled"} aria-label="다음 화">›</button><button class="btn" data-act="bm" title="북마크">${st.bm[st.cur]?"🔖":"🏷"}</button><button class="btn" data-act="view" title="보기 설정">Aa</button><button class="btn" data-act="epMenu" title="이 화 고치기">⋯</button><div class="prog"><i id="prog"></i></div></div>
+    <button class="btn" data-act="next" ${i<s.eps.length-1?"":"disabled"} aria-label="다음 화">›</button><button class="btn" data-act="bm" title="북마크" aria-label="북마크">${st.bm[st.cur]?'<svg class="sic" viewBox="0 0 24 24" width="1.15em" height="1.15em" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z" fill="currentColor"/></svg>':'<svg class="sic" viewBox="0 0 24 24" width="1.15em" height="1.15em" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg>'}</button><button class="btn" data-act="view" title="보기 설정">Aa</button><button class="btn" data-act="epMenu" title="이 화 고치기">⋯</button><div class="prog"><i id="prog"></i></div></div>
    <div class="rbody ${v.shape}${v.font==="serif"?" serif":""}" id="rbody" style="--fs:${v.fs}px;--lh:${v.lh}">${P.map((p,k)=>{const say=!!p.w,isMe=say&&me&&p.w===me;const h=H[k];
      const inner=h?`<span class="${h.k==="u"?"hl-u":"hl-m"}" style="${h.k==="u"?`text-decoration-color:${E(h.c)}`:`--hc:${E(h.c)}`}">${md(p.t)}</span>`:md(p.t);
-     return `<div class="p ${say?"say":"n"}${isMe?" me":""}${sel.includes(k)?" sel":""}" data-i="${k}">${say?`<span class="who">${E(p.w)}</span>`:""}${inner}${h&&h.memo?`<span class="memo">📝 ${E(h.memo)}</span>`:""}</div>`}).join("")||`<div class="welcome">본문이 비어 있어요. ⋯ → 본문 고치기로 넣어 주세요.</div>`}</div>
+     return `<div class="p ${say?"say":"n"}${isMe?" me":""}${sel.includes(k)?" sel":""}" data-i="${k}">${say?`<span class="who">${E(p.w)}</span>`:""}${inner}${h&&h.memo?`<span class="memo">${E(h.memo)}</span>`:""}</div>`}).join("")||`<div class="welcome">본문이 비어 있어요. ⋯ → 본문 고치기로 넣어 주세요.</div>`}</div>
    <div class="rfoot">${i>0?`<button class="btn" data-act="prev">‹ 이전 화</button>`:""}${i<s.eps.length-1?`<button class="btn k" data-act="next">다음 화 ›</button>`:`<span class="hint">마지막 화예요</span>`}</div>`;
   drawSel();onScroll()}
 function onScroll(){const r=$("#rbody"),pr=$("#prog");if(!r||!pr)return;const b=r.getBoundingClientRect();const tot=b.height-innerHeight*.6;const done=Math.min(1,Math.max(0,(-b.top+innerHeight*.3)/Math.max(1,tot)));pr.style.width=(done*100)+"%";
@@ -261,14 +261,14 @@ let sT=0;addEventListener("scroll",()=>{clearTimeout(sT);sT=setTimeout(onScroll,
 const HC=["#fde047","#f9a8d4","#a5f3fc","#c4b5fd","#bbf7d0","#fdba74"];
 function drawSel(){const b=$("#selbar");if(!sel.length){b.classList.remove("on");return}
   const H=st.hl[st.cur]||{};const any=sel.some(i=>H[i]);
-  b.innerHTML=`<span class="cnt">${sel.length}문단</span><button data-k="m" aria-pressed="${st.hlKind==="m"}">형광펜</button><button data-k="u" aria-pressed="${st.hlKind==="u"}">밑줄</button>${HC.map(c=>`<button class="dot" data-c="${c}" style="background:${c}" aria-pressed="${st.hlCol===c}" aria-label="색 ${c}"></button>`).join("")}<span class="sep"></span>${any?`<button data-a="memo">📝 메모</button><button data-a="erase">지우기</button>`:""}<button data-a="copy">복사</button><button class="go" data-a="ex">✂️ 발췌기로</button><button data-a="x" aria-label="고르기 끝">✕</button>`;
+  b.innerHTML=`<span class="cnt">${sel.length}문단</span><button data-k="m" aria-pressed="${st.hlKind==="m"}">형광펜</button><button data-k="u" aria-pressed="${st.hlKind==="u"}">밑줄</button>${HC.map(c=>`<button class="dot" data-c="${c}" style="background:${c}" aria-pressed="${st.hlCol===c}" aria-label="색 ${c}"></button>`).join("")}<span class="sep"></span>${any?`<button data-a="memo">메모</button><button data-a="erase">지우기</button>`:""}<button data-a="copy">복사</button><button class="go" data-a="ex">발췌기로</button><button data-a="x" aria-label="고르기 끝">✕</button>`;
   b.classList.add("on")}
 function applyHl(){const H=st.hl[st.cur]||(st.hl[st.cur]={});sel.forEach(i=>{H[i]=Object.assign({},H[i]||{},{k:st.hlKind,c:st.hlCol,t:P[i]?P[i].t:""})});save()}
 $("#read").addEventListener("click",e=>{const a=e.target.closest("[data-act]");
   if(a){const v=a.dataset.act;const e2=st.eps[st.cur];const s=e2&&ser(e2.sid);
     if(v==="back"){$("#work").classList.remove("reading");sel=[];drawSel();scrollTo({top:0});return}
     if(v==="prev"||v==="next"){const i=s.eps.indexOf(st.cur)+(v==="next"?1:-1);if(s.eps[i])openEp(s.eps[i]);return}
-    if(v==="bm"){if(st.bm[st.cur]){delete st.bm[st.cur];toast("북마크를 뺐어요")}else{st.bm[st.cur]={p:e2.pos||0,at:Date.now()};toast("🔖 북마크했어요 · 서재의 북마크 탭에 모여요")}save();drawRead();drawLib();return}
+    if(v==="bm"){if(st.bm[st.cur]){delete st.bm[st.cur];toast("북마크를 뺐어요")}else{st.bm[st.cur]={p:e2.pos||0,at:Date.now()};toast("북마크했어요 · 서재의 북마크 탭에 모여요")}save();drawRead();drawLib();return}
     if(v==="view")return viewDlg();
     if(v==="epMenu")return epDlg(st.cur);
     return}
@@ -322,7 +322,7 @@ function addDlg(sid){sid=sid||st.open||(st.series[0]&&st.series[0].id)||"__new";
    <div class="f"><label>시리즈 (책)</label><select id="aSer">${serOpts(sid)}</select></div>
    <div id="newSer" class="f2" hidden><div class="f"><label>새 시리즈 이름</label><input id="aSt" placeholder="예: 혼약 계약서"></div><div class="f"><label>페어 <span style="font-weight:400">· 선반 이름</span></label><input id="aPair" placeholder="예: 서준 × 레온"></div><div class="f"><label>내 이름 <span style="font-weight:400">· 오른쪽 말풍선</span></label><input id="aMe" placeholder="예: 서준"></div><div class="f"><label>책등 색</label>${colRow(col)}</div></div>
    <div class="f"><label>화 제목</label><input id="aT" placeholder="비우면 ‘N화’"></div>
-   <div class="f"><label>본문 <button type="button" class="btn" id="aFile" style="float:right;margin-top:-6px">📄 .txt 불러오기</button></label><textarea id="aB" placeholder="레온: *계약서를 내민다.* 이름을 쓰는 순간부터, 그대는 내 약혼자다.\n서준: 조건이 하나 더 있어요."></textarea><div class="hint" id="aCnt"></div></div>
+   <div class="f"><label>본문 <button type="button" class="btn" id="aFile" style="float:right;margin-top:-6px">.txt 불러오기</button></label><textarea id="aB" placeholder="레온: *계약서를 내민다.* 이름을 쓰는 순간부터, 그대는 내 약혼자다.\n서준: 조건이 하나 더 있어요."></textarea><div class="hint" id="aCnt"></div></div>
    <div class="boxfoot"><button class="btn" data-x>취소</button><button class="btn k" id="aOk">저장</button></div>`,box=>{
     const sync=()=>{$("#newSer").hidden=$("#aSer").value!=="__new"};sync();$("#aSer").onchange=sync;bindCols(box,()=>col,c=>col=c);
     $("#aB").oninput=()=>{const ps=paras($("#aB").value);const ws=[...new Set(ps.map(p=>p.w).filter(Boolean))];$("#aCnt").textContent=ps.length?`${ps.length}문단 · 말한 사람: ${ws.slice(0,5).join(", ")||"없음(전부 지문)"}`:"";if($("#aSer").value==="__new"&&!$("#aMe").value&&ws.length)$("#aMe").placeholder="예: "+ws.join(" / ")};
@@ -345,7 +345,7 @@ function serDlg(s){const isNew=!s;s=s||{t:"",pair:"",me:"",col:COLS[st.series.le
 async function epDlg(id){const e=st.eps[id];if(!e)return;const body=await bodyGet(id);
   dlg(`<h3>이 화 고치기</h3><div class="f2"><div class="f"><label>화 제목</label><input id="eT" value="${E(e.t)}"></div><div class="f"><label>시리즈</label><select id="eS">${st.series.map(s=>`<option value="${s.id}" ${s.id===e.sid?"selected":""}>${E(s.t)}</option>`).join("")}</select></div></div>
    <div class="f"><label>본문 <span style="font-weight:400">· 줄을 지우거나 넣으면 밑줄 위치가 어긋날 수 있어요</span></label><textarea id="eB">${E(body)}</textarea></div>
-   <div class="row" style="margin-bottom:4px"><button class="btn" id="eAll">✂️ 이 화 전체를 발췌기로</button><button class="btn" id="eDown">⬇ .txt 저장</button></div>
+   <div class="row" style="margin-bottom:4px"><button class="btn" id="eAll">이 화 전체를 발췌기로</button><button class="btn" id="eDown">.txt 저장</button></div>
    <div class="boxfoot"><button class="btn dan l" id="eDel">이 화 지우기</button><button class="btn" data-x>취소</button><button class="btn k" id="eOk">저장</button></div>`,()=>{
     $("#eOk").onclick=async()=>{const nb=$("#eB").value;e.t=$("#eT").value.trim()||e.t;const ns=$("#eS").value;if(ns!==e.sid){const o=ser(e.sid),n=ser(ns);if(o)o.eps=o.eps.filter(x=>x!==id);if(n)n.eps.push(id);e.sid=ns;st.open=ns}
       if(nb!==body){await bodySet(id,nb);e.len=nb.length;P=paras(nb)}saveNow();closeDlg();drawLib();drawRead();toast("저장했어요")};
@@ -371,7 +371,7 @@ $("#bkIn").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)
   const ids=new Set(st.series.map(s=>s.id));for(const s of o.st.series){if(ids.has(s.id))continue;st.series.push(s)}Object.assign(st.eps,o.st.eps);Object.assign(st.hl,o.st.hl||{});Object.assign(st.bm,o.st.bm||{});
   for(const [id,t] of Object.entries(o.bodies||{}))await bodySet(id,t);saveNow();drawLib();toast("백업을 불러왔어요")}catch(_){toast("스크랩 로그 백업 파일이 아니에요")}};
 function moreDlg(){dlg(`<h3>보관함 관리</h3><p class="d">로그는 <b>이 기기의 브라우저</b>에 저장돼요. 다른 기기로 옮기거나 브라우저 데이터를 지우기 전에는 백업 파일을 내려받아 두세요.</p>
-  <div class="row"><button class="btn k" id="bOut">⬇ 백업 파일 내려받기</button><button class="btn" id="bIn">⬆ 백업 파일 불러오기</button></div>
+  <div class="row"><button class="btn k" id="bOut">백업 파일 내려받기</button><button class="btn" id="bIn">백업 파일 불러오기</button></div>
   <div class="boxfoot"><button class="btn" data-x>닫기</button></div>`,()=>{$("#bOut").onclick=backup;$("#bIn").onclick=()=>$("#bkIn").click()})}
 
 /* ---------- 예시 ---------- */
@@ -386,7 +386,7 @@ const THEMES=["system","light","dark"],TH_LABEL={system:"시스템",light:"라�
 const TH_ICON={system:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4v16"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg>',light:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',dark:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>'};
 function th(){let u="system";try{u=localStorage.getItem("excerpt-ui")||"system"}catch(e){}$("#themeBtn").innerHTML=TH_ICON[u]||TH_ICON.system;$("#themeBtn").title="화면 모드: "+(TH_LABEL[u]||"시스템")}
 $("#themeBtn").onclick=()=>{let u="system";try{u=localStorage.getItem("excerpt-ui")||"system"}catch(e){}const n=THEMES[(THEMES.indexOf(u)+1)%3];try{localStorage.setItem("excerpt-ui",n)}catch(e){}window.__applyUI();th();toast("화면 모드: "+TH_LABEL[n])};
-function lay(){const mo=isMo();$("#layBtn").textContent=mo?"📱":"💻";$("#layBtn").title=mo?"지금 모바일 화면 · 눌러서 PC 화면으로":"지금 PC 화면 · 눌러서 모바일 화면으로";if(!mo)$("#work").classList.remove("reading");drawRead()}
+function lay(){const mo=isMo();$("#layBtn").innerHTML=mo?'<svg class="sic" viewBox="0 0 24 24" width="1.15em" height="1.15em" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg>':'<svg class="sic" viewBox="0 0 24 24" width="1.15em" height="1.15em" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>';$("#layBtn").title=mo?"지금 모바일 화면 · 눌러서 PC 화면으로":"지금 PC 화면 · 눌러서 모바일 화면으로";if(!mo)$("#work").classList.remove("reading");drawRead()}
 $("#layBtn").onclick=()=>{const mo=isMo();try{localStorage.setItem("excerpt-layout",mo?"pc":"mo")}catch(e){}window.__lay();lay();toast(mo?"PC 화면으로 바꿨어요":"모바일 화면으로 바꿨어요")};
 let lastMo=isMo();addEventListener("resize",()=>{if(isMo()!==lastMo){lastMo=isMo();lay()}});
 $("#addBtn").onclick=()=>addDlg();
@@ -399,7 +399,7 @@ window.SCRAP_COMMON&&SCRAP_COMMON.coachLater("log",[
   {s:"#addBtn",t:"＋ 로그 넣기",d:"채팅 로그를 붙여 넣으면 한 화로 저장되고, 시리즈(책)로 묶여요."},
   {s:"#libTabs",t:"서가 · 북마크 · 밑줄",d:"시리즈는 서가에 책등으로 꽂혀요. 북마크와 그은 밑줄은 따로 모아 봐요."},
   {s:"[data-act=cont]",t:"▶ 이어 보기",d:"마지막으로 읽던 화, 읽던 자리부터 바로 이어서 봐요."},
-  {s:"#rbody",t:"문단 고르기",d:"문단을 톡 누르면 골라져요. 다른 문단을 또 누르면 그 사이까지! 아래 막대에서 형광펜·밑줄·✂️ 발췌기로 보내기를 해요."},
+  {s:"#rbody",t:"문단 고르기",d:"문단을 톡 누르면 골라져요. 다른 문단을 또 누르면 그 사이까지! 아래 막대에서 형광펜·밑줄·발췌기로 보내기를 해요."},
   {s:"[data-act=view]",t:"Aa 보기 설정",d:"말풍선·대본·세로줄 모양, 글꼴, 글자 크기, 줄 간격을 바꿔요."},
   {s:"#moreBtn",t:"백업",d:"로그는 이 기기에 저장돼요. 가끔 백업 파일을 내려받아 두세요."}],1200);
 window.__log={st,openEp,paras};
