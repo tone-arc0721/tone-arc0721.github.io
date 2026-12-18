@@ -542,7 +542,7 @@ html.studio #decoSeg{display:none}
 html:not(.studio) #decoNow{display:none!important}
 .seg.segwrap{flex-wrap:wrap}.seg.segwrap button{flex:1 0 22%}
 #sheet .inner{--dkp:0}
-#sheet[class*="dk-"] .inner{background:var(--dc1);padding:var(--dkT,0) var(--dkR,0) var(--dkB,0) var(--dkL,0);margin-bottom:var(--dkMB,0)}
+#sheet[class*="dk-"] .inner{background:var(--dc1);padding:calc(var(--dkT,0px) * var(--dkK,1)) calc(var(--dkR,0px) * var(--dkK,1)) calc(var(--dkB,0px) * var(--dkK,1)) calc(var(--dkL,0px) * var(--dkK,1));margin-bottom:var(--dkMB,0)}
 #sheet.dk-nopanel .inner{background:transparent}
 #sheet.dk-top .deco{z-index:6}#sheet[class*="dk-"]:not(.dk-top) .deco{z-index:3}#sheet.dk-html:not(.dk-top) .deco{z-index:1}
 #sheet.dk-terminal .inner{border-radius:calc(var(--dku) * .55);font-family:'Space Mono','Galmuri11',monospace}
@@ -1157,7 +1157,9 @@ html.dockb.L-pc .stkbar,html.dockb.L-pc .hlpop{bottom:12px!important}
         <div id="valignWrap"><label class="f">발췌 글 세로 위치 <span style="font-weight:400;color:var(--faint)">· 글이 짧아 위로 쏠릴 때 가운데로</span></label>
           <div class="seg" id="valignSeg"><button data-v="flex-start">위</button><button data-v="center">가운데</button><button data-v="flex-end">아래</button></div></div>
         <label class="f">여백</label>
-        <div class="rng"><input type="range" id="pad" min="8" max="96" step="2"><b id="padV"></b></div>
+        <div class="rng"><input type="range" id="pad" min="0" max="96" step="2"><b id="padV"></b></div>
+        <div id="dkInWrap"><label class="f">프레임 안 여백 <span class="hint">글씨와 꾸밈 판 사이</span></label>
+        <div class="rng"><input type="range" id="dkIn" min="30" max="160" step="5"><b id="dkInV"></b></div></div>
         <label class="f">테두리 선</label>
         <div class="seg" id="frameSeg"><button data-v="none">없음</button><button data-v="line">선</button><button data-v="double">이중선</button><button data-v="corner">모서리 문자</button><button data-v="emoji">사방 이모티콘</button></div>
         <div class="line" style="margin-top:8px"><span>색</span><input type="color" id="frameColor"><span style="margin-left:6px">장식 문자</span><input type="text" id="cornerChar" maxlength="8" style="width:72px;text-align:center;padding:6px"></div>
@@ -1313,7 +1315,7 @@ const FONTS=FONT_GROUPS.flatMap(([g,l])=>l.map(([v,n])=>[v,n,g]));
 function FONTS_CUSTOM(){const c=FONTS.filter(x=>x[2]==='내 폰트');return c.length?`<optgroup label="내 폰트">${c.map(([v,n])=>`<option value="${v}">${n}</option>`).join('')}</optgroup>`:''}
 function fontFallback(v){const f=FONTS.find(x=>x[0]===v);const g=f?f[2]:'';return /명조|세리프|타자기/.test(g)?'Noto Serif KR':'Noto Sans KR'}
 const STYLE_KEYS=['theme','font','fs','lh','ls','w','pad','fw','sx','wrap','pgap','indent','indentDlg','ratio','valign','names','rule','star','keepStar','bgType','bgColor','bgFit','bgBase','bgFade','g1','g2','gType','gAngle','pat','patColor','patSize','patA','ovColor','ovA','ink','inkColor','frame','frameColor','cornerChar','phPos','phW','phR','phRatio','phZoom','phHr','phGap','creditAlign','creditLabel','creditPos','creditSize','creditPx','panel','panelColor','panelA','dim','dimA','freeH','fitText','deco','decoC1','decoC2','dkf','dkHtml','dkSafe','dkHtmlTop','dlg','dlgColor','dlgChar','dlgMarks','parOn','fgnOn','parColor','fgnColor','trColor','trSize','autoTr','ebSize','talign','tlCard','tlNode','tlTime','tlLine','showDate','showTime','showMe','timeStep','timeFmt','unread','chatStyle','prof','charAccent','hlLast','tcLast','hlSoft','hlPins','tcPins'];
-const DEF={raw:'',split:'blank',me:'나',ai:'캐릭터',blocks:[],mode:'text',
+const DEF={dkIn:100,raw:'',split:'blank',me:'나',ai:'캐릭터',blocks:[],mode:'text',
   theme:'paper',font:'Pretendard',fs:16,lh:1.75,ls:0,w:800,pad:48,ratio:'4/5',valign:'center',
   title:'',subtitle:'',creditL:'',creditR:'',names:true,rule:true,star:true,keepStar:false,
   bgType:'theme',bgColor:'#fafafa',g1:'#eef1f6',g2:'#ffffff',gType:'linear',gAngle:160,pat:'dot',patColor:'#c8c8d0',patSize:22,patA:45,bgImg:'',ovColor:'#ffffff',ovA:60,bgFit:'cover',bgBase:'#ffffff',bgFade:false,
@@ -1676,7 +1678,7 @@ const setters=[seg('#wholeSeg','whole',onWholeChange),
   seg('#bgSeg','bgType',applyStyle),seg('#bgFitSeg','bgFit',applyStyle),col('#bgBase','bgBase'),tog('#tBgFade','bgFade'),col('#bgColor','bgColor'),col('#g1','g1'),col('#g2','g2'),seg('#gTypeSeg','gType',applyStyle),rng('#gAngle','gAngle',v=>v+'°'),
   seg('#patSeg','pat',applyStyle),col('#patColor','patColor'),rng('#patSize','patSize',v=>v+'px'),rng('#patA','patA',v=>v+'%'),col('#ovColor','ovColor'),rng('#ovA','ovA',v=>v+'%'),
   seg('#inkSeg','ink',applyStyle),col('#inkColor','inkColor',()=>{S.ink='custom';applyStyle()}),
-  seg('#ratioSeg','ratio',()=>{if(S.ratio==='xh'){if(S.w!==750){S.w=750;onWidth()}S.exp=Object.assign(expOpt(),{scale:2,px:0});if(S.creditAlign==='between')S.creditAlign='right';toast('X 헤더: 750px 카드를 2배로 저장하면 1500×500이에요');save()}applyStyle()}),seg('#valignSeg','valign',applyStyle),seg('#wSeg','w',onWidth),tog('#tScaleW','scaleW'),rng('#pad','pad',v=>v+'px'),
+  seg('#ratioSeg','ratio',()=>{if(S.ratio==='xh'){if(S.w!==750){S.w=750;onWidth()}S.exp=Object.assign(expOpt(),{scale:2,px:0});if(S.creditAlign==='between')S.creditAlign='right';toast('X 헤더: 750px 카드를 2배로 저장하면 1500×500이에요');save()}applyStyle()}),seg('#valignSeg','valign',applyStyle),seg('#wSeg','w',onWidth),tog('#tScaleW','scaleW'),rng('#pad','pad',v=>v+'px'),rng('#dkIn','dkIn',v=>v+'%'),
   seg('#frameSeg','frame',applyStyle),col('#frameColor','frameColor'),txt('#cornerChar','cornerChar'),
   rng('#fs','fs',v=>v+'px',()=>{S.fsRef=S.fs*800/S.w;save();applyStyle()}),rng('#lh','lh',v=>(+v).toFixed(2)),rng('#fw','fw',v=>v),rng('#sx','sx',v=>v+'%'),seg('#wrapSeg','wrap',applyStyle),rng('#pgap','pgap',v=>(+v).toFixed(1)+'em'),rng('#indent','indent',v=>(+v)?(+v).toFixed(1)+'자':'없음'),tog('#tIndentDlg','indentDlg'),rng('#ls','ls',v=>(v>0?'+':'')+(+v).toFixed(2)+'em'),
   txt('#title','title'),txt('#subtitle','subtitle'),txt('#creditL','creditL'),txt('#creditR','creditR'),
@@ -1690,7 +1692,7 @@ $('#bgClear').onclick=()=>{S.bgImg='';save();applyStyle()};
 let prevPos=S.phPos;const isSide=p=>p==='left'||p==='right';
 function onPhPos(){if(isSide(S.phPos)&&!isSide(prevPos)){if(S.phW>60)S.phW=42;if(S.w<600)setWide()}if(!isSide(S.phPos)&&isSide(prevPos)&&S.phW<60)S.phW=100;prevPos=S.phPos;save();applyStyle()}
 let prevW=S.w;
-const fsAt=w=>Math.max(6,Math.min(44,Math.round(S.fsRef*w/800*2)/2)),padAt=w=>Math.max(8,Math.min(96,Math.round(S.padRef*w/800/2)*2));
+const fsAt=w=>Math.max(6,Math.min(44,Math.round(S.fsRef*w/800*2)/2)),padAt=w=>Math.max(0,Math.min(96,Math.round(S.padRef*w/800/2)*2));
 if(!S.fsRef){if(S.fs===16&&S.w!==800&&S.scaleW!==false){S.fsRef=16;S.padRef=48;S.fs=fsAt(S.w);S.pad=padAt(S.w)}else{S.fsRef=S.fs*800/S.w;S.padRef=S.pad*800/S.w}save()}
 function onWidth(){const k=S.w/prevW,prevW0=prevW;prevW=S.w;
   if(S.scaleW&&k!==1){if(!S.fsRef)S.fsRef=S.fs*800/prevW0;if(!S.padRef)S.padRef=S.pad*800/prevW0;
@@ -2184,12 +2186,12 @@ const DK_FIELDS={receipt:[['store','가게 이름','SCRAP STORE'],['date','날�
   flrank:[['rank','랭킹','07'],['season','시즌','TOP 100 · SEASON 2026']],
   flcam:[['code','바디캠 글','BODYCAM · RZ-093']],
   tasite:[['co','아래 글','TAEAN E&C']],
-  ilapprove:[['co','회사','ILWON HOLDINGS'],['seal','도장 글자','決']],
+  ilapprove:[['co','회사','ILWON HOLDINGS']],
   ilcargo:[['co','아래 글','ILWON TRADE']],
   ilcctv:[['cam','카메라 글','CAM 04']],
   ilair:[['co','회사','ILWON AIR']],
   illoan:[['co','회사','ILWON FINANCE']],
-  ilcase:[['stamp','도장 글자','기밀']],
+  ilcase:[],
   ilneon:[['sign','간판 글자','九龍']],
   weekend:[['no','번호','02'],['title','제목','1 Weekend · 2 Races'],['day','강조 요일','SUN']],
   pitboard:[['pos','순위','P1'],['gap','차이','+0.8'],['lap','남은 랩','L5'],['name','라이더','']],
@@ -2247,8 +2249,8 @@ function updDeco(){if(S.deco==='html')S.deco='none';S.dim=false;S.keepStar=false
   const P0p=PX?PX.map(u):null;
   const P={phone:['calc(var(--dku) * 4.2)','calc(var(--dku) * 1.1)','calc(var(--dku) * 1.6)','calc(var(--dku) * 1.1)'],browser:['calc(var(--dku) * 3.4)','calc(var(--dku) * 1.4)','calc(var(--dku) * 1.4)','calc(var(--dku) * 1.4)'],vn:['calc(var(--dku) * 2)','calc(var(--dku) * 1.4)','calc(var(--dku) * 2)','calc(var(--dku) * 1.4)'],rpg:['calc(var(--dku) * 2.8)','calc(var(--dku) * 1.4)','calc(var(--dku) * 1.8)','calc(var(--dku) * 1.4)'],polaroid:['calc(var(--dku) * 1)','calc(var(--dku) * 1)','calc(var(--dku) * 3.8)','calc(var(--dku) * 1)'],film:['calc(var(--dku) * 1.2)','calc(var(--dku) * 1.2)','calc(var(--dku) * 1.2)','calc(var(--dku) * 1.2)'],ticket:['calc(var(--dku) * 2.4)','calc(var(--dku) * 5.2)','calc(var(--dku) * 1.4)','calc(var(--dku) * 1.4)'],msgwin:['calc(var(--dku) * 3.2)','calc(var(--dku) * 1.2)','calc(var(--dku) * 1.2)','calc(var(--dku) * 1.2)'],music:['calc(var(--dku) * 5.2)','calc(var(--dku) * 1.3)','calc(var(--dku) * 6.2)','calc(var(--dku) * 1.3)']}[d];
   const PP=P||P0p;let hs=null;if(d==='html'){const sf=S.dkSafe||{};hs=[(+sf.t||0)+'px',(+sf.x||0)+'px',(+sf.b||0)+'px',(+sf.x||0)+'px']}
-  ['T','R','B','L'].forEach((k,i)=>sheet.style.setProperty('--dk'+k,hs?hs[i]:PP?PP[i]:'0'));sheet.style.setProperty('--dkMB',d==='monitor'?u(3.4):'0');sheet.classList.toggle('dk-nopanel',DK_NOPANEL.includes(d));sheet.classList.toggle('dk-top',d==='html'&&!!S.dkHtmlTop);sheet.style.setProperty('--dku',(S.w/36).toFixed(2)+'px');
-  if(DK_FRAMES.includes(d)&&!['receipt','diary','letter','html'].includes(d)&&S.pad<34){S.pad=34;sheet.style.setProperty('--pad','34px')}
+  ['T','R','B','L'].forEach((k,i)=>sheet.style.setProperty('--dk'+k,hs?hs[i]:PP?PP[i]:'0px'));sheet.style.setProperty('--dkK',((+S.dkIn||100)/100).toFixed(2));{const w=document.getElementById('dkInWrap');if(w)w.style.display=d==='none'?'none':''}sheet.style.setProperty('--dkMB',d==='monitor'?u(3.4):'0');sheet.classList.toggle('dk-nopanel',DK_NOPANEL.includes(d));sheet.classList.toggle('dk-top',d==='html'&&!!S.dkHtmlTop);sheet.style.setProperty('--dku',(S.w/36).toFixed(2)+'px');
+  
   const box=sheet.querySelector('.deco'),foot=sheet.querySelector('.decofoot');
   const P0='var(--pad)',ink='var(--ink)',E=v=>esc(String(v));const nm=E(dkName(d));
   const at=(st,html)=>`<div class="dkx" style="font-size:var(--dku);${st.replace(/var\(--fs\)/g,'var(--dku)')}">${html||''}</div>`;
@@ -2298,12 +2300,12 @@ function updDeco(){if(S.deco==='html')S.deco='none';S.dim=false;S.keepStar=false
   else if(d==='flcam'){const cn=(st)=>at(`${st};width:1.8em;height:1.8em;border:0 solid ${c2};opacity:.55`);h=cn(`top:calc(${P0} + .9em);left:calc(${P0} + .9em);border-top-width:.12em;border-left-width:.12em`)+cn(`top:calc(${P0} + .9em);right:calc(${P0} + .9em);border-top-width:.12em;border-right-width:.12em`)+cn(`bottom:calc(${P0} + .9em);left:calc(${P0} + .9em);border-bottom-width:.12em;border-left-width:.12em`)+cn(`bottom:calc(${P0} + .9em);right:calc(${P0} + .9em);border-bottom-width:.12em;border-right-width:.12em`)+at(`top:calc(${P0} + 1.5em);left:calc(${P0} + 3.2em);display:flex;align-items:center;gap:.5em;font-family:'Space Mono',monospace;font-size:.55em;letter-spacing:.2em;color:${c2};opacity:.8`,`<i style="width:.75em;height:.75em;border-radius:50%;background:#ff3b30;display:block"></i>${E(dkv(d,'code'))}`)}
   else if(d==='tafloor'){h=at(`top:${P0};left:${P0};right:${P0};height:3.4em;background:${c2};border-radius:calc(var(--dku) * .4) calc(var(--dku) * .4) 0 0;display:flex;align-items:center;padding:0 2.2em;box-sizing:border-box`,`<b style="font-size:.7em;letter-spacing:.4em;color:#f2f1ee">${E(dkv(d,'co'))}</b><i style="margin-left:auto;width:.45em;height:.45em;border-radius:50%;background:#d9962b;display:block"></i>`)}
   else if(d==='tasite'){const amb='#e0a526';h=at(`top:${P0};left:${P0};right:${P0};height:.6em;background:repeating-linear-gradient(135deg,${amb} 0 .7em,${c2} .7em 1.4em);border-radius:calc(var(--dku) * .4) calc(var(--dku) * .4) 0 0`)+at(`bottom:calc(${P0} + 1.3em);left:0;right:0;text-align:center;font-size:.5em;letter-spacing:.4em;color:${c2};opacity:.45`,E(dkv(d,'co')))}
-  else if(d==='ilapprove'){const red='#b3261e';h=at(`top:calc(${P0} + 1.6em);left:calc(${P0} + 2.2em);right:calc(${P0} + 2.2em);padding-bottom:.6em;box-shadow:0 .1em 0 ${c2},0 .28em 0 ${c1},0 .34em 0 ${c2};display:flex;align-items:center;gap:.6em;color:${c2}`,`<b style="width:1.5em;height:1.5em;background:${c2};color:${c1};display:grid;place-items:center;font-family:'Noto Serif KR',serif;font-size:.8em">一</b><b style="font-size:.62em;letter-spacing:.36em">${E(dkv(d,'co'))}</b>`)+at(`bottom:calc(${P0} + 1.4em);right:calc(${P0} + 1.8em);width:2.2em;height:2.2em;border-radius:50%;border:.13em solid ${red};color:${red};display:grid;place-items:center;font-family:'Noto Serif KR',serif;font-size:.8em;transform:rotate(-8deg);opacity:.75;box-sizing:border-box`,E(dkv(d,'seal')))}
+  else if(d==='ilapprove'){const red='#b3261e';h=at(`top:calc(${P0} + 1.6em);left:calc(${P0} + 2.2em);right:calc(${P0} + 2.2em);padding-bottom:.6em;box-shadow:0 .1em 0 ${c2},0 .28em 0 ${c1},0 .34em 0 ${c2};display:flex;align-items:center;gap:.6em;color:${c2}`,`<b style="width:1.5em;height:1.5em;background:${c2};color:${c1};display:grid;place-items:center;font-family:'Noto Serif KR',serif;font-size:.8em">一</b><b style="font-size:.62em;letter-spacing:.36em">${E(dkv(d,'co'))}</b>`)}
   else if(d==='ilcargo'){h=at(`top:calc(${P0} + 1.4em);left:calc(${P0} + 1.9em);right:calc(${P0} + 1.9em);height:.35em;background:repeating-linear-gradient(135deg,${c2} 0 .3em,transparent .3em .6em);opacity:.55`)+at(`bottom:calc(${P0} + 1.3em);left:calc(${P0} + 1.9em);font-family:'Space Mono',monospace;font-size:.55em;letter-spacing:.3em;color:${c2};opacity:.55`,E(dkv(d,'co')))}
   else if(d==='ilcctv'){const cn=(st)=>at(`${st};width:1.8em;height:1.8em;border:0 solid ${c2};opacity:.6`);h=cn(`top:calc(${P0} + .9em);left:calc(${P0} + .9em);border-top-width:.12em;border-left-width:.12em`)+cn(`top:calc(${P0} + .9em);right:calc(${P0} + .9em);border-top-width:.12em;border-right-width:.12em`)+cn(`bottom:calc(${P0} + .9em);left:calc(${P0} + .9em);border-bottom-width:.12em;border-left-width:.12em`)+cn(`bottom:calc(${P0} + .9em);right:calc(${P0} + .9em);border-bottom-width:.12em;border-right-width:.12em`)+at(`top:calc(${P0} + 1.5em);left:calc(${P0} + 3.2em);display:flex;align-items:center;gap:.5em;font-family:'Space Mono',monospace;font-size:.55em;letter-spacing:.2em;color:${c2};opacity:.8`,`<i style="width:.75em;height:.75em;border-radius:50%;background:#ff3b30;display:block"></i>${E(dkv(d,'cam'))}`)}
   else if(d==='ilair'){const gold='#b08d57';h=at(`top:${P0};left:${P0};right:${P0};height:3em;background:${c2};border-radius:calc(var(--dku) * 1) calc(var(--dku) * 1) 0 0;display:flex;align-items:center;gap:.6em;padding:0 1.8em;box-sizing:border-box`,`<i style="width:1.1em;height:1.1em;border-radius:50%;border:.13em solid ${gold};display:block;box-sizing:border-box;background:linear-gradient(${gold},${gold}) center/100% .13em no-repeat"></i><b style="letter-spacing:.34em;font-size:.65em;color:#fff">${E(dkv(d,'co'))}</b>`)}
-  else if(d==='illoan'){const red='#b3261e';h=at(`bottom:calc(${P0} + 1.8em);right:calc(${P0} + 2.2em);width:2.4em;height:2.4em;border-radius:50%;border:.14em solid ${red};color:${red};display:grid;place-items:center;font-family:'Noto Serif KR',serif;font-weight:900;font-size:.8em;transform:rotate(-12deg);opacity:.7;box-sizing:border-box`,'印')}
-  else if(d==='ilcase'){const red='#b3261e';h=at(`top:calc(${P0} - .9em);left:calc(${P0} + 2.6em);width:1.2em;height:3em;border:.2em solid #8d8f94;border-radius:.7em;box-sizing:border-box;border-bottom-color:transparent`)+at(`top:calc(${P0} + 1.4em);right:calc(${P0} + 1.8em);border:.13em solid ${red};color:${red};padding:.2em .6em;font-size:.65em;font-weight:900;letter-spacing:.3em;transform:rotate(6deg);opacity:.7`,E(dkv(d,'stamp')))}
+  else if(d==='illoan'){h='';}
+  else if(d==='ilcase'){const red='#b3261e';h=at(`top:calc(${P0} - .9em);left:calc(${P0} + 2.6em);width:1.2em;height:3em;border:.2em solid #8d8f94;border-radius:.7em;box-sizing:border-box;border-bottom-color:transparent`)}
   else if(d==='ilneon'){h=at(`top:calc(${P0} + .8em);left:calc(${P0} + .8em);right:calc(${P0} + .8em);bottom:calc(${P0} + .8em);border:.12em solid ${c2};border-radius:.5em;box-shadow:0 0 .5em ${c2},inset 0 0 .5em ${c2};opacity:.55`)+at(`top:calc(${P0} + 1.6em);right:calc(${P0} + 1.9em);font-family:'Noto Serif KR',serif;font-size:.85em;letter-spacing:.2em;color:${isDk?'#fff':c2};text-shadow:0 0 .25em ${c2}${isDk?'':'55'},0 0 .7em ${c2}${isDk?'':'33'}`,E(dkv(d,'sign')))}
   else if(d==='weekend'){const red='#d10f1b',days=['THU','FRI','SAT','SUN'],on=String(dkv(d,'day')).toUpperCase();
     h=at(`top:calc(${P0} + 1.6em);left:calc(${P0} + 1.8em);right:calc(${P0} + 1.8em);border-bottom:.2em solid ${c2};padding-bottom:.45em;display:flex;align-items:baseline;gap:.7em`,`<b style="color:${red};font-size:.95em;font-weight:800">${E(dkv(d,'no'))}</b><b style="font-size:1.9em;font-weight:800;letter-spacing:-.03em;color:${onC(c1)};line-height:1.05;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${E(dkv(d,'title'))}</b>`)
