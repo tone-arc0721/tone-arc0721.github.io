@@ -2,7 +2,7 @@
    - 같은 사이트 파일: 인터넷이 되면 항상 새로 받아 오고(강력 새로고침 필요 없음), 끊기면 저장해 둔 것으로 열어요.
    - 글꼴·도구(CDN): 한 번 받으면 저장해 두고 써요.
    - Firebase 같은 데이터 요청은 건드리지 않아요. */
-const V = "scrap-v1";
+const V = "scrap-v2-soft-saas";
 const CORE = ["./","index.html","excerpt.html","log/","persona/","html/","widget/","archive/","profile/",
   "kit/common-kit.js","kit/style-kit.js","kit/archive-kit.js","manifest.webmanifest","icon.svg","icon-192.png","favicon-32.png"];
 const CDN = /^https:\/\/(fonts\.googleapis\.com|fonts\.gstatic\.com|cdnjs\.cloudflare\.com|cdn\.jsdelivr\.net|www\.gstatic\.com\/firebasejs)\//;

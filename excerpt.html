@@ -3,7 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" id="vp" content="width=device-width, initial-scale=1">
-<script>(function(){var p=null;try{p=localStorage.getItem('excerpt-layout')}catch(e){}var auto=(window.innerWidth||screen.width)<960?'mo':'pc';var m=p||auto;if(/[?&]panel=1/.test(location.search)){window.__panel=1;m='mo'}document.documentElement.className='L-'+m;var u='system';try{u=localStorage.getItem('excerpt-ui')||'system'}catch(e){}var dk=u==='dark'||(u==='system'&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches);if(dk)document.documentElement.classList.add('ui-dark');if(m==='pc'&&(screen.width<1000))document.getElementById('vp').setAttribute('content','width=1200');window.__layoutPref=p;window.__layoutAuto=auto})();</script>
+<script>(function(){var p=null;try{p=localStorage.getItem('excerpt-layout')}catch(e){}var auto=(window.innerWidth||screen.width)<960?'mo':'pc';var m=p||auto;if(/[?&]panel=1/.test(location.search)){window.__panel=1;m='mo'}document.documentElement.className='L-'+m;if(m==='pc'&&(screen.width<1000))document.getElementById('vp').setAttribute('content','width=1200');window.__layoutPref=p;window.__layoutAuto=auto})();</script>
+<script>/* 화면 모드: 라이트·다크·시스템을 scrap-ui 하나로 공유해요 (예전 excerpt-ui 값은 이관) */
+(function(){var d=document.documentElement;d.classList.add("sc-saas");
+function pref(){var u=null;try{u=localStorage.getItem("scrap-ui")||localStorage.getItem("excerpt-ui")}catch(e){}return u==="light"||u==="dark"||u==="system"?u:"system"}
+function ap(){var u=pref();try{localStorage.setItem("scrap-ui",u);localStorage.setItem("excerpt-ui",u)}catch(e){}var dk=u==="dark"||(u==="system"&&!!(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches));d.classList.toggle("ui-dark",dk);d.setAttribute("data-ui-mode",u);d.style.colorScheme=dk?"dark":"light";var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content",dk?"#0E1420":"#EEF2F7")}
+window.__applyUI=ap;window.__uiPref=pref;ap();
+try{matchMedia("(prefers-color-scheme: dark)").addEventListener("change",ap)}catch(e){}
+addEventListener("storage",function(e){if(e.key==="scrap-ui"||e.key==="excerpt-ui")ap()});})();</script>
+<style id="sc-saas-critical">
+html.sc-saas{--page:#EEF2F7;--page2:#E6ECF5;--card:#FFFFFF;--paper:#FFFFFF;--surface:#FFFFFF;--bg:#EEF2F7;--ink:#172033;--sub:#526176;--muted:#526176;--faint:#5F718C;--line:#DCE4EF;--line2:#C4D0E0;--rule:#C4D0E0;--dash:#DCE4EF;--soft:#E7EDF6;--acc:#4F46E5;--accent:#4F46E5;--on-accent:#FFFFFF;--accs:#E7E8FF;--code:#F7F9FC;color-scheme:light}
+html.sc-saas.ui-dark{--page:#0E1420;--page2:#111A2A;--card:#182338;--paper:#141F33;--surface:#182338;--bg:#0E1420;--ink:#EDF2FA;--sub:#A9B7CC;--muted:#A9B7CC;--faint:#8FA1BA;--line:#263650;--line2:#354A6B;--rule:#354A6B;--dash:#263650;--soft:#1E2B42;--acc:#7C83FF;--accent:#7C83FF;--on-accent:#FFFFFF;--accs:#272D57;--code:#111A2A;color-scheme:dark}
+html.sc-saas body{background-color:var(--page);color:var(--ink);font-family:'Pretendard','Noto Sans KR',system-ui,sans-serif}
+</style>
 <title>스크랩 · AI 채팅 발췌</title>
 <script>try{localStorage.setItem("scrap-last","excerpt")}catch(e){}</script>
 <link rel="icon" type="image/svg+xml" href="icon.svg">
@@ -12,7 +24,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="스크랩">
 <meta name="application-name" content="스크랩">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#EEF2F7">
 <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet">
 <link href="https://cdn.jsdelivr.net/npm/galmuri@2.39.6/dist/galmuri.css" rel="stylesheet">
 <link href="https://cdn.jsdelivr.net/gh/sun-typeface/SUIT@2/fonts/static/woff2/SUIT.css" rel="stylesheet">
@@ -3189,10 +3201,10 @@ $$('.ch-opt').forEach(b=>{if(b.dataset.lay===window.__layoutAuto){b.classList.ad
 /* /버튼: 누르면 PC ↔ 모바일로 바로 전환 (페르소나 화면과 같은 설정을 공유) */
 $('#layoutBtn').onclick=()=>{const next=document.documentElement.classList.contains('L-mo')?'pc':'mo';setLayout(next,true);window.__layoutPref=next;toast(next==='pc'?'PC 화면으로 바꿨어요':'모바일 화면으로 바꿨어요')};
 $('#chClose').onclick=()=>{if(!window.__layoutPref){setLayout(window.__layoutAuto,true);window.__layoutPref=window.__layoutAuto}else $('#chooser').classList.remove('on')};
-function uiPref(){try{return localStorage.getItem('excerpt-ui')||'system'}catch(e){return'system'}}
+function uiPref(){try{return localStorage.getItem('scrap-ui')||'system'}catch(e){return'system'}}
 function applyUI(){const u=uiPref();const mq=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)');const dk=u==='dark'||(u==='system'&&mq&&mq.matches);
   document.documentElement.classList.toggle('ui-dark',!!dk);$$('#uiSeg button').forEach(b=>b.classList.toggle('on',b.dataset.ui===u))}
-$('#uiSeg').onclick=e=>{const b=e.target.closest('[data-ui]');if(!b)return;try{localStorage.setItem('excerpt-ui',b.dataset.ui)}catch(_){}applyUI()};
+$('#uiSeg').onclick=e=>{const b=e.target.closest('[data-ui]');if(!b)return;try{localStorage.setItem('scrap-ui',b.dataset.ui)}catch(_){}applyUI()};
 if(window.matchMedia){const mq=matchMedia('(prefers-color-scheme: dark)');(mq.addEventListener?mq.addEventListener('change',applyUI):mq.addListener(applyUI))}
 applyUI();
 /* 화면 색 버튼: 누를 때마다 시스템 → 라이트 → 다크 (첫 화면·페르소나와 같은 설정) */
@@ -3201,7 +3213,7 @@ const UI_ICON={system:'<svg width="17" height="17" viewBox="0 0 24 24" fill="non
   dark:'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>'};
 const UI_NAME={system:'시스템 설정 따라가기',light:'라이트',dark:'다크'};
 function themeBtnSync(){const u=uiPref(),b=$('#themeBtn');b.innerHTML=UI_ICON[u]||UI_ICON.system;b.title='화면 색: '+(UI_NAME[u]||UI_NAME.system)+' (누르면 바뀌어요)';b.setAttribute('aria-label',b.title)}
-$('#themeBtn').onclick=()=>{const order=['system','light','dark'];const next=order[(order.indexOf(uiPref())+1)%3];try{localStorage.setItem('excerpt-ui',next)}catch(_){}applyUI();themeBtnSync();toast('화면 색: '+UI_NAME[next])};
+$('#themeBtn').onclick=()=>{const order=['system','light','dark'];const next=order[(order.indexOf(uiPref())+1)%3];try{localStorage.setItem('scrap-ui',next)}catch(_){}applyUI();themeBtnSync();toast('화면 색: '+UI_NAME[next])};
 themeBtnSync();
 /* 처음 방문해도 선택 창 없이 기기에 맞는 화면으로 바로 시작 (스크랩 첫 화면에서 들어오므로) */
 

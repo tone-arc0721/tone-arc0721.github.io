@@ -5,7 +5,7 @@
 const E=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let C={name:'',en:'',tags:'',title:'',quote:'',story:'',pf:[],gx:{}},L=['PROFILE','STORY'];
 /* 글꼴 */
-const FONT={sans:"'Noto Sans KR',system-ui,sans-serif",serif:"'Nanum Myeongjo','Noto Serif KR',Georgia,'Times New Roman',serif",mono:"ui-monospace,'D2Coding',Menlo,monospace",hand:"'Gaegu','Nanum Pen Script','Noto Sans KR',cursive",round:"'Jua','Noto Sans KR',sans-serif"};
+const FONT={sans:"'Pretendard','Noto Sans KR',system-ui,sans-serif",serif:"'Nanum Myeongjo','Noto Serif KR',Georgia,'Times New Roman',serif",mono:"ui-monospace,'D2Coding',Menlo,monospace",hand:"'Gaegu','Nanum Pen Script','Noto Sans KR',cursive",round:"'Jua','Noto Sans KR',sans-serif"};
 /* 테마: bg 바탕, cd 카드, ink 글자, sub 보조, ac 포인트, ac2 보조 포인트, ln 선, ban 배너, f 제목 글꼴, dk 어두움, dec 장식 문자, r 둥글기 */
 const TH=[
  ['sugar','슈가 리본','뽀용·파스텔','center',{bg:'#fbe7ef',cd:'#fffafc',ink:'#5b3a4a',sub:'#b0899a',ac:'#e68aa8',ac2:'#f6c9d8',ln:'#f1d3de',ban:'linear-gradient(135deg,#f6c9d8,#fde4ec,#e9c4d4)',f:'serif',dec:'♡',r:18}],
@@ -55,11 +55,11 @@ const rows=t=>C.pf.map(([a,b],i)=>`<div style="display:flex;gap:12px;padding:7px
 const banner=(t,h=70)=>`<div style="height:${h}px;border-radius:${Math.max(t.r-4,0)}px;background:${SHEEN},repeating-linear-gradient(135deg,rgba(255,255,255,.07) 0 1px,transparent 1px 9px),${t.ban};box-shadow:inset 0 0 0 1px rgba(255,255,255,.18);position:relative;overflow:hidden"><span style="position:absolute;right:4%;top:50%;transform:translateY(-50%);font-size:${Math.round(h*1.15)}px;line-height:1;color:rgba(255,255,255,.3);font-family:${FONT.serif}">${t.dec}</span><span style="position:absolute;left:14px;bottom:10px;font-size:9.5px;letter-spacing:.32em;color:rgba(255,255,255,.88);font-weight:600">${E((C.en||'').toUpperCase())}</span></div>`;
 /* 구조 6가지 */
 const R={
-center:t=>`<div style="background:${t.bg};padding:18px;font-family:'Noto Sans KR',sans-serif;color:${t.ink};display:flex;flex-direction:column;gap:12px">
+center:t=>`<div style="background:${t.bg};padding:18px;font-family:'Pretendard','Noto Sans KR',system-ui,sans-serif;color:${t.ink};display:flex;flex-direction:column;gap:12px">
  ${box(t,`<div style="text-align:center;color:${t.sub};font-size:11px;letter-spacing:.4em">${t.dec} · ${t.dec} · ${t.dec}</div>${banner(t,56)}<div style="text-align:center;font-family:${FONT[t.f]};margin-top:12px"><div style="font-size:13px;color:${t.sub}">${F('title')}</div><div style="font-size:26px;font-weight:700;margin:4px 0">${F('name')}</div><div style="font-size:10px;letter-spacing:.3em;color:${t.ac}">${E(C.en)}</div><div style="font-style:italic;margin:12px 0 8px;font-size:14px">“${F('quote')}”</div><div>${tags().map(x=>pill(t,x)).join('')}</div></div>`)}
  ${box(t,sec(t,L[0])+rows(t))}
  ${box(t,sec(t,L[1])+`<div style="font-size:12.5px;line-height:1.8">${F('story')}</div>`)}</div>`,
-cards:t=>`<div style="background:${t.bg};padding:16px;font-family:'Noto Sans KR',sans-serif;color:${t.ink};display:grid;grid-template-columns:1fr 1fr;gap:10px">
+cards:t=>`<div style="background:${t.bg};padding:16px;font-family:'Pretendard','Noto Sans KR',system-ui,sans-serif;color:${t.ink};display:grid;grid-template-columns:1fr 1fr;gap:10px">
  ${box(t,`${banner(t,64)}<div style="font-family:${FONT[t.f]};margin-top:12px"><div style="font-size:12px;color:${t.sub}">${F('title')}</div><div style="font-size:24px;font-weight:700">${F('name')}</div><div style="font-size:10px;letter-spacing:.3em;color:${t.ac}">${E(C.en)}</div><div style="margin:10px 0 6px;font-size:13.5px;font-weight:700">“${F('quote')}”</div>${tags().map(x=>pill(t,x)).join('')}</div>`,'grid-column:1/-1')}
  ${box(t,sec(t,L[0])+C.pf.map(([a,b])=>`<div style="font-size:11px;color:${t.ac};font-weight:700;margin-top:6px">${E(a)}</div><div style="font-size:12.5px">${val(t,b)}</div>`).join(''),'padding:13px')}
  ${box(t,sec(t,L[1])+`<div style="font-size:12px;line-height:1.75">${F('story')}</div>`,'padding:13px')}</div>`,
@@ -73,7 +73,7 @@ letter:t=>`<div style="background:${t.bg};padding:18px;font-family:${FONT[t.f]};
   ${rows(t)}
   <div style="text-align:right;margin-top:14px"><div style="font-size:12px;color:${t.sub}">From.</div><div style="font-size:22px;font-weight:700">${F('name')}</div><div style="font-size:10px;letter-spacing:.3em;color:${t.ac}">${E(C.en)}</div></div>
   <div style="margin-top:8px">${tags().map(x=>pill(t,x)).join('')}</div></div></div>`,
-social:t=>`<div style="background:${t.bg};padding:16px;font-family:'Noto Sans KR',sans-serif;color:${t.ink}">
+social:t=>`<div style="background:${t.bg};padding:16px;font-family:'Pretendard','Noto Sans KR',system-ui,sans-serif;color:${t.ink}">
  <div style="background:${t.cd};box-shadow:${SH(t)};border-radius:${t.r}px;overflow:hidden">
   <div style="height:90px;background:${t.ban}"></div>
   <div style="padding:0 16px 16px"><div style="width:74px;height:74px;border-radius:50%;background:${t.ban};border:4px solid ${t.cd};margin-top:-37px;display:grid;place-items:center;color:#fff;font-size:22px">${t.dec}</div>
@@ -92,7 +92,7 @@ file:t=>`<div style="background:${t.bg};padding:16px;font-family:${FONT.mono};co
   <div style="margin-top:12px;font-size:12px">${C.pf.map(([a,b])=>`<div style="display:flex;gap:8px;padding:4px 0;border-bottom:1px dashed ${t.ln}"><span style="width:64px;flex:none;color:${t.sub}">${E(a)}</span><span style="flex:1">${val(t,b)}</span></div>`).join('')}</div>
   <div style="margin-top:12px;font-size:10px;color:${t.sub}">${L[1]}</div><div style="font-size:12px;line-height:1.75">${F('story')} <span style="background:${t.ink};color:${t.ink}">████████</span></div>
   <div style="margin-top:10px;font-size:12px;border-left:3px solid ${t.ac};padding-left:8px">"${F('quote')}"</div></div></div>`,
-phone:t=>`<div style="background:${t.bg};padding:18px;font-family:'Noto Sans KR',sans-serif;color:${t.ink}">
+phone:t=>`<div style="background:${t.bg};padding:18px;font-family:'Pretendard','Noto Sans KR',system-ui,sans-serif;color:${t.ink}">
  <div style="background:${t.cd};border:1px solid ${t.ln};border-radius:32px;padding:12px 12px 14px;max-width:300px;margin:0 auto;box-shadow:0 0 0 1px ${t.ln},0 0 0 5px ${t.dk?'#000':'rgba(0,0,0,.82)'},0 24px 40px -22px rgba(0,0,0,.55)">
   <div style="display:flex;justify-content:space-between;font-size:10px;color:${t.sub};padding:0 8px"><span style="font-weight:600">23:41</span><span style="display:flex;align-items:flex-end;gap:2px;height:8px">${[35,55,78,100].map(h=>`<i style="display:block;width:2.5px;height:${h}%;border-radius:1px;background:${t.sub}"></i>`).join('')}<i style="display:block;width:15px;height:8px;margin-left:4px;border-radius:2.5px;box-shadow:inset 0 0 0 1px ${t.sub};padding:1.5px;box-sizing:border-box"><i style="display:block;width:65%;height:100%;border-radius:1px;background:${t.sub}"></i></i></span></div>
   <div style="display:flex;align-items:center;gap:8px;padding:10px 6px;border-bottom:1px solid ${t.ln}"><div style="width:34px;height:34px;border-radius:50%;background:${t.ban};display:grid;place-items:center;color:#fff;font-size:13px">${t.dec}</div><div><div style="font-weight:700;font-size:14px;font-family:${FONT[t.f]}">${F('name')}</div><div style="font-size:10px;color:${t.ac}">${E(C.en)} · 온라인</div></div></div>
@@ -123,7 +123,7 @@ const gauge=(t,label,v,col,dark)=>`<div style="margin:6px 0"><div style="display
 const head=(t,sz=24)=>`<div style="font-family:${FONT[t.f]}"><div style="font-size:12px;color:${t.sub}">${F('title')}</div><div style="font-size:${sz}px;font-weight:700;line-height:1.15">${F('name')}</div><div style="font-size:10px;letter-spacing:.3em;color:${t.ac}">${E(C.en)}</div></div>`;
 const SGN={'알파':'α','우성 알파':'α','베타':'β','오메가':'Ω','열성 오메가':'Ω'};
 Object.assign(R,{
-g_sentinel:t=>{const g=C.gx.sentinel;const sen=g.type==='센티넬';return `<div style="background:${t.bg};padding:16px;font-family:'Noto Sans KR',sans-serif;color:${t.ink}">
+g_sentinel:t=>{const g=C.gx.sentinel;const sen=g.type==='센티넬';return `<div style="background:${t.bg};padding:16px;font-family:'Pretendard','Noto Sans KR',system-ui,sans-serif;color:${t.ink}">
  <div style="background:${t.cd};box-shadow:${SH(t)};border-radius:${t.r}px;overflow:hidden">
   <div style="background:${t.ban};color:#fff;padding:9px 14px;display:flex;justify-content:space-between;font-size:10.5px;letter-spacing:.15em"><span>${E(g.center)}</span><span>${sen?'SENTINEL':'GUIDE'} REGISTRY</span></div>
   <div style="display:flex;gap:14px;padding:14px">
@@ -132,7 +132,7 @@ g_sentinel:t=>{const g=C.gx.sentinel;const sen=g.type==='센티넬';return `<div
   <div style="padding:0 14px 12px">${gauge(t,sen?'가이딩 안정도':'가이딩 여력',g.guide,t.ac,t.dk)}${sen?gauge(t,'폭주 위험',g.rampage,'#ef4444',t.dk):''}
    <div style="display:flex;align-items:center;gap:10px;margin-top:10px;padding:10px;border-radius:${t.r}px;background:${t.ac2}"><div style="width:52px;height:52px;border-radius:50%;background:conic-gradient(${t.ac} ${g.match*3.6}deg,${t.dk?'rgba(255,255,255,.15)':'#fff'} 0);display:grid;place-items:center"><div style="width:40px;height:40px;border-radius:50%;background:${t.ac2};display:grid;place-items:center;font-size:12px;font-weight:800">${E(g.match)}%</div></div><div style="font-size:12px;line-height:1.6"><b>매칭률</b><br>“${F('quote')}”</div></div>
    <div style="font-size:12px;margin-top:10px;line-height:1.75;color:${t.sub}">${F('story')}</div></div></div></div>`},
-g_omega:t=>{const g=C.gx.omega;const sym=SGN[g.sg]||'·';const notes=g.scent.split(/[·,]/).map(x=>x.trim()).filter(Boolean);return `<div style="background:${t.bg};padding:16px;font-family:'Noto Sans KR',sans-serif;color:${t.ink}">
+g_omega:t=>{const g=C.gx.omega;const sym=SGN[g.sg]||'·';const notes=g.scent.split(/[·,]/).map(x=>x.trim()).filter(Boolean);return `<div style="background:${t.bg};padding:16px;font-family:'Pretendard','Noto Sans KR',system-ui,sans-serif;color:${t.ink}">
  <div style="background:${t.cd};box-shadow:${SH(t)};border-radius:${t.r}px;padding:16px;position:relative;overflow:hidden">
   <div style="position:absolute;right:-14px;top:-28px;font-size:150px;font-family:${FONT.serif};color:${t.ac};opacity:.13;line-height:1">${sym}</div>
   <div style="display:flex;gap:12px;align-items:center"><div style="width:62px;height:62px;flex:none;border-radius:50%;background:${t.ban};display:grid;place-items:center;color:#fff;font-size:30px;font-family:${FONT.serif}">${sym}</div><div>${head(t,22)}</div></div>
@@ -156,14 +156,14 @@ g_regress:t=>{const g=C.gx.regress;const n=Math.max(1,Math.min(12,+g.n||1));retu
   <div style="border-left:2px solid ${t.ac};padding-left:12px;font-size:12.5px;line-height:1.9"><div><b>돌아온 시점</b> ${E(g.point)}</div><div><b>목표</b> ${E(g.goal)}</div><div><b>남은 시나리오</b> ${E(g.left)}개</div><div><b>비밀</b> ${E(g.know)}</div></div>
   <div style="margin-top:12px;font-size:12.5px;line-height:1.8;color:${t.sub}">${F('story')}</div>
   <div style="margin-top:10px;text-align:center;font-style:italic">“${F('quote')}”</div></div></div>`},
-g_beast:t=>{const g=C.gx.beast;return `<div style="background:${t.bg};padding:16px;font-family:'Noto Sans KR',sans-serif;color:${t.ink}">
+g_beast:t=>{const g=C.gx.beast;return `<div style="background:${t.bg};padding:16px;font-family:'Pretendard','Noto Sans KR',system-ui,sans-serif;color:${t.ink}">
  <div style="background:${t.cd};box-shadow:${SH(t)};border-radius:${t.r}px;padding:16px;position:relative">
   <div style="position:absolute;right:12px;top:10px;font-size:40px">${E(g.ears)}</div>
   ${head(t,24)}<div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap"><span style="background:${t.ac};color:#fff;border-radius:999px;padding:2px 10px;font-size:11.5px;font-weight:700">${E(g.species)}</span><span style="border:1px solid ${t.ln};border-radius:999px;padding:2px 10px;font-size:11.5px">${E(g.form)}</span></div>
   ${gauge(t,'본능',g.instinct,t.ac,t.dk)}
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;font-size:12px">${C.pf.slice(0,2).map(([a,b])=>`<div style="background:${t.ac2};border-radius:${Math.max(t.r-6,0)}px;padding:8px"><div style="color:${t.sub};font-size:10.5px">${E(a)}</div>${E(b)}</div>`).join('')}</div>
   <div style="margin-top:10px;font-size:12.5px">☾ ${E(g.trait)}</div><div style="margin-top:8px;font-style:italic;font-size:13px">“${F('quote')}”</div></div></div>`},
-g_idol:t=>{const g=C.gx.idol;return `<div style="background:${t.bg};padding:18px;font-family:'Noto Sans KR',sans-serif;color:${t.ink}">
+g_idol:t=>{const g=C.gx.idol;return `<div style="background:${t.bg};padding:18px;font-family:'Pretendard','Noto Sans KR',system-ui,sans-serif;color:${t.ink}">
  <div style="background:${t.cd};border-radius:${t.r}px;padding:10px;box-shadow:0 10px 26px rgba(0,0,0,.15);max-width:270px;margin:0 auto">
   <div style="height:250px;border-radius:${Math.max(t.r-4,0)}px;background:${t.ban};position:relative;overflow:hidden"><div style="position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.55) 45%,transparent 60%)"></div><div style="position:absolute;left:12px;top:10px;color:#fff;font-weight:900;letter-spacing:.2em;font-size:12px">${E(g.group)}</div><div style="position:absolute;left:12px;bottom:12px;color:#fff"><div style="font-size:26px;font-weight:900;font-family:${FONT[t.f]}">${F('name')}</div><div style="font-size:10px;letter-spacing:.3em">${E(C.en)}</div></div></div>
   <div style="padding:10px 4px 2px;font-size:12px;display:grid;grid-template-columns:62px 1fr;gap:3px 8px"><span style="color:${t.sub}">포지션</span><b>${E(g.pos)}</b><span style="color:${t.sub}">소속사</span><span>${E(g.agency)}</span><span style="color:${t.sub}">팬덤</span><span style="color:${t.ac};font-weight:700">${E(g.fandom)}</span><span style="color:${t.sub}">데뷔</span><span>${E(g.debut)}</span></div>
@@ -223,7 +223,7 @@ g_gossip:t=>{const g=RF();return `<div style="background:${t.bg};padding:14px;fo
   <div style="font-size:11px;color:${t.ac};margin:4px 0 8px">— ${E(g.engage)}, 진실은?</div>
   <div style="display:grid;grid-template-columns:96px 1fr;gap:10px"><div style="height:110px;background:${t.ban};filter:grayscale(.5) sepia(.4);display:grid;place-items:center;font-size:34px">${E(g.crest)}</div><div style="font-size:11.5px;line-height:1.7;text-align:justify">${F('story')} 사교계 평판은 <b>${E(g.rep)}점</b>. 목격담에 따르면 ${E(g.domain)}의 겨울보다 차갑다는 소문이…</div></div>
   <div style="margin-top:8px;border-top:1px solid ${t.ln};padding-top:6px;font-size:10.5px;color:${t.sub}">${C.pf.map(([a,b])=>`${E(a)} ${E(b)}`).join(' · ')}</div></div></div>`},
-g_villain:t=>{const g=RF();return `<div style="background:${t.bg};padding:16px;font-family:'Noto Sans KR',sans-serif;color:${t.ink}">
+g_villain:t=>{const g=RF();return `<div style="background:${t.bg};padding:16px;font-family:'Pretendard','Noto Sans KR',system-ui,sans-serif;color:${t.ink}">
  <div style="background:${t.cd};box-shadow:${SH(t)};border-radius:${t.r}px;padding:14px">
   <div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:10.5px;letter-spacing:.2em;color:${t.ac}">♛ 원작 『${F('title')}』</span><span style="font-size:10px;background:${t.ac};color:#fff;border-radius:999px;padding:1px 8px">빙의 중</span></div>
   <div style="font-family:${FONT.serif};margin-top:8px"><div style="font-size:24px;font-weight:700">${F('name')}</div><div style="font-size:11px;color:${t.sub}">${E(g.family)} ${E(g.title)}가 · ${E(C.en)}</div></div>
@@ -267,15 +267,15 @@ function compose(S,slots){const b=S.base,pur=S.pur,d=S.PD[pur];L=PUR[pur].lab;
   return C}
 const themeObj=id=>{const x=TH.find(t=>t[0]===id)||TH[0];return Object.assign({id:x[0],n:x[1],cat:x[2],st:x[3]},x[4])};
 function render(id,st,S,slots){const t=themeObj(id);compose(fix(S),slots);const s=st&&R[st]?st:t.st;return R[s](t)}
-function fullHtml(id,st,S){const t=themeObj(id);S=fix(S);const body=render(id,st,S);const data={v:1,theme:t.id,struct:st&&R[st]?st:t.st,state:S};
-  return `<!DOCTYPE html>\n<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${E(S.base.name)} · ${E(t.n)}</title><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700&family=Nanum+Myeongjo:wght@400;700&family=Gaegu:wght@400;700&family=Jua&display=swap" rel="stylesheet"><style>body{margin:0;background:${t.bg}}</style></head><body><div style="max-width:420px;margin:0 auto">${body}</div>\n<script type="application/json" id="scrap-data">${JSON.stringify(data).replace(/</g,'\\u003c')}<\/script>\n</body></html>`}
+function fullHtml(id,st,S){const t=themeObj(id);S=fix(S);const body=render(id,st,S);const data={v:1,theme:t.id,struct:st&&R[st]?st:t.st,state:S};const fc=(typeof window!=="undefined"&&window.SCRAP_COMMON&&window.SCRAP_COMMON.font)?window.SCRAP_COMMON.font:null;const fhead=fc?fc.headHtml(fc.current(),false):'<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet">';const fstyle=(fc&&fc.selected())?'<style>body,body *{font-family:'+fc.stack(fc.selected())+'!important}</style>':'';
+  return `<!DOCTYPE html>\n<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${E(S.base.name)} · ${E(t.n)}</title>${fhead}<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700&family=Nanum+Myeongjo:wght@400;700&family=Gaegu:wght@400;700&family=Jua&display=swap" rel="stylesheet">${fstyle}<style>body{margin:0;background:${t.bg}}</style></head><body><div style="max-width:420px;margin:0 auto">${body}</div>\n<script type="application/json" id="scrap-data">${JSON.stringify(data).replace(/</g,'\\u003c')}<\/script>\n</body></html>`}
 function parseData(html){const m=/<script[^>]*id=["']scrap-data["'][^>]*>([\s\S]*?)<\/script>/i.exec(String(html||''));if(!m)return null;try{const d=JSON.parse(m[1]);if(!d||!d.state)return null;d.state=fix(d.state);if(!TH.find(t=>t[0]===d.theme))d.theme=TH[0][0];return d}catch(e){return null}}
 function widgetHtml(id,st,S){return render(id,st,S,true).replace(/<span data-f="[^"]*">([\s\S]*?)<\/span>/g,'$1').replace(/ data-f="[^"]*"/g,'')}
 /* 바로 고치기: 어느 칸을 어디에 저장할지 */
 const QMAP={profile:{quote:['B','quote'],story:['B','story'],title:['B','title']},intro:{quote:['P','oneline'],story:['P','tmi']},status:{quote:['P','inner'],story:['P','scene']},relation:{quote:['P','key'],story:['P','note']},record:{quote:['P','feel'],story:['P','body']}};
 function canEdit(S,f){return f==='name'||!!(QMAP[S.pur]&&QMAP[S.pur][f])}
 function applyEdit(S,f,text){if(f==='name'){S.base.name=text;return true}const m=QMAP[S.pur]&&QMAP[S.pur][f];if(!m)return false;if(m[0]==='B')S.base[m[1]]=text;else S.PD[S.pur][m[1]]=text;return true}
-const FONTN={sans:'고딕(Noto Sans KR)',serif:'명조(Nanum Myeongjo)',mono:'고정폭·타자기',hand:'손글씨(Gaegu)',round:'둥근 글씨(Jua)'};
+const FONTN={sans:'고딕(Pretendard)',serif:'명조(Nanum Myeongjo)',mono:'고정폭·타자기',hand:'손글씨(Gaegu)',round:'둥근 글씨(Jua)'};
 function themePrompt(id){const t=themeObj(id);const sn=(STRU.find(x=>x[0]===t.st)||[0,''])[1];
   return `“${t.n}”(${t.cat}) 느낌으로: ${t.dk?'어두운':'밝은'} 화면, 배경 ${t.bg}, 카드 ${t.cd}, 글자 ${t.ink}, 보조 글자 ${t.sub}, 포인트 ${t.ac}·${t.ac2}, 선 ${t.ln}, 모서리 ${t.r}px, 제목 글꼴 ${FONTN[t.f]||t.f}, 장식 기호 ${t.dec}, 배너는 ${t.ban}. 구성은 ${sn} 형태를 참고하되 내용에 맞게 새로 짜 줘`}
 

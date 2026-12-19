@@ -10,17 +10,28 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="icon" type="image/svg+xml" href="../icon.svg">
-<meta name="theme-color" content="#ffffff">
-<script>(function(){var d=document.documentElement;function ap(){var u="system";try{u=localStorage.getItem("excerpt-ui")||"system"}catch(e){}var dt=d.getAttribute("data-theme");var dk=u==="dark"||(u==="system"&&(dt?dt==="dark":!!(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)));d.classList.toggle("ui-dark",dk)}window.__applyUI=ap;ap();function lay(){var p=null;try{p=localStorage.getItem("excerpt-layout")}catch(e){}var m=p==="pc"||p==="mo"?p:((window.innerWidth||screen.width)<960?"mo":"pc");d.classList.toggle("L-mo",m==="mo");d.classList.toggle("L-pc",m==="pc");var v=document.querySelector("meta[name=viewport]");if(v)v.setAttribute("content",m==="pc"&&screen.width<1000?"width=1200":"width=device-width, initial-scale=1");window.__layout=m}window.__applyLayout=lay;lay();try{matchMedia("(prefers-color-scheme: dark)").addEventListener("change",ap)}catch(e){}try{new MutationObserver(ap).observe(d,{attributes:true,attributeFilter:["data-theme"]})}catch(e){}})();</script>
+<meta name="theme-color" content="#EEF2F7">
+<script>/* 화면 모드: 라이트·다크·시스템을 scrap-ui 하나로 공유해요 (예전 excerpt-ui 값은 이관) */
+(function(){var d=document.documentElement;d.classList.add("sc-saas");
+function pref(){var u=null;try{u=localStorage.getItem("scrap-ui")||localStorage.getItem("excerpt-ui")}catch(e){}return u==="light"||u==="dark"||u==="system"?u:"system"}
+function ap(){var u=pref();try{localStorage.setItem("scrap-ui",u);localStorage.setItem("excerpt-ui",u)}catch(e){}var dt=d.getAttribute("data-theme");var dk=u==="dark"||(u==="system"&&(dt?dt==="dark":!!(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)));d.classList.toggle("ui-dark",dk);d.setAttribute("data-ui-mode",u);d.style.colorScheme=dk?"dark":"light";var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content",dk?"#0E1420":"#EEF2F7")}
+window.__applyUI=ap;window.__uiPref=pref;ap();
+try{matchMedia("(prefers-color-scheme: dark)").addEventListener("change",ap)}catch(e){}
+addEventListener("storage",function(e){if(e.key==="scrap-ui"||e.key==="excerpt-ui")ap()});try{new MutationObserver(ap).observe(d,{attributes:true,attributeFilter:["data-theme"]})}catch(e){}function lay(){var p=null;try{p=localStorage.getItem("excerpt-layout")}catch(e){}var m=p==="pc"||p==="mo"?p:((window.innerWidth||screen.width)<960?"mo":"pc");d.classList.toggle("L-mo",m==="mo");d.classList.toggle("L-pc",m==="pc");var v=document.querySelector("meta[name=viewport]");if(v)v.setAttribute("content",m==="pc"&&screen.width<1000?"width=1200":"width=device-width, initial-scale=1");window.__layout=m}window.__applyLayout=lay;lay()})();</script>
+<style id="sc-saas-critical">
+html.sc-saas{--page:#EEF2F7;--page2:#E6ECF5;--card:#FFFFFF;--paper:#FFFFFF;--surface:#FFFFFF;--bg:#EEF2F7;--ink:#172033;--sub:#526176;--muted:#526176;--faint:#5F718C;--line:#DCE4EF;--line2:#C4D0E0;--rule:#C4D0E0;--dash:#DCE4EF;--soft:#E7EDF6;--acc:#4F46E5;--accent:#4F46E5;--on-accent:#FFFFFF;--accs:#E7E8FF;--code:#F7F9FC;color-scheme:light}
+html.sc-saas.ui-dark{--page:#0E1420;--page2:#111A2A;--card:#182338;--paper:#141F33;--surface:#182338;--bg:#0E1420;--ink:#EDF2FA;--sub:#A9B7CC;--muted:#A9B7CC;--faint:#8FA1BA;--line:#263650;--line2:#354A6B;--rule:#354A6B;--dash:#263650;--soft:#1E2B42;--acc:#7C83FF;--accent:#7C83FF;--on-accent:#FFFFFF;--accs:#272D57;--code:#111A2A;color-scheme:dark}
+html.sc-saas body{background-color:var(--page);color:var(--ink);font-family:'Pretendard','Noto Sans KR',system-ui,sans-serif}
+</style>
 <style>
-/* Layout: shared "스크랩" app bar (logo · 발췌|페르소나 switch · 화면 설정) → persona index header with stats → search + segmented sort → tag chips → 4-col (PC) / 2-col (phone) index cards; detail is a two-column spec sheet (PC) or full-screen sheet (phone). Palette, type and dark mode follow the 발췌 site (zinc neutrals, Noto Sans KR, html.ui-dark + the shared 'excerpt-ui' setting). */
+/* Layout: shared "스크랩" app bar (logo · 발췌|페르소나 switch · 화면 설정) → persona index header with stats → search + segmented sort → tag chips → 4-col (PC) / 2-col (phone) index cards; detail is a two-column spec sheet (PC) or full-screen sheet (phone). Palette, type and dark mode follow the 발췌 site (zinc neutrals, Noto Sans KR, html.ui-dark + the shared 'scrap-ui' setting). */
 :root{
   --bg:#f7f7f8; --paper:#fafafa; --surface:#ffffff; --ink:#18181b; --muted:#71717a;
   --rule:#e2e2e5; --dash:#ececee; --soft:#f4f4f5; --accent:#18181b; --on-accent:#ffffff;
   --chip-bg:#f4f4f5; --chip-fg:#3f3f46; --code-bg:#18181b; --code-fg:#f4f4f5;
   --danger:#dc2626; --scrim:rgba(0,0,0,.45); --ph-l:72%; --ph-d:52%;
-  --f-body:"Noto Sans KR","Pretendard",system-ui,sans-serif;
-  --f-mono:"Noto Sans KR","Pretendard",system-ui,sans-serif; /* 글씨체는 하나로: 굵기·크기로만 구분 */
+  --f-body:"Pretendard","Noto Sans KR",system-ui,sans-serif;
+  --f-mono:"Pretendard","Noto Sans KR",system-ui,sans-serif; /* 글씨체는 하나로: 굵기·크기로만 구분 */
   color-scheme:light;
 }
 html.ui-dark{
@@ -1875,7 +1886,8 @@ document.addEventListener("click", async e=>{
 const D_CATS = [["card","카드"],["widget","위젯·상태창"],["page","페이지"],["etc","기타"]];
 const D_WIDTHS = [[390,"모바일 390"],[640,"채팅 640"],[1080,"카드 1080"],[1280,"PC 1280"]];
 const dCatName = id => (D_CATS.find(c=>c[0]===id)||D_CATS[3])[1];
-function designDoc(h){ h = String(h||""); return /<html[\s>]|<!doctype/i.test(h) ? h : `<!DOCTYPE html><html><head><meta charset="utf-8"><style>body{margin:0;padding:12px;font:15px/1.7 'Noto Sans KR',system-ui,sans-serif}summary::-webkit-details-marker{display:none}</style></head><body>${h}</body></html>`; }
+function designDoc(h){ h = String(h||""); const fh=(window.SCRAP_COMMON&&SCRAP_COMMON.font&&SCRAP_COMMON.font.selected())?SCRAP_COMMON.font.headHtml():""; const stack=(window.SCRAP_COMMON&&SCRAP_COMMON.font)?SCRAP_COMMON.font.stack(SCRAP_COMMON.font.current()):"'Pretendard','Noto Sans KR',system-ui,sans-serif"; if(/<html[\s>]|<!doctype/i.test(h)){ if(!fh)return h; return /<\/head\s*>/i.test(h)?h.replace(/<\/head\s*>/i,fh+"</head>"):fh+h; } return `<!DOCTYPE html><html><head><meta charset="utf-8">${fh}<style>body{margin:0;padding:12px;font:15px/1.7 ${stack}}summary::-webkit-details-marker{display:none}</style></head><body>${h}</body></html>`; }
+addEventListener("scrap-font",()=>{[render,renderDesigns,renderNotes,renderStyles].forEach(f=>{try{f()}catch(e){}})});
 function renderDesigns(){
   renderTabs(); $("dAddBtn").hidden = !canEdit;
   if(notesDenied){ $("dGrid").innerHTML = `<div class="empty">HTML 디자인을 읽을 권한이 없어요. Firebase 규칙에 프롬 노트 부분이 있는지 확인해 주세요.</div>`; $("dCatSeg").innerHTML=""; return; }
@@ -2757,14 +2769,14 @@ $("authBtn").addEventListener("click", authClick);
 
 
 /* ---------- shared screen mode (same key as 발췌) ---------- */
-function uiPref(){ try{ return localStorage.getItem("excerpt-ui")||"system"; }catch(e){ return "system"; } }
+function uiPref(){ try{ return localStorage.getItem("scrap-ui")||"system"; }catch(e){ return "system"; } }
 function syncUi(){
   document.querySelectorAll("#uiSeg [data-ui]").forEach(b=>b.setAttribute("aria-pressed", b.dataset.ui===uiPref()));
   document.querySelectorAll("#laySeg [data-lay]").forEach(b=>b.setAttribute("aria-pressed", b.dataset.lay===window.__layout));
 }
 $("laySeg").addEventListener("click", e=>{ const b=e.target.closest("[data-lay]"); if(!b) return; try{ localStorage.setItem("excerpt-layout", b.dataset.lay); }catch(_){} if(window.__applyLayout) window.__applyLayout(); syncUi(); });
 $("uiBtn").addEventListener("click", e=>{ e.stopPropagation(); const m=$("uiMenu"); const on=!m.classList.contains("on"); m.classList.toggle("on",on); $("uiBtn").setAttribute("aria-expanded",on); syncUi(); });
-$("uiSeg").addEventListener("click", e=>{ const b=e.target.closest("[data-ui]"); if(!b) return; try{ localStorage.setItem("excerpt-ui", b.dataset.ui); }catch(_){} if(window.__applyUI) window.__applyUI(); syncUi(); });
+$("uiSeg").addEventListener("click", e=>{ const b=e.target.closest("[data-ui]"); if(!b) return; try{ localStorage.setItem("scrap-ui", b.dataset.ui); }catch(_){} if(window.__applyUI) window.__applyUI(); syncUi(); });
 document.addEventListener("click", e=>{ if(!e.target.closest(".uipop")){ $("uiMenu").classList.remove("on"); $("uiBtn").setAttribute("aria-expanded","false"); } });
 if(window.claude){ document.documentElement.classList.add("in-claude"); $("logoLink").removeAttribute("href"); }
 try{ localStorage.setItem("scrap-last","persona"); }catch(e){}
