@@ -292,7 +292,7 @@ html.L-mo .sizes>*{flex:none}
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const root=document.documentElement;
 try{localStorage.setItem("scrap-last","html")}catch(e){}
-const H2C="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js";
+const H2C="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js",MSS="https://cdn.jsdelivr.net/npm/modern-screenshot@4.7.0/dist/index.js";
 const DEV={mo:[390,844],tab:[768,1024],pc:[1280,800],c34:[1080,1440],c45:[1080,1350],c11:[1080,1080],c916:[1080,1920],c169:[1920,1080]};
 const KEY="html-viewer-v1";
 let st={code:"",dev:"mo",w:390,h:844,range:"card",scale:2,fmt:"png",trans:false,pane:"code",bgMode:"auto",bgCol:"#ffffff",q:92,fonts:true};
@@ -321,8 +321,18 @@ addEventListener("message",function(ev){var m=ev.data||{};if(m.scrap!=="shot")re
  if(m.range==="card"){var bx=cbox();if(bx){o.x=bx.x;o.y=bx.y;o.width=bx.w;o.height=bx.h}}
  if(m.bg!=="auto")o.onclone=function(doc){[doc.documentElement,doc.body].forEach(function(e){if(e){e.style.setProperty("background","transparent","important")}})};
  html2canvas(d,o).then(function(c){var url,q=Math.max(.3,Math.min(1,(+m.q||92)/100));try{url=m.fmt==="jpg"?c.toDataURL("image/jpeg",q):m.fmt==="webp"?c.toDataURL("image/webp",q):c.toDataURL("image/png")}catch(e){P.postMessage({scrap:"shotErr",msg:"taint"},"*");return}var nw=m.fmt==="webp"&&url.indexOf("data:image/webp")!==0;if(nw)url=c.toDataURL("image/png");P.postMessage({scrap:"shotOk",url:url,w:c.width,h:c.height,noWebp:nw},"*")}).catch(function(e){P.postMessage({scrap:"shotErr",msg:String(e&&e.message||e)},"*")})}
- function go2(){fontsReady(m.fonts).then(go,go)}
- if(window.html2canvas)return go2();var s=document.createElement("script");s.src="${H2C}";s.onload=go2;s.onerror=function(){P.postMessage({scrap:"shotErr",msg:"lib"},"*")};document.head.appendChild(s)})})();<\/script>`;
+ function fin(c){var url,q=Math.max(.3,Math.min(1,(+m.q||92)/100));try{url=m.fmt==="jpg"?c.toDataURL("image/jpeg",q):m.fmt==="webp"?c.toDataURL("image/webp",q):c.toDataURL("image/png")}catch(e){P.postMessage({scrap:"shotErr",msg:"taint"},"*");return}var nw=m.fmt==="webp"&&url.indexOf("data:image/webp")!==0;if(nw)url=c.toDataURL("image/png");P.postMessage({scrap:"shotOk",url:url,w:c.width,h:c.height,noWebp:nw},"*")}
+ function go1(){var d=document.documentElement,b=document.body;var FH=Math.max(d.scrollHeight,b?b.scrollHeight:0,innerHeight),FW=Math.max(d.scrollWidth,innerWidth);var k=+m.scale||1;
+  var TR=/rgba\(0, 0, 0, 0\)|transparent/;var bg=m.bg==="trans"?null:m.bg==="color"?(m.col||"#ffffff"):(getComputedStyle(b||d).backgroundColor||"");if(m.bg==="auto"&&(TR.test(bg)||!bg)){var b2=getComputedStyle(d).backgroundColor;bg=TR.test(b2)?"#ffffff":b2}
+  var sx=scrollX,sy=scrollY;
+  var o={width:FW,height:FH,scale:k,backgroundColor:bg,font:m.fonts===false?false:undefined,timeout:15000,style:{margin:"0"},onCloneNode:function(n){try{if(m.bg!=="auto"){n.style.setProperty("background","transparent","important");var bb=n.querySelector&&n.querySelector("body");if(bb)bb.style.setProperty("background","transparent","important")}var bs=n.querySelectorAll?n.querySelectorAll("script[data-scrap-bridge]"):[];[].forEach.call(bs,function(x){x.remove()})}catch(e){}}};
+  if(o.font===undefined)delete o.font;
+  return modernScreenshot.createContext(d,o).then(function(cx){cx.sandbox={contentWindow:null,remove:function(){}};return modernScreenshot.domToCanvas(cx)}).then(function(c){var x=0,y=0,w=FW,h=FH;if(m.range==="view"){x=sx;y=sy;w=innerWidth;h=innerHeight}else if(m.range==="card"){var bx=cbox();if(bx){x=bx.x;y=bx.y;w=bx.w;h=bx.h}}
+   if(x===0&&y===0&&w===FW&&h===FH)return fin(c);var o2=document.createElement("canvas");o2.width=Math.round(w*k);o2.height=Math.round(h*k);var g=o2.getContext("2d");g.drawImage(c,Math.round(x*k),Math.round(y*k),o2.width,o2.height,0,0,o2.width,o2.height);fin(o2)})}
+ function h2c(){if(window.html2canvas)return go();var s=document.createElement("script");s.src="${H2C}";s.onload=go;s.onerror=function(){P.postMessage({scrap:"shotErr",msg:"lib"},"*")};document.head.appendChild(s)}
+ function ms(){go1().catch(function(e){try{console.warn("modern-screenshot",e)}catch(_){}h2c()})}
+ function go2(){fontsReady(m.fonts).then(ms,ms)}
+ if(window.modernScreenshot)return go2();var s=document.createElement("script");s.src="${MSS}";s.onload=go2;s.onerror=function(){fontsReady(m.fonts).then(h2c,h2c)};document.head.appendChild(s)})})();<\/script>`;
 function withBridge(code){if(/<\/body\s*>/i.test(code))return code.replace(/<\/body\s*>(?![\s\S]*<\/body\s*>)/i,BRIDGE+"</body>");if(/<\/html\s*>/i.test(code))return code.replace(/<\/html\s*>(?![\s\S]*<\/html\s*>)/i,BRIDGE+"</html>");return code+BRIDGE}
 let renderT=0;
 function withFont(code){if(!(window.SCRAP_COMMON&&SCRAP_COMMON.font&&SCRAP_COMMON.font.selected()))return code;const fh=SCRAP_COMMON.font.headHtml();return /<\/head\s*>/i.test(code)?code.replace(/<\/head\s*>/i,fh+"</head>"):fh+code}
