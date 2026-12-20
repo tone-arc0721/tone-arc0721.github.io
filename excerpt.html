@@ -2256,6 +2256,20 @@ const HTML_PROMPT=`발췌 이미지에 씌울 장식 틀을 HTML로 만들어 �
 - 위·아래에 막대를 그렸다면 그 두께(px 기준, 글자 16px일 때)도 알려 줘.
 만들고 싶은 장식: `;
 function rlg(ang,P,st){if(ang===135){const s=P*Math.SQRT2,L=2*P,g=[];[0,P].forEach(o=>st.forEach(([c,a,b])=>g.push(`${c} ${((o+a)/L*100).toFixed(2)}% ${((o+b)/L*100).toFixed(2)}%`)));return`linear-gradient(135deg,${g.join(',')}) 0 0/${s.toFixed(3)}em ${s.toFixed(3)}em repeat`}const g=st.map(([c,a,b])=>`${c} ${(a/P*100).toFixed(2)}% ${(b/P*100).toFixed(2)}%`).join(',');return ang===90?`linear-gradient(90deg,${g}) 0 0/${P}em 100% repeat`:`linear-gradient(180deg,${g}) 0 0/100% ${P}em repeat`}
+/* 꾸밈 아트(머리띠·바닥 장식) 높이를 재서, 아트 안쪽 글 영역의 위·아래 여백이 양옆 여백과 같아지게 */
+let dkFitT=0;function dkFitSoon(){cancelAnimationFrame(dkFitT);dkFitT=requestAnimationFrame(()=>{dkFit();setTimeout(dkFit,250)})}
+function dkFit(){const sheet=document.getElementById('sheet');if(!sheet)return;const d=S.deco||'none';const inr=sheet.querySelector('.inner');
+  if(!DK_FRAMES.includes(d)||!inr||d==='html')return;
+  const sr=sheet.getBoundingClientRect();const z=sr.width&&sheet.offsetWidth?sr.width/sheet.offsetWidth:1;if(!z)return;
+  const ir=inr.getBoundingClientRect();const iH=ir.height/z;if(iH<40)return;
+  const K=(+S.dkIn||100)/100;const cs=getComputedStyle(sheet);const px=v=>{const t=document.createElement('div');t.style.cssText='position:absolute;visibility:hidden;height:0;width:'+v;sheet.appendChild(t);const w=t.getBoundingClientRect().width/z;t.remove();return w};
+  const Lraw=px(cs.getPropertyValue('--dkL')||'0px');
+  let aT=0,aB=0;sheet.querySelectorAll('.deco .dkx, .deco .dkx *').forEach(el=>{const cz=getComputedStyle(el);if(cz.display==='none'||cz.visibility==='hidden'||+cz.opacity===0)return;
+    const r=el.getBoundingClientRect();const h=r.height/z,w=r.width/z;if(h<.5||w<.5)return;if(h>iH*.3)return;
+    const top=(r.top-ir.top)/z,bot=(r.bottom-ir.top)/z;
+    if(bot<=iH*.45)aT=Math.max(aT,bot);else if(top>=iH*.55)aB=Math.max(aB,iH-top)});
+  const Tv=(aT>0?aT/K:0)+Lraw,Bv=(aB>0?aB/K:0)+Lraw;
+  sheet.style.setProperty('--dkT',Tv.toFixed(1)+'px');sheet.style.setProperty('--dkB',Bv.toFixed(1)+'px')}
 function updDeco(){if(S.deco==='html')S.deco='none';S.dim=false;S.keepStar=false;const d=S.deco||'none';['receipt','diary','letter'].forEach(x=>sheet.classList.toggle('dc-'+x,d===x));
   DK_FRAMES.forEach(x=>sheet.classList.toggle('dk-'+x,d===x));const c1=S.decoC1||'#ffffff',c2=S.decoC2||'#2b2b2b';const isDk=hx(c1).reduce((a,v)=>a+v,0)/765<.45,fgS=isDk?'#ffffff':'#141416',fgA=a=>isDk?`rgba(255,255,255,${a})`:`rgba(20,20,22,${a})`;sheet.style.setProperty('--dc1',c1);sheet.style.setProperty('--dc2',c2);
   const u=v=>`calc(var(--dku) * ${v})`;const PX={receipt:[3.6,1.6,4.6,1.6],diary:[2.6,.6,.6,.6],letter:[2.6,1,2.8,1],terminal:[3.4,1.2,1.2,1.2],monitor:[1.4,1.4,1.4,1.4],contact:[8.6,1.3,1.3,1.3],hud:[4,2.2,2.4,2.2],magazine:[6.4,1.4,1.6,1.4],book:[2.8,2.4,3,2.4],spread:[2.6,2.2,2.8,2.2],calendar:[8.8,1.3,1.4,1.3],fllive:[4,1.8,2.6,1.8],flpass:[4.6,2,3.6,2],flbrief:[4.6,2.2,3.6,2.2],flhandler:[4.4,2,2.6,2],flrank:[4,2.2,3.4,2.2],flcam:[3.8,1.8,2.6,1.8],tafloor:[5,2.2,2.6,2.2],tasite:[3,2.2,3.2,2.2],ilapprove:[5,2.2,4.6,2.2],ilcargo:[3.4,1.9,3.2,1.9],ilcctv:[3.8,1.8,2.6,1.8],ilair:[4.6,2,2,2],illoan:[2.6,2.4,5.4,2.4],ilcase:[4,2.2,2.4,2.2],ilneon:[4,1.8,2.6,1.8],weekend:[7.6,1.8,2.6,7.4],pitboard:[10.4,1.6,3,1.6],onboard:[4.6,1.6,8,1.6],finish:[8.4,1.8,5.6,1.8],race:[11.4,1.9,3.4,1.9],pass:[11.2,1.9,5,1.9],timing:[8.2,1.5,4.2,1.5],radio:[7.6,1.7,3.6,1.7],html:[0,0,0,0]}[d];
@@ -2365,7 +2379,7 @@ function updDeco(){if(S.deco==='html')S.deco='none';S.dim=false;S.keepStar=false
       +at(`top:calc(${P0} + 2.1em);left:${P0};right:${P0};text-align:center;color:${dt.getDay()===0?c2:onC(c1)}`,`<div style="font-size:3.6em;font-weight:800;line-height:1;font-family:'Bebas Neue','Black Han Sans',sans-serif">${dt.getDate()}</div><div style="font-size:.6em;letter-spacing:.15em;margin-top:.2em;opacity:.8">${W}요일 · ${WE}</div>${mm?`<div style="font-size:.55em;margin-top:.3em;color:${c2}">${E(mm)}</div>`:''}`)
       +at(`top:calc(${P0} + 8.2em);left:calc(${P0} + 1.3em);right:calc(${P0} + 1.3em);border-top:1.5px dashed ${mixC(c1,onC(c1),.25)}`)}
   else if(d==='html'){h=`<div class="fcustom">${sanitizeHTML(S.dkHtml||'')}</div>`}
-  box.innerHTML=h;
+  box.innerHTML=h;try{dkFitSoon()}catch(e){}
   {const bt=document.querySelector(`#decoSeg [data-v="${d}"]`);$('#decoNowN').textContent=bt?bt.textContent:'없음';$('#decoOff').style.display=d==='none'?'none':''}
   $('#decoColWrap').style.display=d==='none'?'none':'';$('#dc1L').style.display=$('#decoC1').style.display=DK_FRAMES.includes(d)?'':'none';
   $('#dc2L').textContent={phone:'테두리 색',film:'필름 띠 색',msgwin:'제목줄 색',browser:'탭바 색'}[d]||'포인트 색';$('#dc1L').textContent={phone:'화면 색',music:'플레이어 색'}[d]||'판 색';
