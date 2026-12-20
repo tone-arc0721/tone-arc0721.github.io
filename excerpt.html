@@ -2888,11 +2888,11 @@ async function snapCanvas(){const o=expOpt();const w=sheet.offsetWidth,h=sheet.o
   const blur=S.cenStyle==='blur';let rects=[];
   const c=await html2canvas(sheet,{scale,backgroundColor:o.fmt==='jpg'?'#ffffff':null,logging:false,useCORS:true,onclone:doc=>{const sh=doc.getElementById('sheet');if(!sh)return;
     if(blur){const DUM='가나다라마바사아자차카타파하';sh.querySelectorAll('.censor').forEach(c=>{let i=0;c.textContent=[...c.textContent].map(ch=>/\s/.test(ch)?ch:DUM[(i++*7)%DUM.length]).join('');c.style.filter='none'});
-      const base=sh.getBoundingClientRect();sh.querySelectorAll('.censor').forEach(el=>[...el.getClientRects()].forEach(q=>{if(q.width>0)rects.push({x:q.left-base.left,y:q.top-base.top,w:q.width,h:q.height})}))}
-    try{const base=sh.getBoundingClientRect(),W=doc.defaultView||window;sh.querySelectorAll('span.f[data-lnu],span.f[data-lns]').forEach(sp=>{const cs=W.getComputedStyle(sp);const lines=(cs.textDecorationLine||'');const fsz=parseFloat(cs.fontSize)||16;
+      const base=sh.getBoundingClientRect(),z=(base.width/sh.offsetWidth)||1;sh.querySelectorAll('.censor').forEach(el=>[...el.getClientRects()].forEach(q=>{if(q.width>0)rects.push({x:(q.left-base.left)/z,y:(q.top-base.top)/z,w:q.width/z,h:q.height/z})}))}
+    try{const base=sh.getBoundingClientRect(),W=doc.defaultView||window,z=(base.width/sh.offsetWidth)||1;sh.querySelectorAll('span.f[data-lnu],span.f[data-lns]').forEach(sp=>{const cs=W.getComputedStyle(sp);const lines=(cs.textDecorationLine||'');const fsz=parseFloat(cs.fontSize)||16;
       [['u','underline'],['s','line-through']].forEach(([k,kind])=>{const d=sp.dataset['ln'+k];if(!d||!lines.includes(kind))return;let[col,th]=d.split('|');th=+th||2;if(col==='currentColor')col=cs.color;
-        [...sp.getClientRects()].forEach(q=>{if(!q.width)return;const bar=doc.createElement('div');const y=kind==='underline'?(q.bottom-base.top+1-th*.2):(q.top-base.top+q.height*.52-th/2);
-          bar.style.cssText=`position:absolute;left:${q.left-base.left}px;top:${y}px;width:${q.width}px;height:${th}px;background:${col};z-index:6;pointer-events:none`;sh.appendChild(bar)})});
+        [...sp.getClientRects()].forEach(q=>{if(!q.width)return;const bar=doc.createElement('div');const y=kind==='underline'?((q.bottom-base.top)/z+1-th*.2):((q.top-base.top)/z+q.height/z*.52-th/2);
+          bar.style.cssText=`position:absolute;left:${(q.left-base.left)/z}px;top:${y}px;width:${q.width/z}px;height:${th}px;background:${col};z-index:6;pointer-events:none`;sh.appendChild(bar)})});
       sp.style.textDecorationLine='none'})}catch(e){}
     try{const W=doc.defaultView||window;sh.querySelectorAll('.deco,.deco *,.decofoot *').forEach(el=>{const r=el.getBoundingClientRect();if(!r.width||!r.height)return;const cs=W.getComputedStyle(el);const m=Math.min(r.width,r.height)/2;['TopLeft','TopRight','BottomRight','BottomLeft'].forEach(k=>{const v=cs['border'+k+'Radius'];if(!v||v==='0px'||v.includes('%'))return;const n=v.split(' ').map(parseFloat);if(n.some(x=>x>m))el.style['border'+k+'Radius']=n.map(x=>Math.min(x,m)+'px').join(' ')})})}catch(e){}
     fixInlineBg(sh,doc.defaultView||window)}});
