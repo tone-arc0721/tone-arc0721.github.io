@@ -920,7 +920,7 @@ const OK_PRE=["좋아하는 장르","소재","AU","좋아하는 소재"];
 const G_PRE=["좋아하는 소재","성향","활동","드림 성향","사용하는 플랫폼","사용하는 AI 이미지 툴","주로 올리는 것","좋아하는 장르","커플링","연성 분야","소재","AU"];
 const BDG_PRE=["오픈","온리","반오픈","CBC","1t1d","이입","반이입","비이입","FUB FREE","성인","소비 위주","제작 위주","종갤","잡덕"];
 const splitTags=v=>String(v||"").split(/[,，、\n]/).map(x=>x.trim()).filter(Boolean);
-const LAY_K=[["acct","ABOUT · 계정"],["tw","TWEETS · 트윗 성향"],["taste","INFO · 정보"],["ok","OK · 좋아요"],["ng","NG · 지양"],["pair","PAIR · 페어"],["cards","FAVORITES · 캐릭터 앨범"],["music","음악"],["nt","NOTICE · 공지 · 자유"]];
+const LAY_K=[["acct","INFO · 계정"],["tw","TWEETS · 트윗 성향"],["taste","TYPE · 성향"],["ok","OK · 좋아요"],["ng","NG · 지양"],["pair","PAIR · 페어"],["cards","FAVORITES · 캐릭터 앨범"],["music","음악"],["nt","NOTICE · 공지 · 자유"]];
 function fixLay(){const L=P.lay&&typeof P.lay==="object"?P.lay:{};L.auto=L.auto!==false;L.order=Array.isArray(L.order)?L.order.filter(k=>LAY_K.some(x=>x[0]===k)):[];if(L.order.length&&!L.order.includes("ok")){const i=L.order.indexOf("ng");L.order.splice(i<0?L.order.length:i,0,"ok")}LAY_K.forEach(([k])=>{if(!L.order.includes(k))L.order.push(k)});L.w=L.w||{};L.col=L.col||{acct:"L",music:"L",nt:"L"};L.r=L.r||36;if(L.drag==null)L.drag=true;P.lay=L}
 const LV=x=>x.l!=null?x.l:(x.on?1:2),NX=l=>l===0?1:l===3?0:l+1,setL=(x,l)=>{x.l=l;x.on=l===1};
 const ngL=t=>P.ng.sel.includes(t)?1:(P.ng.lv[t]!=null?P.ng.lv[t]:2);
@@ -940,8 +940,8 @@ const imgSty=(u,x,y)=>u?`background-image:url(${u});background-position:${x}% ${
 let selStk=null;
 const stars=n=>{n=Math.max(0,Math.min(5,+n||0));return'<span class="sr">'+"★".repeat(n)+"<i>"+"★".repeat(5-n)+"</i></span>"};
 function skpVars(){const p=PAL.find(x=>x.id===P.pal)||PAL[0],a=P.acc||p.ac,ik=P.ink||p.ik;return`--t1:${a};--t2:${p.cd};--t3:${p.bg};--t4:${ik};--t5:${mix(a,p.cd,.2)}`}
-const ST_T={acct:["ABOUT","계정에 대하여"],tw:["TWEETS","트윗 성향"],taste:["INFO","정보"],ok:["OK","좋아요"],cards:["FAVORITES","좋아하는 캐릭터"],pair:["PAIR","페어"],ng:["NG","지양"],nt:["NOTICE","팔로 전에 읽어 주세요"]};
-const ST_KEYS=[["acct","계정"],["tw","트윗 성향"],["taste","INFO 칸"],["ok","OK 칸"],["ng","지양 칸"],["pair","페어"],["nt","공지"]];
+const ST_T={acct:["INFO","계정 정보"],tw:["TWEETS","트윗 성향"],taste:["TYPE","성향"],ok:["OK","좋아요"],cards:["FAVORITES","좋아하는 캐릭터"],pair:["PAIR","페어"],ng:["NG","지양"],nt:["NOTICE","팔로 전에 읽어 주세요"]};
+const ST_KEYS=[["acct","계정"],["tw","트윗 성향"],["taste","TYPE 칸"],["ok","OK 칸"],["ng","지양 칸"],["pair","페어"],["nt","공지"]];
 const stOwn=k=>k==="ng"?(P.ng.t||""):k==="nt"?(P.nt.t||""):((P.stC||{})[k]||"");
 function STL(k){const [en,ko]=ST_T[k],m=P.stLang||"en",own=stOwn(k).trim();
   if(m==="custom")return own?esc(own):en;
@@ -1135,7 +1135,7 @@ addEventListener("resize",()=>requestAnimationFrame(fit));
 try{new ResizeObserver(()=>fit()).observe($("#stage"))}catch(e){}
 
 /* ---------- 편집 탭 ---------- */
-const TABS=[["base","기본 정보"],["acct","계정"],["tw","트윗 성향"],["taste","INFO · OK · NG"],["pair","페어"],["cards","캐릭터 앨범"],["nt","공지 · 자유"],["deco","꾸미기"],["stk","스티커 · 뮤직"],["file","저장"]];
+const TABS=[["base","기본 정보"],["acct","계정"],["tw","트윗 성향"],["taste","TYPE · OK · NG"],["pair","페어"],["cards","캐릭터 앨범"],["nt","공지 · 자유"],["deco","꾸미기"],["stk","스티커 · 뮤직"],["file","저장"]];
 const FOLD={skin:false,pal:false};document.addEventListener("toggle",e=>{const d=e.target;if(d&&d.dataset&&d.dataset.fold)FOLD[d.dataset.fold]=d.open},true);
 const SKINS=[["paper","종이 시트","기본 · 차분한 카드"],["card","트친소 카드","작고 촘촘하게"],["retro","레트로 창","창 테두리 · 제목 막대"],["scrap","다이어리","줄 공책 · 마스킹 테이프"],["mag","매거진","큰 제목 · 번호"],["game","게임 스탯","진한 테두리 · 막대 스탯"],["mono","모노 그리드","선 · 고정폭 글씨"],["ticket","티켓","절취선 · 바코드"],["msg","메신저","말풍선 대화"],["player","플레이어","어두운 판 · 트랙 번호"],["block","블록","색 블록 벤토"],["home","홈페이지","프로필 기둥 · 방문자"],["panel","심플 · 색 면","한쪽 색 면 + 내용"],["line","심플 · 라인","상자 없이 선과 글자"],["soft","심플 · 소프트","사진 없이 가운데 정렬"],["glass","글래스","은은한 빛 · 반투명 카드"],["polar","폴라로이드","사진 액자 · 살짝 기운 카드"],["letter","편지","에어메일 테두리 · 우표"],["news","신문","제호 · 굵은 선 · 세리프"],["bubble","말랑","둥근 칸 · 통통한 그림자"],["room","룸","브라우저 창 · 탭 · 주소창"],["mac","맥 창","신호등 버튼 · 둥근 회색 칸"],["dash","대시보드","칸마다 카드 · 선 달린 제목"],["note","스프링 노트","스프링 · 여백 줄"],["receipt","영수증","점선 · 물결 가장자리"],["pixel","픽셀","굵은 선 · 각진 그림자"],["sticky","포스트잇","칸마다 메모지 · 테이프"],["film","필름","필름 구멍 · 어두운 틀"],["folder","폴더 탭","칸마다 탭 달린 폴더"],["graph","모눈 노트","모눈 배경 · 굵은 선"]];
 const zoomEd=(k,v)=>`<div class="zr">확대 <input type="range" min="100" max="300" step="5" value="${v||100}" data-zoom="${k}" aria-label="확대"><b>${v||100}%</b></div>`;
@@ -1173,11 +1173,11 @@ function pane(){
     <div class="chips">${P.tw.map((x,i)=>`<button class="chip l${LV(x)}" data-so="tw:${i}" data-tw="${i}" data-lv="${LV(x)}">${esc(x.t)}<span data-twdel="${i}" aria-label="지우기" style="opacity:.6;margin-left:2px">×</span></button>`).join("")}</div>
     <div class="addrow"><input type="text" id="twNew" placeholder="새 태그 · 쉼표로 여러 개 (예: 그림트, 낙서)"><button class="btn sm" id="twAdd">＋ 추가</button></div>
     <label class="f">계정 성향 빠른 추가</label><div class="pre">${TW_PRE.map(t=>`<button type="button" data-twp="${esc(t)}" class="${P.tw.some(x=>x.t===t&&LV(x))?"have":""}">${esc(t)}</button>`).join("")}</div>`;
-  if(tab==="taste")h=`<h3>INFO · OK 태그<span class="sp"></span></h3><div style="display:flex;gap:16px;flex-wrap:wrap;margin:-2px 0 6px">${showTog("taste","INFO 칸 보이기")}${showTog("ok","OK 칸 보이기")}</div><p class="hint" style="margin-bottom:8px">묶음마다 오른쪽 칸에서 <b>INFO</b>(CP 성향·플랫폼처럼 정보) 또는 <b>OK</b>(좋아하는 소재·지향, NG와 짝)를 고르세요.</p>
+  if(tab==="taste")h=`<h3>TYPE · OK 태그<span class="sp"></span></h3><div style="display:flex;gap:16px;flex-wrap:wrap;margin:-2px 0 6px">${showTog("taste","TYPE 칸 보이기")}${showTog("ok","OK 칸 보이기")}</div><p class="hint" style="margin-bottom:8px">묶음마다 오른쪽 칸에서 <b>TYPE</b>(CP 성향·플랫폼처럼 내 분류) 또는 <b>OK</b>(좋아하는 소재·지향, NG와 짝)를 고르세요.</p>
     <div class="seg" style="margin-bottom:8px"><button data-tmode="tag" aria-pressed="${P.tasteMode!=="check"}">태그로 보기</button><button data-tmode="check" aria-pressed="${P.tasteMode==="check"}">체크 목록으로 보기</button></div>
     <p class="hint" style="margin-bottom:10px">태그를 누를 때마다 <b>좋아요 → 괜찮아요 → 지뢰 → 숨김</b> 순서로 바뀌어요. ‘태그 편집’에서 ★ 강조, 설명 달기, 태그 지우기를 할 수 있어요(설명은 비워 두면 안 보여요). 묶음은 오른쪽 ×로 지워요.</p>
     <div class="lgd"><span class="chip l1">좋아요</span><span class="chip l2">괜찮아요</span><span class="chip l3">지뢰</span><span class="chip l0">숨김</span><span class="lgt">· 끌어서 순서 바꾸기 · 묶음 오른쪽 칸은 시트에 보이는 태그 모양(진하게 / 연하게 / 점선)</span></div>
-    ${P.taste.map((g,gi)=>`<div class="grp"><div class="gh"><input type="text" data-gt="${gi}" value="${esc(g.t)}"><select data-gsec="${gi}" aria-label="들어갈 칸" style="width:auto;flex:none"><option value="" ${g.sec!=="ok"?"selected":""}>INFO</option><option value="ok" ${g.sec==="ok"?"selected":""}>OK</option></select><select data-gsty="${gi}" aria-label="태그 모양" style="width:auto;flex:none">${[["","진하게"],["fill","연하게"],["dash","점선"]].map(([k,n])=>`<option value="${k}" ${(g.sty||"")===k?"selected":""}>${n}</option>`).join("")}</select><button class="x" data-gdel="${gi}" aria-label="묶음 지우기">×</button></div>
+    ${P.taste.map((g,gi)=>`<div class="grp"><div class="gh"><input type="text" data-gt="${gi}" value="${esc(g.t)}"><select data-gsec="${gi}" aria-label="들어갈 칸" style="width:auto;flex:none"><option value="" ${g.sec!=="ok"?"selected":""}>TYPE</option><option value="ok" ${g.sec==="ok"?"selected":""}>OK</option></select><select data-gsty="${gi}" aria-label="태그 모양" style="width:auto;flex:none">${[["","진하게"],["fill","연하게"],["dash","점선"]].map(([k,n])=>`<option value="${k}" ${(g.sty||"")===k?"selected":""}>${n}</option>`).join("")}</select><button class="x" data-gdel="${gi}" aria-label="묶음 지우기">×</button></div>
       <div class="chips">${g.tags.map((t,ti)=>`<button class="chip l${t.l}" data-so="tg${gi}:${ti}" data-tag="${gi}:${ti}" title="${["숨김","좋아요","괜찮아요","지뢰"][t.l]}">${esc(t.t)}</button>`).join("")}</div>
       ${openG.has(gi)?`<div style="margin-top:8px">${g.tags.map((t,ti)=>`<div class="kv" style="grid-template-columns:34px minmax(0,.8fr) minmax(0,1.6fr) 34px"><button class="x" data-tstar="${gi}:${ti}" aria-pressed="${!!t.s}" aria-label="강조" style="${t.s?"color:#C08A2B;border-color:#C08A2B":""}">★</button><span style="font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(t.t)}</span><input type="text" data-tdesc="${gi}:${ti}" value="${esc(t.d||"")}" placeholder="설명 (선택)"><button class="x" data-tdel="${gi}:${ti}" aria-label="${esc(t.t)} 태그 지우기">×</button></div>`).join("")}</div>`:""}
       <div class="addrow"><button class="btn sm" data-gopen="${gi}">${openG.has(gi)?"접기":"태그 편집"}</button><input type="text" data-tnew="${gi}" placeholder="태그 추가 · 쉼표로 여러 개"><button class="btn sm" data-tadd="${gi}">＋</button></div></div>`).join("")}
@@ -1247,7 +1247,7 @@ function pane(){
       ${P.o==="h"?`<span class="seg sm">${[["L","왼쪽"],["R","오른쪽"],["B","아래"]].map(([v,n])=>`<button data-layc="${k}:${v}" aria-pressed="${(P.lay.col[k]||"R")===v}">${n}</button>`).join("")}</span>`:""}</div>`}).join("")}</div>`}
     <h3>모양</h3>
     <label class="f">소제목 표기</label><div class="seg" id="stLangSeg">${[["en","영문"],["ko","한글"],["both","영문 + 한글"],["custom","직접 쓰기"]].map(([k,n])=>`<button data-stlang="${k}" aria-pressed="${(P.stLang||"en")===k}">${n}</button>`).join("")}</div>
-    <p class="hint">ABOUT · TWEETS · TASTE · NG · PAIR · NOTICE 처럼 영문으로 쓰거나, 한글로 쓰거나, 둘을 나란히 쓸 수 있어요. ‘직접 쓰기’를 고르면 소제목을 하나씩 원하는 말로 바꿔요.</p>
+    <p class="hint">INFO · TWEETS · TYPE · OK · NG · PAIR · NOTICE 처럼 영문으로 쓰거나, 한글로 쓰거나, 둘을 나란히 쓸 수 있어요. ‘직접 쓰기’를 고르면 소제목을 하나씩 원하는 말로 바꿔요.</p>
     ${(P.stLang||"en")==="custom"?`<div class="stc">${ST_KEYS.map(([k,n])=>`<label class="f">${n}</label><input type="text" ${k==="ng"?'data-ng="t"':k==="nt"?'data-nt="t"':`data-stc="${k}"`} value="${esc(stOwn(k))}" placeholder="비워 두면 ${ST_T[k][0]}">`).join("")}</div>`:""}
     <label class="tog"><input type="checkbox" id="serifTog" ${P.serif?"checked":""}> 닉네임·소제목 세리프체</label>
     <label class="tog"><input type="checkbox" id="sharpTog" ${P.sharp?"checked":""}> 각진 모서리</label>
