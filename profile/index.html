@@ -1037,7 +1037,14 @@ function txKeys(){const sh=$("#sheet"),t=e=>e.textContent.trim().slice(0,40),L=[
   add(".rows dt",e=>"dt:"+t(e),e=>"항목 "+t(e));add(".rows dd",e=>"dd:"+(e.previousElementSibling?.textContent||"").trim(),e=>"내용");
   add(".pmt b",e=>"pm:"+t(e),e=>"페어 "+t(e));add(".pmc",()=>"pmc",()=>"페어 출처");add(".an",e=>"an:"+t(e),e=>"캐릭터 "+t(e));add(".as",e=>"as:"+t(e),e=>"작품명");
   add(".nt>p",()=>"ntb",()=>"공지 내용");add(".ng>p,.ngw>p",()=>"ngb",()=>"NG 한마디");add(".fr",()=>"fr",()=>"자유 칸");add(".ft",()=>"ft",()=>"아래 아이디")}
-function txApply(){P.tx=P.tx||{};txKeys();$$("#sheet [data-tx]").forEach(e=>{const v=P.tx[e.dataset.tx];if(!v)return;if(v.b)txBg(e,v.b);if(v.c)e.style.color=v.c;if(v.w)e.style.fontWeight=v.w;if(v.s&&v.s!==1){const b=parseFloat(getComputedStyle(e).fontSize)||14;e.style.fontSize=(b*v.s).toFixed(1)+"px"}});
+/* 꾸민 글자가 바탕과 같은 색이 되어 사라지지 않게 지켜요 */
+function rgbArr(c){const m=String(c).match(/[\d.]+/g);return m?m.map(Number):[0,0,0,0]}
+function effBg(e){const L=[];for(let n=e;n&&n.nodeType===1;n=n.parentElement){const c=rgbArr(getComputedStyle(n).backgroundColor),a=c.length>3?c[3]:1;if(a>0)L.push([c,a]);if(a>=.99||n.id==="sheet")break}let r=[255,255,255];for(let i=L.length-1;i>=0;i--){const[c,a]=L[i];r=r.map((x,j)=>x*(1-a)+c[j]*a)}return r}
+function relL(c){const v=c.slice(0,3).map(x=>{x/=255;return x<=.03928?x/12.92:Math.pow((x+.055)/1.055,2.4)});return .2126*v[0]+.7152*v[1]+.0722*v[2]}
+function txGuard(e,v){const bg=effBg(e),fg=rgbArr(getComputedStyle(e).color),a=relL(fg),b=relL(bg);if((Math.max(a,b)+.05)/(Math.min(a,b)+.05)>=1.6)return;
+  const ik=getComputedStyle($("#sheet")).getPropertyValue("--ik").trim()||"#101828",alt=v.b&&v.c?v.b:null;e.style.color=alt||ik;
+  const f2=rgbArr(getComputedStyle(e).color),a2=relL(f2);if((Math.max(a2,b)+.05)/(Math.min(a2,b)+.05)<1.6)e.style.color=b>.5?"#101828":"#FFFFFF"}
+function txApply(){P.tx=P.tx||{};txKeys();$$("#sheet [data-tx]").forEach(e=>{const v=P.tx[e.dataset.tx];if(!v)return;if(v.b)txBg(e,v.b);if(v.c)e.style.color=v.c;if(v.w)e.style.fontWeight=v.w;if(v.s&&v.s!==1){const b=parseFloat(getComputedStyle(e).fontSize)||14;e.style.fontSize=(b*v.s).toFixed(1)+"px"};txGuard(e,v)});
   if(txSel){const e=$(`#sheet [data-tx="${CSS.escape(txSel)}"]`);if(e)e.classList.add("txsel")}}
 let txOn=false,txSel=null,txRng=null;
 const TAGSEL=".tg,.bdg span,.ci";
