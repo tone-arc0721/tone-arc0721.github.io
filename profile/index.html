@@ -57,6 +57,14 @@ html.L-mo .svc{display:none}
 .btn.sm{padding:4px 9px;font-size:12px}
 .btn.dan{color:#b42318}
 .seg{display:inline-flex;background:var(--soft);border-radius:10px;padding:3px;gap:2px;flex-wrap:wrap}
+#sheet .rz{position:absolute;right:-7px;top:50%;width:14px;height:42px;margin-top:-21px;border-radius:7px;background:#fff;border:1.5px solid #4F46E5;box-shadow:0 1px 4px rgba(0,0,0,.25);cursor:ew-resize;z-index:5;touch-action:none}
+#sheet .rz::after{content:"";position:absolute;left:4px;right:4px;top:13px;bottom:13px;border-left:1.5px solid #4F46E5;border-right:1.5px solid #4F46E5}
+#sheet .rzc{position:absolute;top:0;bottom:0;width:16px;margin-left:-8px;cursor:col-resize;z-index:5;touch-action:none}
+#sheet .rzc::before{content:"";position:absolute;left:7px;top:0;bottom:0;width:2px;background:#4F46E5;opacity:.35;border-radius:2px}
+#sheet .rzc::after{content:"";position:absolute;left:2px;top:50%;width:12px;height:48px;margin-top:-24px;border-radius:6px;background:#fff;border:1.5px solid #4F46E5;box-shadow:0 1px 4px rgba(0,0,0,.25)}
+#sheet .lay>.sc:has(>.rz){outline:1px dashed rgba(79,70,229,.35);outline-offset:3px}
+body.rzing,body.rzing *{cursor:ew-resize!important;user-select:none!important}
+.layl{display:flex;flex-direction:column;gap:6px;margin:8px 0 4px}.layr{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--card)}.layr.off{opacity:.55}.layr .ln{flex:1 1 140px;font-size:13px;font-weight:600}.layr .ln small{font-weight:400;color:var(--faint)}.layr .la{display:flex;gap:4px}.seg.sm button{padding:4px 9px;font-size:12px}
 .seg button{border:none;background:none;border-radius:8px;padding:6px 11px;font-size:12.5px;color:var(--sub)}
 .seg button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.1);font-weight:700}
 main{max-width:1440px;margin:0 auto;padding:16px}
@@ -90,6 +98,13 @@ input[type=text]:focus,textarea:focus{outline:none;border-color:var(--ink)}
 .chip.l1{background:var(--acc);color:var(--card);border-color:var(--acc)}
 .chip.l2{border-style:dashed;color:var(--ink)}
 .chip.l3{color:#b42318;border-color:#e3a4a0;text-decoration:line-through}
+html.sc-saas #pane .chip.l1{background:var(--acc);color:var(--on-accent,#fff);border-color:var(--acc);font-weight:700}
+html.sc-saas #pane .chip.l2{border-style:dashed;background:var(--card);color:var(--ink);font-weight:500}
+html.sc-saas #pane .chip.l3{color:#d92d20;border-color:#f3a59d;background:var(--card);text-decoration:line-through}
+html.sc-saas.ui-dark #pane .chip.l3{color:#f97066;border-color:#7a2e2a}
+html.sc-saas #pane .chip.l0{opacity:.45;border-style:dotted;background:transparent}
+.lgd{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:2px 0 10px}.lgd .chip{height:24px;font-size:11.5px;padding:0 9px;pointer-events:none}.lgd .lgt{font-size:11.5px;color:var(--faint)}
+[data-so]{touch-action:pan-y}[data-so].soing{position:relative;z-index:20;box-shadow:0 8px 20px rgba(0,0,0,.25);opacity:.92;transition:none}[data-so].sotgt{outline:2px solid var(--acc);outline-offset:2px}
 .chip.l0{color:var(--faint)}
 .addrow{display:flex;gap:6px;margin-top:8px}
 .addrow input{flex:1}
@@ -366,12 +381,20 @@ html.L-pc .pv{position:sticky;top:72px}
 .sheet .ci.c0{color:var(--sb)}.sheet .ci.c0 i{border-color:var(--ln)}
 .sheet .ci.cx i{background:transparent;color:var(--ac);border-color:var(--ac)}
 .sheet .ng .ck{margin-top:6px}
+.sheet .lay{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:16px;align-items:stretch}
+.sheet .lay>*{grid-column:1/-1;min-width:0}
+.sheet .lay>.sc.wh{grid-column:auto}
+.sheet .lay>.sc.wh{display:flex;flex-direction:column}
+.sheet .lay>.sc.wh>.ng,.sheet .lay>.sc.wh>.nt:last-child,.sheet .lay>.sc.wh>.fr:last-child{flex:1}
+.sheet .bd.lay-h>.lay-b{grid-column:1/-1}
+
 .sheet .rows dd{white-space:pre-wrap}
 .sheet .tags.gs-dash .tg{border-style:dashed}
+.sheet .tags.gs-dash .tg.l1,.sheet .tags.gs-dash .tg.on{background:var(--acs);color:var(--ac);border-color:var(--ac);font-weight:700}
 .sheet .tags.gs-fill .tg{background:var(--acs);border-color:transparent;color:var(--ac)}
-.sheet .tags.gs-fill .tg.l1,.sheet .tags.gs-fill .tg.on{background:var(--ac);color:var(--cd)}
+.sheet .tags.gs-fill .tg.l1,.sheet .tags.gs-fill .tg.on{background:var(--acs2);color:var(--ac);font-weight:700}
 .sheet .tags.gs-fill .tg.l3{background:transparent;border-color:var(--ln);color:var(--fn)}
-.sheet .alb{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.sheet .alb{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:12px}
 .sheet[data-o=h] .alb{grid-template-columns:repeat(4,minmax(0,1fr))}
 .sheet .ac{min-width:0;text-align:center}
 .sheet .ai{aspect-ratio:1/1;border-radius:calc(var(--r) - 4px);background:var(--acs) center/cover no-repeat;display:flex;align-items:center;justify-content:center;color:var(--ac);font-size:22px;font-weight:700}
@@ -745,9 +768,11 @@ const CP_PRE=["HL","BL","GL","ALL","NCP"];
 const G_PRE=["성향","활동","드림 성향","사용하는 플랫폼","사용하는 AI 이미지 툴","주로 올리는 것","좋아하는 장르","커플링","연성 분야","소재","AU"];
 const BDG_PRE=["오픈","온리","반오픈","CBC","1t1d","이입","반이입","비이입","FUB FREE","성인","소비 위주","제작 위주","종갤","잡덕"];
 const splitTags=v=>String(v||"").split(/[,，、\n]/).map(x=>x.trim()).filter(Boolean);
+const LAY_K=[["acct","ABOUT · 계정"],["tw","TWEETS · 트윗 성향"],["taste","TASTE · 취향"],["ng","NG · 지양"],["pair","PAIR · 페어"],["cards","FAVORITES · 캐릭터 앨범"],["music","음악"],["nt","NOTICE · 공지 · 자유"]];
+function fixLay(){const L=P.lay&&typeof P.lay==="object"?P.lay:{};L.auto=L.auto!==false;L.order=Array.isArray(L.order)?L.order.filter(k=>LAY_K.some(x=>x[0]===k)):[];LAY_K.forEach(([k])=>{if(!L.order.includes(k))L.order.push(k)});L.w=L.w||{};L.col=L.col||{acct:"L",music:"L",nt:"L"};L.r=L.r||36;if(L.drag==null)L.drag=true;P.lay=L}
 function fixP(){const d=def();P.show=Object.assign(d.show,P.show||{});P.ng=Object.assign(d.ng,P.ng||{});if(!Array.isArray(P.ng.act))P.ng.act=[];if(!Array.isArray(P.ng.sel))P.ng.sel=P.ng.tags.slice();P.pair=Object.assign(d.pair,P.pair||{});P.pair.main=Object.assign(d.pair.main,P.pair.main||{});P.pair.subs=P.pair.subs||[];P.music=Object.assign(d.music,P.music||{});P.stk=P.stk||[];if(!Array.isArray(P.bdg))P.bdg=[];if(P.mood==null)P.mood="";P.fb=P.fb||"Pretendard"}
 let P;try{P=Object.assign(def(),JSON.parse(localStorage.getItem(KEY)||"null")||{})}catch(e){P=def()}
-fixP();
+fixP();fixLay();
 let saveT=0;const save=()=>{clearTimeout(saveT);saveT=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){toast("저장 공간이 부족해요 · 이미지를 줄이거나 지워 주세요")}},250)};
 
 /* ---------- 시트 그리기 ---------- */
@@ -792,12 +817,18 @@ function sheetHTML(){
     return`<div class="stk${on?" on":""}" data-stk="${x.id}" style="left:${x.x}px;top:${x.y}px;width:${x.w}px;transform:rotate(${x.r||0}deg)">${inner}${on?'<i class="hh rs" data-h="rs" data-html2canvas-ignore></i><i class="hh rt" data-h="rt" data-html2canvas-ignore>↻</i><i class="hh dl" data-h="dl" data-html2canvas-ignore>×</i>':""}</div>`}).join("");
   const free=P.show.free&&P.free?`<div class="fr">${esc(P.free)}</div>`:"";
   const ft=P.credit&&P.handle?`<div class="ft">@${esc(P.handle.replace(/^@/,""))} · PROFILE</div>`:"";
-  const A=SC("acct",acct),TW=SC("tw",tw),TS=SC("taste",taste+ng),PR=SC("pair",pair),CD=SC("cards",cards),MU=SC("music",music),NT=SC("nt",nt+free);
+  const A=SC("acct",acct),TW=SC("tw",tw),TS=SC("taste",taste),NGS=SC("ng",ng),PR=SC("pair",pair),CD=SC("cards",cards),MU=SC("music",music),NT=SC("nt",nt+free);
+  const SECS={acct:A,tw:TW,taste:TS,ng:NGS,pair:PR,cards:CD,music:MU,nt:NT},L=P.lay;
+  const put=ks=>{const v=ks.filter(k=>SECS[k]);let out="";for(let i=0;i<v.length;i++){const k=v[i],hf=L.w[k]==="half"&&L.w[v[i+1]]==="half";if(hf){out+=SECS[k].replace('<div class="sc sc-'+k+'"','<div class="sc sc-'+k+' wh"')+SECS[v[i+1]].replace('<div class="sc sc-'+v[i+1]+'"','<div class="sc sc-'+v[i+1]+' wh"');i++}else out+=SECS[k]}return out};
   if(P.skin==="panel"){const pnImg=P.pnPhoto&&P.hd?`background-image:url(${P.hd});background-position:${P.hdX}% ${P.hdY}%`:"";
     const pn=`<div class="pn"${pnImg?` data-img="hd" data-z="${P.hdZ||100}"`:""} style="${pnImg}">${prof}</div>`;
-    const pc=`<div class="pc">${A}${TW}${TS}${PR}${CD}${MU}${NT}</div>`;
+    const pc=`<div class="pc">${A}${TW}${TS}${NGS}${PR}${CD}${MU}${NT}</div>`;
     return{sty:sty+fontVars()+`;--pnk:${P.pnInk||(lum(pnImg?"#555555":ac)>.6?"#1E1B18":"#FFFFFF")}`,html:`<div class="fitw"><div class="cd">${pn}${pc}</div><div class="bar2"><span>@${esc((P.handle||"").replace(/^@/,""))}</span><span>${esc(P.barR==null?"PROFILE":P.barR)}</span></div></div>${stk}`}}
-  const body=h?`<div class="bd"><div>${prof}${A}${MU}${NT}</div><div>${PR}${TW}${TS}${CD}</div></div>`:`<div class="bd">${prof}${A}${TW}${TS}${PR}${CD}${MU}${NT}</div>`;
+  let body;
+  if(L.auto)body=h?`<div class="bd"><div>${prof}${A}${MU}${NT}</div><div>${PR}${TW}${TS}${NGS}${CD}</div></div>`:`<div class="bd">${prof}${A}${TW}${TS}${NGS}${PR}${CD}${MU}${NT}</div>`;
+  else if(h){const col=c=>put(L.order.filter(k=>(L.col[k]||"R")===c));const B=col("B");
+    body=`<div class="bd lay-h" style="grid-template-columns:minmax(0,${L.r||36}fr) minmax(0,${100-(L.r||36)}fr)"><div><div class="lay">${prof}${col("L")}</div></div><div><div class="lay">${col("R")}</div></div>${B?`<div class="lay lay-b">${B}</div>`:""}</div>`}
+  else body=`<div class="bd">${prof}<div class="lay">${put(L.order)}</div></div>`;
   const hn=esc((P.handle||"").replace(/^@/,""));
   const tk=`<div class="tk"><div><b>@${hn||"profile"}</b><br>ADMIT ONE · PROFILE</div><span class="bc">${bars(P.handle)}</span></div>`;
   const IC={home:'<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>',menu:'<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',globe:'<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg>',x:'<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',l:'<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg>',r:'<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg>',heart:'<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>'};
@@ -806,17 +837,23 @@ function sheetHTML(){
   const hm=`<div class="hm-top"><span>${esc(P.name)}의 홈</span><span>홈 · 프로필 · 다이어리 · 방명록</span></div>`;
   return{sty:sty+fontVars(),html:`<div class="fitw"><div class="cd">${win}${hm}${hd}${body}${tk}</div>${ft}</div>${stk}`}
 }
+/* 미리보기에서 끌어서 칸 너비 · 좌우 비율 바꾸기 (직접 배치일 때) */
+let rzS=null,rzRaf=0;
+function rzMount(){if(P.lay.auto||P.skin==="panel"||!P.lay.drag)return;
+  $$("#sheet .lay>.sc").forEach(sc=>{const k=(/sc-([a-z]+)/.exec(sc.className)||[])[1];if(!k)return;sc.style.position=sc.style.position||"relative";const g=document.createElement("i");g.className="rz";g.dataset.rz=k;g.setAttribute("data-html2canvas-ignore","");g.title="끌어서 전체 폭 / 반 폭";sc.appendChild(g)});
+  const bd=$("#sheet .bd.lay-h");if(bd){const c=bd.children;if(c.length>=2){bd.style.position="relative";const a=c[0].getBoundingClientRect(),b=c[1].getBoundingClientRect(),o=bd.getBoundingClientRect(),z=o.width/bd.offsetWidth||1;const g=document.createElement("i");g.className="rzc";g.setAttribute("data-html2canvas-ignore","");g.title="끌어서 왼쪽 : 오른쪽 너비";g.style.left=((a.right+b.left)/2-o.left)/z+"px";bd.appendChild(g)}}}
+function rzColKeys(k){const c=P.o==="h"?(P.lay.col[k]||"R"):null;const sh=k2=>{const el=$(`#sheet .sc-${k2}`);return!!el};return P.lay.order.filter(x=>(c?(P.lay.col[x]||"R")===c:true)&&sh(x))}
 function draw(){
   const s=$("#sheet"),r=sheetHTML();
   const W=Math.round((P.o==="h"?1000:600)/(+P.fs||1));
   s.setAttribute("style",r.sty+`;width:${W}px`);s.dataset.o=P.o;s.className="sheet sk-"+(P.skin||"paper")+(P.skin==="panel"?" pp-"+(P.pnPos||(P.o==="h"?"l":"t")):"")+(P.serif?" serif":"")+(P.sharp?" sharp":"")+(P.fh?" fh":"")+(P.show.hd?"":" nohd")+(P.show.av?"":" noav");s.innerHTML=r.html;
-  balance();
+  balance();rzMount();
   $$("#sheet .st .no").forEach((e,i)=>e.textContent=String(i+1).padStart(2,"0"));sizeImgs();fitRatio();
   $$("#oriSeg button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===P.o));
   fit();save()}
 /* 가로: 칸을 두 줄에 높이가 비슷하도록 자동으로 나눠 담아요 */
-function balance(){if(P.o!=="h")return;const cols=$$("#sheet .bd>div");if(cols.length!==2)return;
-  const order=["acct","tw","taste","pair","cards","music","nt"],secs=order.map(k=>$(`#sheet .sc-${k}`)).filter(Boolean);
+function balance(){if(P.o!=="h"||!P.lay.auto)return;const cols=$$("#sheet .bd>div");if(cols.length!==2)return;
+  const order=["acct","tw","taste","ng","pair","cards","music","nt"],secs=order.map(k=>$(`#sheet .sc-${k}`)).filter(Boolean);
   secs.forEach(x=>x.remove());
   const ch=c=>{const l=c.lastElementChild;return l?l.getBoundingClientRect().bottom-c.getBoundingClientRect().top:0};
   secs.forEach(x=>{(ch(cols[0])<=ch(cols[1])?cols[0]:cols[1]).appendChild(x)})}
@@ -875,7 +912,7 @@ function pane(){
     <label class="f">상태 한 줄 <span style="color:var(--faint)">· 이름 옆 작은 말풍선 (카오모지 등)</span></label><input type="text" data-k="mood" value="${esc(P.mood||"")}" placeholder="예: ʚ♡ɞ · (｡•̀ᴗ-)✧ · 비워 두면 안 보여요">
     <label class="f">자기소개</label><textarea data-k="bio">${esc(P.bio)}</textarea>
     <label class="f">배지 · 드림 성향 <span style="color:var(--faint)">· 자기소개 아래 동그란 칸. 눌러서 강조(색칠), ×로 지우기</span></label>
-    <div class="chips">${P.bdg.map((x,i)=>`<button class="chip" data-bdg="${i}" aria-pressed="${!!x.on}">${esc(x.t)}<span data-bdgdel="${i}" aria-label="지우기" style="opacity:.6;margin-left:2px">×</span></button>`).join("")}</div>
+    <div class="chips">${P.bdg.map((x,i)=>`<button class="chip" data-so="bdg:${i}" data-bdg="${i}" aria-pressed="${!!x.on}">${esc(x.t)}<span data-bdgdel="${i}" aria-label="지우기" style="opacity:.6;margin-left:2px">×</span></button>`).join("")}</div>
     <div class="addrow"><input type="text" id="bdgNew" placeholder="쉼표로 여러 개 (예: 소비 85 / 제작 15)"><button class="btn sm" id="bdgAdd">＋</button></div>
     <div class="pre">${BDG_PRE.map(t=>`<button type="button" data-bdgp="${esc(t)}" class="${P.bdg.some(x=>x.t===t)?"have":""}">${esc(t)}</button>`).join("")}</div>
     <label class="f">헤더 캡션 <span style="color:var(--faint)">· 헤더 위 작은 글</span></label><input type="text" data-k="cap" value="${esc(P.cap)}" placeholder="비워 두면 안 보여요">`;
@@ -885,16 +922,17 @@ function pane(){
     <p class="hint">예: 접속률, 활동 시간, 맞팔, 블언블, 지뢰, 하고 싶은 말 · 내용 칸은 줄바꿈해서 길게 써도 돼요.</p>`;
   if(tab==="tw")h=`<h3>트윗 성향<span class="sp"></span>${showTog("tw","시트에 보이기")}</h3>
     <div class="seg" style="margin-bottom:8px"><button data-twmode="tag" aria-pressed="${P.twMode!=="check"}">태그로 보기</button><button data-twmode="check" aria-pressed="${P.twMode==="check"}">체크 목록으로 보기</button></div>
-    <p class="hint" style="margin-bottom:10px">눌러서 켜고 끄세요. 꺼진 태그는 시트에 흐리게 보여요. 길게 누르거나 ×로 지울 수 있어요.</p>
-    <div class="chips">${P.tw.map((x,i)=>`<button class="chip" data-tw="${i}" aria-pressed="${!!x.on}">${esc(x.t)}<span data-twdel="${i}" aria-label="지우기" style="opacity:.6;margin-left:2px">×</span></button>`).join("")}</div>
+    <p class="hint" style="margin-bottom:10px">눌러서 켜고 끄세요. 꺼진 태그는 시트에 흐리게 보여요. ×로 지우고, 끌어서 순서를 바꿔요.</p>
+    <div class="chips">${P.tw.map((x,i)=>`<button class="chip" data-so="tw:${i}" data-tw="${i}" aria-pressed="${!!x.on}">${esc(x.t)}<span data-twdel="${i}" aria-label="지우기" style="opacity:.6;margin-left:2px">×</span></button>`).join("")}</div>
     <div class="addrow"><input type="text" id="twNew" placeholder="새 태그 · 쉼표로 여러 개 (예: 그림트, 낙서)"><button class="btn sm" id="twAdd">＋ 추가</button></div>
     <label class="f">계정 성향 빠른 추가</label><div class="pre">${TW_PRE.map(t=>`<button type="button" data-twp="${esc(t)}" class="${P.tw.some(x=>x.t===t&&x.on)?"have":""}">${esc(t)}</button>`).join("")}</div>
     <label class="tog"><input type="checkbox" id="twHideOff" ${P.twHideOff?"checked":""}> 꺼진 태그는 시트에서 숨기기</label>`;
   if(tab==="taste")h=`<h3>취향 태그<span class="sp"></span>${showTog("taste","시트에 보이기")}</h3>
     <div class="seg" style="margin-bottom:8px"><button data-tmode="tag" aria-pressed="${P.tasteMode!=="check"}">태그로 보기</button><button data-tmode="check" aria-pressed="${P.tasteMode==="check"}">체크 목록으로 보기</button></div>
     <p class="hint" style="margin-bottom:10px">태그를 누를 때마다 <b>좋아요 → 괜찮아요 → 지뢰 → 숨김</b> 순서로 바뀌어요. ‘태그 편집’에서 ★ 강조, 설명 달기, 태그 지우기를 할 수 있어요(설명은 비워 두면 안 보여요). 묶음은 오른쪽 ×로 지워요.</p>
-    ${P.taste.map((g,gi)=>`<div class="grp"><div class="gh"><input type="text" data-gt="${gi}" value="${esc(g.t)}"><select data-gsty="${gi}" aria-label="태그 모양" style="width:auto;flex:none">${[["","테두리"],["dash","점선"],["fill","채움"]].map(([k,n])=>`<option value="${k}" ${(g.sty||"")===k?"selected":""}>${n}</option>`).join("")}</select><button class="x" data-gdel="${gi}" aria-label="묶음 지우기">×</button></div>
-      <div class="chips">${g.tags.map((t,ti)=>`<button class="chip l${t.l}" data-tag="${gi}:${ti}" title="${["숨김","좋아요","괜찮아요","지뢰"][t.l]}">${esc(t.t)}</button>`).join("")}</div>
+    <div class="lgd"><span class="chip l1">좋아요</span><span class="chip l2">괜찮아요</span><span class="chip l3">지뢰</span><span class="chip l0">숨김</span><span class="lgt">· 끌어서 순서 바꾸기 · 오른쪽 칸은 시트에 보이는 태그 모양(진하게 / 연하게 / 점선)</span></div>
+    ${P.taste.map((g,gi)=>`<div class="grp"><div class="gh"><input type="text" data-gt="${gi}" value="${esc(g.t)}"><select data-gsty="${gi}" aria-label="태그 모양" style="width:auto;flex:none">${[["","진하게"],["fill","연하게"],["dash","점선"]].map(([k,n])=>`<option value="${k}" ${(g.sty||"")===k?"selected":""}>${n}</option>`).join("")}</select><button class="x" data-gdel="${gi}" aria-label="묶음 지우기">×</button></div>
+      <div class="chips">${g.tags.map((t,ti)=>`<button class="chip l${t.l}" data-so="tg${gi}:${ti}" data-tag="${gi}:${ti}" title="${["숨김","좋아요","괜찮아요","지뢰"][t.l]}">${esc(t.t)}</button>`).join("")}</div>
       ${openG.has(gi)?`<div style="margin-top:8px">${g.tags.map((t,ti)=>`<div class="kv" style="grid-template-columns:34px minmax(0,.8fr) minmax(0,1.6fr) 34px"><button class="x" data-tstar="${gi}:${ti}" aria-pressed="${!!t.s}" aria-label="강조" style="${t.s?"color:#C08A2B;border-color:#C08A2B":""}">★</button><span style="font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(t.t)}</span><input type="text" data-tdesc="${gi}:${ti}" value="${esc(t.d||"")}" placeholder="설명 (선택)"><button class="x" data-tdel="${gi}:${ti}" aria-label="${esc(t.t)} 태그 지우기">×</button></div>`).join("")}</div>`:""}
       <div class="addrow"><button class="btn sm" data-gopen="${gi}">${openG.has(gi)?"접기":"태그 편집"}</button><input type="text" data-tnew="${gi}" placeholder="태그 추가 · 쉼표로 여러 개"><button class="btn sm" data-tadd="${gi}">＋</button></div></div>`).join("")}
     ${P.taste.length?"":`<p class="hint" style="margin:4px 0 10px">아직 묶음이 없어요. 아래에서 묶음을 골라 넣거나 직접 만들어 주세요.</p>`}
@@ -903,12 +941,12 @@ function pane(){
     <label class="f">CP 성향 빠른 추가 <span style="color:var(--faint)">· ‘CP 성향’ 묶음에 들어가요</span></label><div class="pre">${CP_PRE.map(t=>`<button type="button" data-cpp="${t}" class="${P.taste.some(g=>g.tags.some(x=>x.t===t&&x.l))?"have":""}">${t}</button>`).join("")}</div>
     <h3>지양 칸<span class="sp"></span>${showTog("ng","시트에 보이기")}</h3>
     <div class="seg" style="margin-bottom:8px"><button data-ngmode="tag" aria-pressed="${P.ngMode!=="check"}">태그로 보기</button><button data-ngmode="check" aria-pressed="${P.ngMode==="check"}">체크 목록으로 보기</button></div>
-    <p class="hint" style="margin-bottom:8px">피하고 싶은 소재를 점선 상자로 따로 보여 줘요. 항목을 눌러 NG로 고르면 색칠(체크 목록은 ✕)되고, ×로 지워요.</p>
+    <p class="hint" style="margin-bottom:8px">피하고 싶은 소재를 점선 상자로 따로 보여 줘요. 항목을 눌러 NG로 고르면 색칠(체크 목록은 ✕)되고, ×로 지워요. 끌어서 순서를 바꿀 수 있어요.</p>
     <label class="f">제목 <span style="color:var(--faint)">· 비워 두면 NG / 지양 (꾸미기 > 소제목 표기를 따라가요)</span></label><input type="text" data-ng="t" value="${esc(P.ng.t)}" placeholder="비워 두면 자동">
-    <div class="chips" style="margin-top:8px">${P.ng.tags.map((t,i)=>`<button class="chip" data-ngsel="${i}" aria-pressed="${P.ng.sel.includes(t)}">${esc(t)}<span data-ngdel="${i}" aria-label="지우기" style="opacity:.6;margin-left:2px">×</span></button>`).join("")}</div>
+    <div class="chips" style="margin-top:8px">${P.ng.tags.map((t,i)=>`<button class="chip" data-so="ng:${i}" data-ngsel="${i}" aria-pressed="${P.ng.sel.includes(t)}">${esc(t)}<span data-ngdel="${i}" aria-label="지우기" style="opacity:.6;margin-left:2px">×</span></button>`).join("")}</div>
     <div class="addrow"><input type="text" id="ngNew" placeholder="쉼표로 여러 개 (예: 고어, 수위)"><button class="btn sm" id="ngAdd">＋</button></div>
     <label class="f">NG를 만나면 <span style="color:var(--faint)">· 눌러서 고르기(색칠), ×로 지우기</span></label>
-    <div class="chips">${P.ng.act.map((x,i)=>`<button class="chip" data-ngact="${i}" aria-pressed="${!!x.on}">${esc(x.t)}<span data-ngactdel="${i}" aria-label="지우기" style="opacity:.6;margin-left:2px">×</span></button>`).join("")}</div>
+    <div class="chips">${P.ng.act.map((x,i)=>`<button class="chip" data-so="ngact:${i}" data-ngact="${i}" aria-pressed="${!!x.on}">${esc(x.t)}<span data-ngactdel="${i}" aria-label="지우기" style="opacity:.6;margin-left:2px">×</span></button>`).join("")}</div>
     <div class="addrow"><input type="text" id="ngActNew" placeholder="쉼표로 여러 개 (예: 뮤트, 언팔)"><button class="btn sm" id="ngActAdd">＋</button></div>
     <label class="f">한마디</label><textarea data-ng="b" placeholder="예: 블언블 해 주셔도 괜찮아요" style="min-height:52px">${esc(P.ng.b)}</textarea>`;
   if(tab==="pair"){const m=P.pair.main;h=`<h3>메인 페어<span class="sp"></span>${showTog("pair","시트에 보이기")}</h3>
@@ -952,6 +990,15 @@ function pane(){
     <h3>색</h3><div class="sw" id="palSw">${PAL.map(p=>`<button data-p="${p.id}" aria-pressed="${P.pal===p.id}"><i style="background:linear-gradient(90deg,${p.bg} 0 34%,${p.cd} 34% 67%,${p.ac} 67%)"></i>${p.n}</button>`).join("")}</div>
     <label class="f">포인트색</label><div style="display:flex;gap:8px;align-items:center"><input type="color" id="accIn" value="${P.acc||(PAL.find(p=>p.id===P.pal)||PAL[0]).ac}" style="width:44px;height:34px;border:1px solid var(--line2);border-radius:8px;background:none;padding:2px"><button class="btn sm" id="accReset">색 테마 기본값</button></div>
     <label class="f">글씨색</label><div style="display:flex;gap:8px;align-items:center"><input type="color" id="inkIn" value="${P.ink||(PAL.find(p=>p.id===P.pal)||PAL[0]).ik}" style="width:44px;height:34px;border:1px solid var(--line2);border-radius:8px;background:none;padding:2px"><button class="btn sm" id="inkReset">색 테마 기본값</button></div>
+    <h3>배치</h3>
+    <div class="seg"><button data-layauto="1" aria-pressed="${P.lay.auto}">자동 배치</button><button data-layauto="0" aria-pressed="${!P.lay.auto}">직접 배치</button></div>
+    ${P.lay.auto?`<p class="hint">칸을 알아서 나눠 놓아요. ‘직접 배치’를 고르면 순서와 너비를 정할 수 있어요.</p>`:`<p class="hint">↑↓로 순서를 바꾸고, 너비를 고르세요. 반 폭 칸 두 개가 이어지면 한 줄에 나란히 놓이고 높이도 맞춰져요.${P.o==="h"?" 가로 시트는 왼쪽 · 오른쪽 · 아래(전체 폭) 중 놓을 곳도 골라요.":""}</p>
+    ${P.o==="h"?`<label class="f">왼쪽 : 오른쪽 너비</label><div class="seg">${[[30,"3:7"],[36,"기본"],[40,"4:6"],[50,"5:5"],[60,"6:4"]].map(([v,n])=>`<button data-layr="${v}" aria-pressed="${+P.lay.r===v}">${n}</button>`).join("")}</div>`:""}
+    <label class="tog"><input type="checkbox" id="layDrag" ${P.lay.drag?"checked":""}> 미리보기에서 끌어서 조절 <span style="color:var(--faint)">· 칸 오른쪽 손잡이로 전체/반 폭${P.o==="h"?", 가운데 세로 막대로 좌우 너비":""}</span></label>
+    <div class="layl">${P.lay.order.map((k,i)=>{const nm=(LAY_K.find(x=>x[0]===k)||[k,k])[1],on=k==="music"?P.show.music:k==="nt"?(P.show.notice||P.show.free):k==="ng"?P.show.ng:P.show[k]!==false;return`<div class="layr${on?"":" off"}"><span class="ln">${nm}${on?"":" <small>(숨김)</small>"}</span>
+      <span class="la"><button class="btn sm" data-layup="${i}" ${i?"":"disabled"} aria-label="위로">↑</button><button class="btn sm" data-laydn="${i}" ${i<P.lay.order.length-1?"":"disabled"} aria-label="아래로">↓</button></span>
+      <span class="seg sm">${[["full","전체"],["half","반"]].map(([v,n])=>`<button data-layw="${k}:${v}" aria-pressed="${(P.lay.w[k]||"full")===v}">${n}</button>`).join("")}</span>
+      ${P.o==="h"?`<span class="seg sm">${[["L","왼쪽"],["R","오른쪽"],["B","아래"]].map(([v,n])=>`<button data-layc="${k}:${v}" aria-pressed="${(P.lay.col[k]||"R")===v}">${n}</button>`).join("")}</span>`:""}</div>`}).join("")}</div>`}
     <h3>모양</h3>
     <label class="f">소제목 표기</label><div class="seg" id="stLangSeg">${[["en","영문"],["ko","한글"],["both","영문 + 한글"],["custom","직접 쓰기"]].map(([k,n])=>`<button data-stlang="${k}" aria-pressed="${(P.stLang||"en")===k}">${n}</button>`).join("")}</div>
     <p class="hint">ABOUT · TWEETS · TASTE · NG · PAIR · NOTICE 처럼 영문으로 쓰거나, 한글로 쓰거나, 둘을 나란히 쓸 수 있어요. ‘직접 쓰기’를 고르면 소제목을 하나씩 원하는 말로 바꿔요.</p>
@@ -982,6 +1029,21 @@ function pane(){
 
 /* ---------- 입력 처리 ---------- */
 const pane$=$("#pane");
+/* 끌어서 순서 바꾸기: 태그 · NG · 대처 · 배지 · 트윗 성향 */
+let so=null,soBlock=false;
+const soArr=k=>k==="tw"?P.tw:k==="ng"?P.ng.tags:k==="ngact"?P.ng.act:k==="bdg"?P.bdg:k.startsWith("tg")?(P.taste[+k.slice(2)]||{}).tags:null;
+pane$.addEventListener("pointerdown",e=>{const c=e.target.closest("[data-so]");if(!c||e.target.closest("[data-twdel],[data-ngdel],[data-ngactdel],[data-bdgdel]"))return;
+  so={el:c,key:c.dataset.so,x:e.clientX,y:e.clientY,on:false,touch:e.pointerType==="touch",t0:Date.now()};
+  if(so.touch)so.timer=setTimeout(()=>{if(so&&!so.on){so.on=true;so.el.classList.add("soing");try{navigator.vibrate&&navigator.vibrate(10)}catch(_){}}},320)});
+addEventListener("touchmove",e=>{if(so&&so.on)e.preventDefault()},{passive:false});
+addEventListener("pointermove",e=>{if(!so)return;const dx=e.clientX-so.x,dy=e.clientY-so.y;
+  if(!so.on){if(Math.hypot(dx,dy)<8)return;if(so.touch){clearTimeout(so.timer);so=null;return}so.on=true;so.el.classList.add("soing")}
+  e.preventDefault();so.el.style.transform=`translate(${dx}px,${dy}px)`;
+  let best=null,bd=1e9;so.el.parentElement.querySelectorAll("[data-so]").forEach(x=>{if(x===so.el)return;const r=x.getBoundingClientRect(),d=Math.hypot(r.left+r.width/2-e.clientX,r.top+r.height/2-e.clientY);if(d<bd){bd=d;best=x}});
+  so.el.parentElement.querySelectorAll(".sotgt").forEach(x=>x.classList.remove("sotgt"));if(best&&bd<90){best.classList.add("sotgt");so.tgt=best}else so.tgt=null},{passive:false});
+const soEnd=()=>{if(!so)return;const s=so;so=null;clearTimeout(s.timer);if(!s.on)return;soBlock=true;setTimeout(()=>soBlock=false,60);
+  const[k,i]=s.key.split(":"),a=soArr(k);if(s.tgt&&a){const j=+s.tgt.dataset.so.split(":")[1],[m]=a.splice(+i,1);a.splice(j,0,m);draw();pane()}else{s.el.style.transform="";s.el.classList.remove("soing")}};
+addEventListener("pointerup",soEnd);addEventListener("pointercancel",()=>{if(so&&!so.on){clearTimeout(so.timer);so=null}});
 pane$.addEventListener("input",e=>{const t=e.target;
   if(t.dataset.k){P[t.dataset.k]=t.value;draw();return}
   if(t.dataset.acct!=null){P.acct[+t.dataset.acct][t.dataset.f]=t.value;draw();return}
@@ -1006,13 +1068,14 @@ pane$.addEventListener("change",e=>{const t=e.target;
   if(t.id==="twHideOff"){P.twHideOff=t.checked;draw()}
   if(t.id==="pnPhoto"){P.pnPhoto=t.checked;draw()}
   if(t.id==="clearTog"){P.clearBg=t.checked;save();toast(t.checked?"PNG를 카드만 투명 배경으로 저장해요":"바깥 배경까지 저장해요")}
+  if(t.id==="layDrag"){P.lay.drag=t.checked;draw();return}
   if(t.id==="pairNoImg"){P.pair.noImg=t.checked;draw()}
   if(t.id==="fhSel"){P.fh=t.value;draw()}
   if(t.id==="fbSel"){P.fb=t.value;draw();if(window.SCRAP_COMMON&&SCRAP_COMMON.font)SCRAP_COMMON.font.set(t.value,{quiet:true,from:"profile"})}
   if(t.id==="dragTog"){$("#pv").classList.toggle("drag",t.checked);toast(t.checked?"미리보기에서 사진을 끌어 위치를 옮기세요":"위치 옮기기를 껐어요")}});
 addEventListener("scrap-font",e=>{const f=e.detail&&e.detail.font;if(!f||e.detail.from==="profile"||P.fb===f)return;P.fb=f;draw();if(tab==="deco")pane()});
 pane$.addEventListener("keydown",e=>{if(e.key!=="Enter")return;const t=e.target;if(t.id==="twNew"){e.preventDefault();$("#twAdd").click()}if(t.id==="ngNew"){e.preventDefault();$("#ngAdd").click()}if(t.dataset.tnew!=null){e.preventDefault();pane$.querySelector(`[data-tadd="${t.dataset.tnew}"]`).click()}});
-pane$.addEventListener("click",e=>{const b=e.target.closest("button,[data-twdel],[data-ngactdel],[data-ngdel],[data-bdgdel]");if(!b)return;const d=b.dataset;
+pane$.addEventListener("click",e=>{if(soBlock){e.preventDefault();return}const b=e.target.closest("button,[data-twdel],[data-ngactdel],[data-ngdel],[data-bdgdel]");if(!b)return;const d=b.dataset;
   if(d.twdel!=null){e.stopPropagation();P.tw.splice(+d.twdel,1);draw();pane();return}
   if(d.tw!=null){P.tw[+d.tw].on=!P.tw[+d.tw].on;draw();pane();return}
   if(b.id==="twAdd"){const vs=splitTags($("#twNew").value);if(!vs.length)return toast("태그 이름을 적어 주세요");vs.forEach(v=>{const o=P.tw.find(x=>x.t===v);if(o)o.on=true;else P.tw.push({t:v,on:true})});draw();pane();$("#twNew").focus();return}
@@ -1060,6 +1123,11 @@ pane$.addEventListener("click",e=>{const b=e.target.closest("button,[data-twdel]
   if(d.ratio){P.ratio=d.ratio;draw();pane();return}
   if(d.fs){P.fs=+d.fs;draw();pane();return}
   if(d.tmode){P.tasteMode=d.tmode;draw();pane();return}
+  if(d.layauto!=null){P.lay.auto=d.layauto==="1";draw();pane();return}
+  if(d.layr!=null){P.lay.r=+d.layr;draw();pane();return}
+  if(d.layup!=null||d.laydn!=null){const o=P.lay.order,i=+(d.layup??d.laydn),j=d.layup!=null?i-1:i+1;if(j>=0&&j<o.length){[o[i],o[j]]=[o[j],o[i]];draw();pane()}return}
+  if(d.layw){const[k,v]=d.layw.split(":");P.lay.w[k]=v;draw();pane();return}
+  if(d.layc){const[k,v]=d.layc.split(":");P.lay.col[k]=v;draw();pane();return}
   if(d.stlang){P.stLang=d.stlang;draw();pane();return}
   if(d.twmode){P.twMode=d.twmode;draw();pane();return}
   if(d.ngmode){P.ngMode=d.ngmode;draw();pane();return}
@@ -1092,7 +1160,17 @@ $("#fileIn").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{
 let drag=null;
 const kScale=()=>$("#scaler").getBoundingClientRect().width/$("#sheet").offsetWidth;
 let sk=null;
-$("#sheet").addEventListener("pointerdown",e=>{
+$("#sheet").addEventListener("pointermove",e=>{if(!rzS)return;e.preventDefault();
+  if(rzS.col){const bd=$("#sheet .bd.lay-h");if(!bd)return;const o=bd.getBoundingClientRect(),r=Math.max(25,Math.min(75,Math.round((e.clientX-o.left)/o.width*100)));if(r!==P.lay.r){P.lay.r=r;cancelAnimationFrame(rzRaf);rzRaf=requestAnimationFrame(()=>draw())}return}
+  const lay=$(`#sheet .sc-${rzS.k}`)?.parentElement;if(!lay)return;const o=lay.getBoundingClientRect(),half=(e.clientX-o.left)/o.width<.62;const k=rzS.k,cur=P.lay.w[k]==="half"&&$(`#sheet .sc-${k}`).classList.contains("wh");
+  if(half===cur)return;
+  if(half){const ks=rzColKeys(k),i=ks.indexOf(k);P.lay.w[k]="half";const nb=ks[i+1]&&!$(`#sheet .sc-${ks[i+1]}`).classList.contains("wh")?ks[i+1]:ks[i-1]&&!$(`#sheet .sc-${ks[i-1]}`).classList.contains("wh")?ks[i-1]:null;if(nb)P.lay.w[nb]="half"}
+  else P.lay.w[k]="full";
+  draw()},{passive:false});
+addEventListener("pointerup",()=>{if(!rzS)return;rzS=null;document.body.classList.remove("rzing");if(tab==="deco")pane()});
+addEventListener("pointerdown",e=>{
+  const rzh=e.target.closest(".rz,.rzc");
+  if(rzh){e.preventDefault();e.stopPropagation();if(rzh.classList.contains("rzc"))rzS={col:1};else{const sc=rzh.parentElement,lay=sc.parentElement;rzS={k:rzh.dataset.rz,lay:lay.getBoundingClientRect()}}document.body.classList.add("rzing");return}
   /* 스티커: 고르기 · 옮기기 · 크기 · 회전 · 지우기 */
   const se=e.target.closest("[data-stk]");
   if(se){e.preventDefault();const id=se.dataset.stk,h=e.target.closest("[data-h]");
