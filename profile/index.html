@@ -498,6 +498,12 @@ html.L-pc .pv{position:sticky;top:72px}
 .sk-mac .nm .mood{display:none}
 
 .sheet .ng .tg.on{background:var(--ac);border-color:var(--ac);color:var(--cd)}
+.sheet .ng .tg.l3{border-style:dashed;color:var(--sb);text-decoration:line-through;text-decoration-color:var(--ac)}
+.sheet .bdg span.l3{text-decoration:line-through;opacity:.6}
+.sheet .bdg.gs-fill span{background:var(--acs);border-color:transparent;color:var(--ac)}
+.sheet .bdg.gs-fill span.on{background:var(--acs2);color:var(--ac)}
+.sheet .bdg.gs-dash span{background:transparent;border:1.5px dashed var(--ac);color:var(--ac)}
+.sheet .bdg.gs-dash span.on{background:var(--acs);color:var(--ac)}
 .sheet .ci.cx.on i{background:var(--ac);color:var(--cd)}
 .sheet .nga{display:flex;align-items:flex-start;gap:6px;margin-top:8px}.sheet .nga .arw{color:var(--ac);font-weight:700;line-height:1.9;flex:none}.sheet .nga .tags,.sheet .nga .ck{margin-top:0;flex:1}.sheet .nga .ck{grid-template-columns:repeat(3,minmax(0,1fr))}
 /* 티켓: 양옆 홈 + 절취선 + 바코드 꼬리 */
@@ -785,7 +791,11 @@ const BDG_PRE=["오픈","온리","반오픈","CBC","1t1d","이입","반이입","
 const splitTags=v=>String(v||"").split(/[,，、\n]/).map(x=>x.trim()).filter(Boolean);
 const LAY_K=[["acct","ABOUT · 계정"],["tw","TWEETS · 트윗 성향"],["taste","TASTE · 취향"],["ng","NG · 지양"],["pair","PAIR · 페어"],["cards","FAVORITES · 캐릭터 앨범"],["music","음악"],["nt","NOTICE · 공지 · 자유"]];
 function fixLay(){const L=P.lay&&typeof P.lay==="object"?P.lay:{};L.auto=L.auto!==false;L.order=Array.isArray(L.order)?L.order.filter(k=>LAY_K.some(x=>x[0]===k)):[];LAY_K.forEach(([k])=>{if(!L.order.includes(k))L.order.push(k)});L.w=L.w||{};L.col=L.col||{acct:"L",music:"L",nt:"L"};L.r=L.r||36;if(L.drag==null)L.drag=true;P.lay=L}
-function fixP(){const d=def();P.show=Object.assign(d.show,P.show||{});P.ng=Object.assign(d.ng,P.ng||{});if(!Array.isArray(P.ng.act))P.ng.act=[];if(!Array.isArray(P.ng.sel))P.ng.sel=P.ng.tags.slice();P.pair=Object.assign(d.pair,P.pair||{});P.pair.main=Object.assign(d.pair.main,P.pair.main||{});P.pair.subs=P.pair.subs||[];P.music=Object.assign(d.music,P.music||{});P.stk=P.stk||[];if(!Array.isArray(P.bdg))P.bdg=[];if(P.mood==null)P.mood="";P.fb=P.fb||"Pretendard"}
+const LV=x=>x.l!=null?x.l:(x.on?1:2),NX=l=>l===0?1:l===3?0:l+1,setL=(x,l)=>{x.l=l;x.on=l===1};
+const ngL=t=>P.ng.sel.includes(t)?1:(P.ng.lv[t]!=null?P.ng.lv[t]:2);
+function ngSetL(t,l){P.ng.sel=P.ng.sel.filter(x=>x!==t);if(l===1)P.ng.sel.push(t);else P.ng.lv[t]=l}
+const GSTY=k=>P.sty&&P.sty[k]?" gs-"+P.sty[k]:"";
+function fixP(){const d=def();P.show=Object.assign(d.show,P.show||{});P.ng=Object.assign(d.ng,P.ng||{});if(!Array.isArray(P.ng.act))P.ng.act=[];if(!Array.isArray(P.ng.sel))P.ng.sel=P.ng.tags.slice();P.pair=Object.assign(d.pair,P.pair||{});P.pair.main=Object.assign(d.pair.main,P.pair.main||{});P.pair.subs=P.pair.subs||[];P.music=Object.assign(d.music,P.music||{});P.stk=P.stk||[];if(!Array.isArray(P.bdg))P.bdg=[];if(P.mood==null)P.mood="";P.fb=P.fb||"Pretendard";P.sty=Object.assign({tw:"",ng:"",na:"",bdg:""},P.sty||{});P.ng.lv=P.ng.lv||{};(P.tw||[]).forEach(x=>{if(x.l==null)setL(x,x.on?1:P.twHideOff?0:2)});P.twHideOff=false}
 let P;try{P=Object.assign(def(),JSON.parse(localStorage.getItem(KEY)||"null")||{})}catch(e){P=def()}
 fixP();fixLay();
 let saveT=0;const save=()=>{clearTimeout(saveT);saveT=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){toast("저장 공간이 부족해요 · 이미지를 줄이거나 지워 주세요")}},250)};
@@ -815,16 +825,18 @@ function sheetHTML(){
   const ST=t=>`<div class="st"><i class="no"></i>${t}</div>`,SC=(k,h)=>h?`<div class="sc sc-${k}">${h}</div>`:"";
   const prof=`<div class="pf">${P.show.av?`<div class="av" data-img="av" data-z="${P.avZ||100}" style="${imgSty(P.av,P.avX,P.avY)}">${P.av?"":esc(ini)}</div>`:""}
     <div class="nm">${esc(P.name)}${P.age?`<span class="age">${esc(P.age)}</span>`:""}${P.mood?`<span class="mood">${esc(P.mood)}</span>`:""}</div>${P.handle?`<div class="hn">@${esc(P.handle.replace(/^@/,""))}</div>`:""}
-    ${P.bio?`<div class="bio" data-rich="bio">${rich(P.bio)}</div>`:""}${P.bdg.length?`<div class="bdg">${P.bdg.map(x=>`<span class="${x.on?"on":""}">${esc(x.t)}</span>`).join("")}</div>`:""}<div class="vis">TODAY <b>${esc(P.today||"12")}</b> · TOTAL <b>${esc(P.total||"3,402")}</b></div></div>`;
+    ${P.bio?`<div class="bio" data-rich="bio">${rich(P.bio)}</div>`:""}${P.bdg.some(x=>LV(x))?`<div class="bdg${GSTY("bdg")}">${P.bdg.filter(x=>LV(x)).map(x=>`<span class="l${LV(x)}${LV(x)===1?" on":""}">${esc(x.t)}</span>`).join("")}</div>`:""}<div class="vis">TODAY <b>${esc(P.today||"12")}</b> · TOTAL <b>${esc(P.total||"3,402")}</b></div></div>`;
   const acct=P.show.acct&&P.acct.some(r=>r.k||r.v)?`${ST(STL("acct"))}<dl class="rows">${P.acct.filter(r=>r.k||r.v).map(r=>`<dt>${esc(r.k)}</dt><dd data-rich="acct:${P.acct.indexOf(r)}">${rich(r.v)}</dd>`).join("")}</dl>`:"";
-  const twL=P.tw.filter(x=>x.on||!P.twHideOff);const tw=P.show.tw&&twL.length?`${ST(STL("tw"))}${P.twMode==="check"?`<div class="ck">${twL.map(x=>`<span class="ci ${x.on?"c1":"c0"}"><i>${x.on?"✓":""}</i>${esc(x.t)}</span>`).join("")}</div>`:`<div class="tags">${twL.map(x=>`<span class="tg ${x.on?"on":"off"}">${esc(x.t)}</span>`).join("")}</div>`}`:"";
+  const lvTag=(t,l)=>`<span class="tg l${l}${l===1?" on":""}">${esc(t)}</span>`,lvCk=(t,l)=>`<span class="ci c${l}"><i>${l===1?"✓":l===3?"✕":""}</i>${esc(t)}</span>`;
+  const lvList=(arr,ck,k)=>ck?`<div class="ck">${arr.map(([t,l])=>lvCk(t,l)).join("")}</div>`:`<div class="tags${GSTY(k)}">${arr.map(([t,l])=>lvTag(t,l)).join("")}</div>`;
+  const twL=P.tw.map(x=>[x.t,LV(x)]).filter(a=>a[1]);const tw=P.show.tw&&twL.length?`${ST(STL("tw"))}${lvList(twL,P.twMode==="check","tw")}`:"";
   let used=new Set();const ck=P.tasteMode==="check";
   const tagHtml=t=>{used.add(t.l);return ck?`<span class="ci c${t.l}${t.s?" hl":""}"><i>${t.l===1?"✓":t.l===3?"✕":""}</i>${t.s?"★ ":""}${esc(t.t)}</span>`:`<span class="tg l${t.l}${t.s?" hl":""}">${t.s?"★ ":""}${esc(t.t)}</span>`};
   const descs=g=>{const ds=g.tags.filter(t=>t.l&&t.d);return ds.length?`<div class="gds">${ds.map(t=>`<div><b class="${t.s?"s":""}">${t.s?"★ ":""}${esc(t.t)}</b>${esc(t.d)}</div>`).join("")}</div>`:""};
   const taste=P.show.taste&&P.taste.some(g=>g.tags.some(t=>t.l))?`${ST(STL("taste"))}${P.taste.filter(g=>g.tags.some(t=>t.l)).map(g=>`<div class="gt">${esc(g.t)}</div><div class="${ck?"ck":"tags"}${g.sty?" gs-"+g.sty:""}">${g.tags.filter(t=>t.l).map(tagHtml).join("")}</div>${descs(g)}`).join("")}${used.size>1||used.has(2)||used.has(3)?`<div class="lg">${ck?"✓ 좋아요 · □ 괜찮아요 · ✕ 지뢰":"채움 좋아요 · 테두리 괜찮아요 · 취소선 지뢰"}</div>`:""}`:"";
   const albL=P.cards.filter(c=>c.k==="img");const cards=P.show.cards&&albL.length?`${ST(STL("cards"))}<div class="alb">${albL.map(c=>`<div class="ac"><div class="ai" ${c.img?`data-img="c:${c.id}" data-z="${c.z||100}"`:""} style="${imgSty(c.img,c.x,c.y)}">${c.img?"":esc((c.t||"?").trim().slice(0,1))}</div>${c.t?`<div class="an">${esc(c.t)}</div>`:""}${c.s?`<div class="as">${esc(c.s)}</div>`:""}</div>`).join("")}</div>`:"";
   const nt=P.show.notice&&(P.nt.t||P.nt.b)?`<div class="nt"><b>▲ ${STL("nt")}</b>${P.nt.tm?`<small>${esc(P.nt.tm)}</small>`:""}${P.nt.b?`<p data-rich="nt">${rich(P.nt.b)}</p>`:""}</div>`:"";
-  const ng=P.show.ng&&(P.ng.tags.length||P.ng.b)?`<div class="ng"><b>⊘ ${STL("ng")}</b>${P.ng.tags.length?(P.ngMode==="check"?`<div class="ck">${P.ng.tags.map(t=>P.ng.sel.includes(t)?`<span class="ci cx on"><i>✕</i>${esc(t)}</span>`:`<span class="ci c0"><i></i>${esc(t)}</span>`).join("")}</div>`:`<div class="tags">${P.ng.tags.map(t=>`<span class="tg${P.ng.sel.includes(t)?" on":""}">${esc(t)}</span>`).join("")}</div>`):""}${P.ng.act&&P.ng.act.length?`<div class="nga"><span class="arw">↳</span>${P.ngMode==="check"?`<div class="ck">${P.ng.act.map(x=>`<span class="ci ${x.on?"c1":"c0"}"><i>${x.on?"✓":""}</i>${esc(x.t)}</span>`).join("")}</div>`:`<div class="tags">${P.ng.act.map(x=>`<span class="tg ${x.on?"on":""}">${esc(x.t)}</span>`).join("")}</div>`}</div>`:""}${P.ng.b?`<p data-rich="ngb">${rich(P.ng.b)}</p>`:""}</div>`:"";
+  const ngT=P.ng.tags.map(t=>[t,ngL(t)]).filter(a=>a[1]),ngA=(P.ng.act||[]).map(x=>[x.t,LV(x)]).filter(a=>a[1]);const ng=P.show.ng&&(ngT.length||ngA.length||P.ng.b)?`<div class="ng"><b>⊘ ${STL("ng")}</b>${ngT.length?(P.ngMode==="check"?`<div class="ck">${ngT.map(([t,l])=>l===1?`<span class="ci cx on"><i>✕</i>${esc(t)}</span>`:l===3?lvCk(t,3):`<span class="ci c0"><i></i>${esc(t)}</span>`).join("")}</div>`:lvList(ngT,false,"ng")):""}${ngA.length?`<div class="nga"><span class="arw">↳</span>${lvList(ngA,P.ngMode==="check","na")}</div>`:""}${P.ng.b?`<p data-rich="ngb">${rich(P.ng.b)}</p>`:""}</div>`:"";
   const pm=P.pair.main,pair=P.show.pair&&(pm.a||pm.b||pm.img||P.pair.subs.length)?`${ST(STL("pair"))}<div class="pm">${pm.img&&!P.pair.noImg?`<div class="pmi" data-img="pair" data-z="${pm.z||100}" style="${imgSty(pm.img,pm.x,pm.y)}"></div>`:""}${pm.c?`<div class="pmc">${esc(pm.c)}</div>`:""}<div class="pmt"><b>${esc(pm.a)}</b>${pm.a&&pm.b?'<span class="px">×</span>':""}<b>${esc(pm.b)}</b>${pm.n?`<small>${esc(pm.n)}</small>`:""}</div></div>${P.pair.subs.filter(x=>x.a||x.b).length?`<div class="ps">${P.pair.subs.filter(x=>x.a||x.b).map(x=>`<span>${esc(x.a)}${x.a&&x.b?"<i>×</i>":""}${esc(x.b)}${x.n?`<em>${esc(x.n)}</em>`:""}${x.c?`<em class="c">${esc(x.c)}</em>`:""}</span>`).join("")}</div>`:""}`:"";
   const mu=P.music,tsec=v=>{const m=/^(\d+):(\d{1,2})$/.exec(String(v||"").trim());return m?+m[1]*60+ +m[2]:0},pct=tsec(mu.len)?Math.min(100,Math.round(tsec(mu.cur)/tsec(mu.len)*100)):35;
   const music=P.show.music?`<div class="mb"><div class="mbc" data-img="music" data-z="${mu.z||100}" style="${imgSty(mu.img,mu.x,mu.y)}">${mu.img?"":"♪"}</div><div class="mbl">NOW PLAYING</div><div class="mbt">${esc(mu.t)}${mu.a?`<small>${esc(mu.a)}</small>`:""}</div><div class="mbp"><i style="width:${pct}%"></i></div><div class="mbtm"><span>${esc(mu.cur)}</span><span>${esc(mu.len)}</span></div><div class="mbk"><span>⇄</span><span>◁◁</span><span>‖</span><span>▷▷</span><span>↻</span></div></div>`:"";
@@ -854,9 +866,11 @@ function sheetHTML(){
 }
 
 /* ---------- 글자 꾸미기: 항목 통째로(색·두께·크기) + 긴 글 일부(굵게·밑줄·색·형광펜) ---------- */
+const STY_OPT=[["","진하게"],["fill","연하게"],["dash","점선"]];
+const lvLgd=(k,taste)=>`<div class="lgd"><span class="chip l1">${taste?"좋아요":"강조"}</span><span class="chip l2">${taste?"괜찮아요":"보통"}</span><span class="chip l3">${taste?"지뢰":"취소선"}</span><span class="chip l0">숨김</span>${k?`<select data-lsty="${k}" aria-label="태그 모양" style="width:auto;flex:none;height:28px;font-size:12.5px;padding:0 26px 0 10px">${STY_OPT.map(([v,n])=>`<option value="${v}" ${(P.sty[k]||"")===v?"selected":""}>${n}</option>`).join("")}</select>`:""}<span class="lgt">· 누를 때마다 차례로 바뀌어요 · 끌어서 순서 바꾸기</span></div>`;
 const TOK=/\[(\/?)(b|u|c|h)(?:=(#[0-9a-fA-F]{3,8}))?\]/g;
 function rich(src){src=String(src||"");let out="",last=0;const st={b:0,u:0,c:[],h:[]};
-  const emit=t=>{if(!t)return;const c=[];if(st.b)c.push("font-weight:700");if(st.u)c.push("text-decoration:underline;text-underline-offset:3px");if(st.c.length)c.push("color:"+st.c[st.c.length-1]);if(st.h.length)c.push("background:"+st.h[st.h.length-1]+";border-radius:3px;padding:0 2px");out+=c.length?`<span style="${c.join(";")}">${esc(t)}</span>`:esc(t)};
+  const emit=t=>{if(!t)return;const c=[];if(st.b)c.push("font-weight:700");if(st.u)c.push("text-decoration:underline;text-underline-offset:3px");if(st.c.length)c.push("color:"+st.c[st.c.length-1]);if(st.h.length)c.push("background:linear-gradient(transparent 42%,"+st.h[st.h.length-1]+" 42%);padding:0 1px");out+=c.length?`<span${st.h.length?' class="hlm"':""} style="${c.join(";")}">${esc(t)}</span>`:esc(t)};
   src.replace(TOK,(m,cl,k,v,off)=>{emit(src.slice(last,off));last=off+m.length;if(k==="b"||k==="u")st[k]=Math.max(0,st[k]+(cl?-1:1));else if(cl)st[k].pop();else st[k].push(v||"#000");return m});emit(src.slice(last));return out}
 const plain=src=>String(src||"").replace(TOK,"");
 function srcAt(src,p,after){let n=0,i=0;TOK.lastIndex=0;const toks=[];let m;while((m=TOK.exec(src)))toks.push([m.index,m[0].length]);let ti=0;
@@ -876,9 +890,16 @@ function txKeys(){const sh=$("#sheet"),t=e=>e.textContent.trim().slice(0,40),L=[
   add(".rows dt",e=>"dt:"+t(e),e=>"항목 "+t(e));add(".rows dd",e=>"dd:"+(e.previousElementSibling?.textContent||"").trim(),e=>"내용");
   add(".pmt b",e=>"pm:"+t(e),e=>"페어 "+t(e));add(".pmc",()=>"pmc",()=>"페어 출처");add(".an",e=>"an:"+t(e),e=>"캐릭터 "+t(e));add(".as",e=>"as:"+t(e),e=>"작품명");
   add(".nt>p",()=>"ntb",()=>"공지 내용");add(".ng>p",()=>"ngb",()=>"NG 한마디");add(".fr",()=>"fr",()=>"자유 칸");add(".ft",()=>"ft",()=>"아래 아이디")}
-function txApply(){P.tx=P.tx||{};txKeys();$$("#sheet [data-tx]").forEach(e=>{const v=P.tx[e.dataset.tx];if(!v)return;if(v.c)e.style.color=v.c;if(v.w)e.style.fontWeight=v.w;if(v.s&&v.s!==1){const b=parseFloat(getComputedStyle(e).fontSize)||14;e.style.fontSize=(b*v.s).toFixed(1)+"px"}});
+function txApply(){P.tx=P.tx||{};txKeys();$$("#sheet [data-tx]").forEach(e=>{const v=P.tx[e.dataset.tx];if(!v)return;if(v.b)txBg(e,v.b);if(v.c)e.style.color=v.c;if(v.w)e.style.fontWeight=v.w;if(v.s&&v.s!==1){const b=parseFloat(getComputedStyle(e).fontSize)||14;e.style.fontSize=(b*v.s).toFixed(1)+"px"}});
   if(txSel){const e=$(`#sheet [data-tx="${CSS.escape(txSel)}"]`);if(e)e.classList.add("txsel")}}
 let txOn=false,txSel=null,txRng=null;
+const TAGSEL=".tg,.bdg span,.ci";
+function txBg(e,b){if(!e.matches(TAGSEL))return;const p=PAL.find(x=>x.id===P.pal)||PAL[0],cd=p.cd,cs=getComputedStyle(e),on=e.classList.contains("on")||e.classList.contains("l1")||e.classList.contains("c1")||e.classList.contains("cx"),soft=!!e.closest(".gs-fill,.gs-dash"),ink=lum(b)>.55?"#1E1B18":"#FFFFFF";
+  if(e.classList.contains("ci")){const i=e.querySelector("i");if(i){i.style.borderColor=b;if(on){i.style.background=b;i.style.color=ink}else i.style.color=b}return}
+  const clear=/rgba\(0, 0, 0, 0\)|transparent/.test(cs.backgroundColor);
+  if(on&&!soft){e.style.background=b;e.style.borderColor=b;e.style.color=ink}
+  else if(clear){e.style.borderColor=b;e.style.color=b;e.style.textDecorationColor=b}
+  else{e.style.background=mix(b,cd,on?.3:.16);e.style.color=b;if(!/rgba\(0, 0, 0, 0\)|transparent/.test(cs.borderTopColor)&&parseFloat(cs.borderTopWidth))e.style.borderColor=b}}
 const BASE_SW=["#18181B","#FFFFFF","#E5484D","#F97316","#EAB308","#16A34A","#0EA5E9","#2563EB","#7C3AED","#DB2777"];
 function hx2hsl(h){h=h.replace("#","");if(h.length===3)h=h.split("").map(c=>c+c).join("");const r=parseInt(h.slice(0,2),16)/255,g=parseInt(h.slice(2,4),16)/255,b=parseInt(h.slice(4,6),16)/255,mx=Math.max(r,g,b),mn=Math.min(r,g,b),l=(mx+mn)/2;let H=0,S=0;if(mx!==mn){const d=mx-mn;S=l>.5?d/(2-mx-mn):d/(mx+mn);H=mx===r?(g-b)/d+(g<b?6:0):mx===g?(b-r)/d+2:(r-g)/d+4;H*=60}return[H,S,l]}
 function hsl2hx(H,S,L){H=((H%360)+360)%360;const k=n=>(n+H/30)%12,a=S*Math.min(L,1-L),f=n=>L-a*Math.max(-1,Math.min(k(n)-3,Math.min(9-k(n),1)));return"#"+[f(0),f(8),f(4)].map(x=>Math.round(x*255).toString(16).padStart(2,"0")).join("")}
@@ -888,7 +909,7 @@ function txThemeHL(){const p=PAL.find(x=>x.id===P.pal)||PAL[0],a=P.acc||p.ac,[H,
 function txSw(){return txTheme()}
 const HL=["#FDE68A","#FBCFE8","#BBF7D0","#BAE6FD","#DDD6FE","#FED7AA"];
 function txBar(){let b=$("#txbar");if(!b){b=document.createElement("div");b.id="txbar";b.className="txbar";document.body.appendChild(b);
-    b.addEventListener("pointerdown",e=>{if(!e.target.closest("input"))e.preventDefault()});b.addEventListener("click",txClick);b.addEventListener("input",e=>{if(e.target.id==="txCol"){txSet({c:e.target.value})}else if(e.target.id==="txRc"){txWrap("c",e.target.value)}})}
+    b.addEventListener("pointerdown",e=>{if(!e.target.closest("input"))e.preventDefault()});b.addEventListener("click",txClick);b.addEventListener("input",e=>{if(e.target.id==="txCol"){txSet({c:e.target.value})}else if(e.target.id==="txBgc"){txSet({b:e.target.value})}else if(e.target.id==="txRc"){txWrap("c",e.target.value)}})}
   if(!txOn||(!txSel&&!txRng)){b.hidden=true;return}b.hidden=false;
   if(txRng){b.innerHTML=`<div class="tbh"><b>고른 글자</b><span>“${esc(txRng.txt.slice(0,18))}${txRng.txt.length>18?"…":""}”</span><button data-x="close" aria-label="닫기">×</button></div>
     <div class="tbr"><button data-rw="b"><b>굵게</b></button><button data-rw="u"><u>밑줄</u></button><button data-rclr="1">이 칸 서식 지우기</button></div>
@@ -899,6 +920,7 @@ function txBar(){let b=$("#txbar");if(!b){b=document.createElement("div");b.id="
   b.innerHTML=`<div class="tbh"><b>${esc(e?e.dataset.txn:"글자")}</b><span>통째로 바꾸기</span><button data-x="close" aria-label="닫기">×</button></div>
     <div class="tbr"><span class="tl">테마 색</span>${txTheme().map(c=>`<button class="sw${v.c===c?" on":""}" data-c="${c}" style="background:${c}" aria-label="${c}"></button>`).join("")}</div>
     <div class="tbr"><span class="tl">기본 색</span>${BASE_SW.map(c=>`<button class="sw${v.c===c?" on":""}" data-c="${c}" style="background:${c}" aria-label="${c}"></button>`).join("")}<label class="sw pick" aria-label="직접 고르기"><input type="color" id="txCol" value="${v.c||"#18181B"}"></label></div>
+    ${e&&e.matches(TAGSEL)?`<div class="tbr"><span class="tl">칸 색</span>${[...txTheme(),...BASE_SW.filter(c=>c!=="#FFFFFF")].filter((c,i,a)=>a.indexOf(c)===i).map(c=>`<button class="sw${v.b===c?" on":""}" data-bg="${c}" style="background:${c}" aria-label="칸 색 ${c}"></button>`).join("")}<label class="sw pick" aria-label="칸 색 직접 고르기"><input type="color" id="txBgc" value="${v.b||"#2563EB"}"></label>${v.b?`<button data-bg="-">원래 색</button>`:""}</div>`:""}
     <div class="tbr"><span class="tl">두께</span><span class="seg sm">${[["","기본"],["400","보통"],["700","굵게"],["900","아주 굵게"]].map(([w,n])=>`<button data-w="${w}" aria-pressed="${(v.w||"")===w}">${n}</button>`).join("")}</span></div>
     <div class="tbr"><span class="tl">크기</span><span class="seg sm">${[[.85,"작게"],[1,"기본"],[1.15,"크게"],[1.35,"더 크게"]].map(([z,n])=>`<button data-s="${z}" aria-pressed="${(v.s||1)===z}">${n}</button>`).join("")}</span><button data-x="reset">되돌리기</button></div>`}
 function txSet(o){if(!txSel)return;const v=Object.assign({},P.tx[txSel]||{},o);Object.keys(v).forEach(k=>{if(v[k]===""||v[k]==null||(k==="s"&&v[k]===1))delete v[k]});if(Object.keys(v).length)P.tx[txSel]=v;else delete P.tx[txSel];draw();txBar()}
@@ -907,7 +929,7 @@ function txWrap(k,val){if(!txRng)return;const{id,ps,pe}=txRng,src=richGet(id)||"
 function txClick(e){const b=e.target.closest("button");if(!b)return;const d=b.dataset;
   if(d.x==="close"){txSel=null;txRng=null;$$("#sheet .txsel").forEach(x=>x.classList.remove("txsel"));window.getSelection().removeAllRanges();txBar();return}
   if(d.x==="reset"){delete P.tx[txSel];draw();txBar();return}
-  if(d.c){txSet({c:d.c});return}if(d.w!=null){txSet({w:d.w});return}if(d.s){txSet({s:+d.s});return}
+  if(d.bg){txSet({b:d.bg==="-"?"":d.bg});return}if(d.c){txSet({c:d.c});return}if(d.w!=null){txSet({w:d.w});return}if(d.s){txSet({s:+d.s});return}
   if(d.rw){txWrap(d.rw);return}if(d.rc){txWrap("c",d.rc);return}if(d.rh){txWrap("h",d.rh);return}
   if(d.rclr){const id=txRng.id;richSet(id,plain(richGet(id)));txRng=null;draw();pane();txBar();toast("이 칸의 서식을 지웠어요")}}
 $("#txTog").addEventListener("click",()=>{txOn=!txOn;$("#txTog").setAttribute("aria-pressed",txOn);$("#pv").classList.toggle("txmode",txOn);if(!txOn){txSel=null;txRng=null;$$("#sheet .txsel").forEach(x=>x.classList.remove("txsel"))}else toast("시트의 글자를 누르거나, 긴 글은 드래그해서 골라 주세요");txBar()});
@@ -991,8 +1013,8 @@ function pane(){
     <label class="f">연령대</label><div class="pre">${["성인","미성년자","비공개"].map(a=>`<button type="button" data-age="${a}" class="${P.age===a?"have":""}">${a}</button>`).join("")}</div><input type="text" data-k="age" value="${esc(P.age)}" placeholder="직접 쓰기 · 20↑ · 비워 두면 안 보여요">
     <label class="f">상태 한 줄 <span style="color:var(--faint)">· 이름 옆 작은 말풍선 (카오모지 등)</span></label><input type="text" data-k="mood" value="${esc(P.mood||"")}" placeholder="예: ʚ♡ɞ · (｡•̀ᴗ-)✧ · 비워 두면 안 보여요">
     <label class="f">자기소개</label><textarea data-k="bio">${esc(P.bio)}</textarea>
-    <label class="f">배지 · 드림 성향 <span style="color:var(--faint)">· 자기소개 아래 동그란 칸. 눌러서 강조(색칠), ×로 지우기</span></label>
-    <div class="chips">${P.bdg.map((x,i)=>`<button class="chip" data-so="bdg:${i}" data-bdg="${i}" aria-pressed="${!!x.on}">${esc(x.t)}<span data-bdgdel="${i}" aria-label="지우기" style="opacity:.6;margin-left:2px">×</span></button>`).join("")}</div>
+    <label class="f">배지 · 드림 성향 <span style="color:var(--faint)">· 자기소개 아래 동그란 칸. 누를 때마다 바뀌어요, ×로 지우기</span></label>
+    ${lvLgd("bdg")}<div class="chips">${P.bdg.map((x,i)=>`<button class="chip l${LV(x)}" data-so="bdg:${i}" data-bdg="${i}">${esc(x.t)}<span data-bdgdel="${i}" aria-label="지우기" style="opacity:.6;margin-left:2px">×</span></button>`).join("")}</div>
     <div class="addrow"><input type="text" id="bdgNew" placeholder="쉼표로 여러 개 (예: 소비 85 / 제작 15)"><button class="btn sm" id="bdgAdd">＋</button></div>
     <div class="pre">${BDG_PRE.map(t=>`<button type="button" data-bdgp="${esc(t)}" class="${P.bdg.some(x=>x.t===t)?"have":""}">${esc(t)}</button>`).join("")}</div>
     <label class="f">헤더 캡션 <span style="color:var(--faint)">· 헤더 위 작은 글</span></label><input type="text" data-k="cap" value="${esc(P.cap)}" placeholder="비워 두면 안 보여요">`;
@@ -1002,15 +1024,14 @@ function pane(){
     <p class="hint">예: 접속률, 활동 시간, 맞팔, 블언블, 지뢰, 하고 싶은 말 · 내용 칸은 줄바꿈해서 길게 써도 돼요.</p>`;
   if(tab==="tw")h=`<h3>트윗 성향<span class="sp"></span>${showTog("tw","시트에 보이기")}</h3>
     <div class="seg" style="margin-bottom:8px"><button data-twmode="tag" aria-pressed="${P.twMode!=="check"}">태그로 보기</button><button data-twmode="check" aria-pressed="${P.twMode==="check"}">체크 목록으로 보기</button></div>
-    <p class="hint" style="margin-bottom:10px">눌러서 켜고 끄세요. 꺼진 태그는 시트에 흐리게 보여요. ×로 지우고, 끌어서 순서를 바꿔요.</p>
-    <div class="chips">${P.tw.map((x,i)=>`<button class="chip" data-so="tw:${i}" data-tw="${i}" aria-pressed="${!!x.on}">${esc(x.t)}<span data-twdel="${i}" aria-label="지우기" style="opacity:.6;margin-left:2px">×</span></button>`).join("")}</div>
+    <p class="hint" style="margin-bottom:8px">태그를 누를 때마다 <b>강조 → 보통 → 취소선 → 숨김</b> 순서로 바뀌어요. ×로 지워요.</p>${lvLgd("tw")}
+    <div class="chips">${P.tw.map((x,i)=>`<button class="chip l${LV(x)}" data-so="tw:${i}" data-tw="${i}" data-lv="${LV(x)}">${esc(x.t)}<span data-twdel="${i}" aria-label="지우기" style="opacity:.6;margin-left:2px">×</span></button>`).join("")}</div>
     <div class="addrow"><input type="text" id="twNew" placeholder="새 태그 · 쉼표로 여러 개 (예: 그림트, 낙서)"><button class="btn sm" id="twAdd">＋ 추가</button></div>
-    <label class="f">계정 성향 빠른 추가</label><div class="pre">${TW_PRE.map(t=>`<button type="button" data-twp="${esc(t)}" class="${P.tw.some(x=>x.t===t&&x.on)?"have":""}">${esc(t)}</button>`).join("")}</div>
-    <label class="tog"><input type="checkbox" id="twHideOff" ${P.twHideOff?"checked":""}> 꺼진 태그는 시트에서 숨기기</label>`;
+    <label class="f">계정 성향 빠른 추가</label><div class="pre">${TW_PRE.map(t=>`<button type="button" data-twp="${esc(t)}" class="${P.tw.some(x=>x.t===t&&LV(x))?"have":""}">${esc(t)}</button>`).join("")}</div>`;
   if(tab==="taste")h=`<h3>취향 태그<span class="sp"></span>${showTog("taste","시트에 보이기")}</h3>
     <div class="seg" style="margin-bottom:8px"><button data-tmode="tag" aria-pressed="${P.tasteMode!=="check"}">태그로 보기</button><button data-tmode="check" aria-pressed="${P.tasteMode==="check"}">체크 목록으로 보기</button></div>
     <p class="hint" style="margin-bottom:10px">태그를 누를 때마다 <b>좋아요 → 괜찮아요 → 지뢰 → 숨김</b> 순서로 바뀌어요. ‘태그 편집’에서 ★ 강조, 설명 달기, 태그 지우기를 할 수 있어요(설명은 비워 두면 안 보여요). 묶음은 오른쪽 ×로 지워요.</p>
-    <div class="lgd"><span class="chip l1">좋아요</span><span class="chip l2">괜찮아요</span><span class="chip l3">지뢰</span><span class="chip l0">숨김</span><span class="lgt">· 끌어서 순서 바꾸기 · 오른쪽 칸은 시트에 보이는 태그 모양(진하게 / 연하게 / 점선)</span></div>
+    <div class="lgd"><span class="chip l1">좋아요</span><span class="chip l2">괜찮아요</span><span class="chip l3">지뢰</span><span class="chip l0">숨김</span><span class="lgt">· 끌어서 순서 바꾸기 · 묶음 오른쪽 칸은 시트에 보이는 태그 모양(진하게 / 연하게 / 점선)</span></div>
     ${P.taste.map((g,gi)=>`<div class="grp"><div class="gh"><input type="text" data-gt="${gi}" value="${esc(g.t)}"><select data-gsty="${gi}" aria-label="태그 모양" style="width:auto;flex:none">${[["","진하게"],["fill","연하게"],["dash","점선"]].map(([k,n])=>`<option value="${k}" ${(g.sty||"")===k?"selected":""}>${n}</option>`).join("")}</select><button class="x" data-gdel="${gi}" aria-label="묶음 지우기">×</button></div>
       <div class="chips">${g.tags.map((t,ti)=>`<button class="chip l${t.l}" data-so="tg${gi}:${ti}" data-tag="${gi}:${ti}" title="${["숨김","좋아요","괜찮아요","지뢰"][t.l]}">${esc(t.t)}</button>`).join("")}</div>
       ${openG.has(gi)?`<div style="margin-top:8px">${g.tags.map((t,ti)=>`<div class="kv" style="grid-template-columns:34px minmax(0,.8fr) minmax(0,1.6fr) 34px"><button class="x" data-tstar="${gi}:${ti}" aria-pressed="${!!t.s}" aria-label="강조" style="${t.s?"color:#C08A2B;border-color:#C08A2B":""}">★</button><span style="font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(t.t)}</span><input type="text" data-tdesc="${gi}:${ti}" value="${esc(t.d||"")}" placeholder="설명 (선택)"><button class="x" data-tdel="${gi}:${ti}" aria-label="${esc(t.t)} 태그 지우기">×</button></div>`).join("")}</div>`:""}
@@ -1021,12 +1042,12 @@ function pane(){
     <label class="f">CP 성향 빠른 추가 <span style="color:var(--faint)">· ‘CP 성향’ 묶음에 들어가요</span></label><div class="pre">${CP_PRE.map(t=>`<button type="button" data-cpp="${t}" class="${P.taste.some(g=>g.tags.some(x=>x.t===t&&x.l))?"have":""}">${t}</button>`).join("")}</div>
     <h3>지양 칸<span class="sp"></span>${showTog("ng","시트에 보이기")}</h3>
     <div class="seg" style="margin-bottom:8px"><button data-ngmode="tag" aria-pressed="${P.ngMode!=="check"}">태그로 보기</button><button data-ngmode="check" aria-pressed="${P.ngMode==="check"}">체크 목록으로 보기</button></div>
-    <p class="hint" style="margin-bottom:8px">피하고 싶은 소재를 점선 상자로 따로 보여 줘요. 항목을 눌러 NG로 고르면 색칠(체크 목록은 ✕)되고, ×로 지워요. 끌어서 순서를 바꿀 수 있어요.</p>
+    <p class="hint" style="margin-bottom:8px">피하고 싶은 소재를 점선 상자로 따로 보여 줘요. 누를 때마다 <b>강조 → 보통 → 취소선 → 숨김</b>으로 바뀌고(체크 목록에선 강조가 ✕), ×로 지워요.</p>
     <label class="f">제목 <span style="color:var(--faint)">· 비워 두면 NG / 지양 (꾸미기 > 소제목 표기를 따라가요)</span></label><input type="text" data-ng="t" value="${esc(P.ng.t)}" placeholder="비워 두면 자동">
-    <div class="chips" style="margin-top:8px">${P.ng.tags.map((t,i)=>`<button class="chip" data-so="ng:${i}" data-ngsel="${i}" aria-pressed="${P.ng.sel.includes(t)}">${esc(t)}<span data-ngdel="${i}" aria-label="지우기" style="opacity:.6;margin-left:2px">×</span></button>`).join("")}</div>
+    <div style="margin-top:8px">${lvLgd("ng")}</div><div class="chips">${P.ng.tags.map((t,i)=>`<button class="chip l${ngL(t)}" data-so="ng:${i}" data-ngsel="${i}">${esc(t)}<span data-ngdel="${i}" aria-label="지우기" style="opacity:.6;margin-left:2px">×</span></button>`).join("")}</div>
     <div class="addrow"><input type="text" id="ngNew" placeholder="쉼표로 여러 개 (예: 고어, 수위)"><button class="btn sm" id="ngAdd">＋</button></div>
-    <label class="f">NG를 만나면 <span style="color:var(--faint)">· 눌러서 고르기(색칠), ×로 지우기</span></label>
-    <div class="chips">${P.ng.act.map((x,i)=>`<button class="chip" data-so="ngact:${i}" data-ngact="${i}" aria-pressed="${!!x.on}">${esc(x.t)}<span data-ngactdel="${i}" aria-label="지우기" style="opacity:.6;margin-left:2px">×</span></button>`).join("")}</div>
+    <label class="f">NG를 만나면 <span style="color:var(--faint)">· 누를 때마다 바뀌어요, ×로 지우기</span></label>
+    ${lvLgd("na")}<div class="chips">${P.ng.act.map((x,i)=>`<button class="chip l${LV(x)}" data-so="ngact:${i}" data-ngact="${i}">${esc(x.t)}<span data-ngactdel="${i}" aria-label="지우기" style="opacity:.6;margin-left:2px">×</span></button>`).join("")}</div>
     <div class="addrow"><input type="text" id="ngActNew" placeholder="쉼표로 여러 개 (예: 뮤트, 언팔)"><button class="btn sm" id="ngActAdd">＋</button></div>
     <label class="f">한마디</label><textarea data-ng="b" placeholder="예: 블언블 해 주셔도 괜찮아요" style="min-height:52px">${esc(P.ng.b)}</textarea>`;
   if(tab==="pair"){const m=P.pair.main;h=`<h3>메인 페어<span class="sp"></span>${showTog("pair","시트에 보이기")}</h3>
@@ -1130,6 +1151,7 @@ pane$.addEventListener("input",e=>{const t=e.target;
   if(t.dataset.gt!=null){P.taste[+t.dataset.gt].t=t.value;draw();return}
   if(t.dataset.card!=null){P.cards[+t.dataset.card][t.dataset.f]=t.value;draw();return}
   if(t.dataset.row){const[a,b]=t.dataset.row.split(":").map(Number);P.cards[a].rows[b].k=t.value;draw();return}
+  if(t.dataset.lsty!=null){P.sty[t.dataset.lsty]=t.value;draw();return}
   if(t.dataset.gsty!=null){P.taste[+t.dataset.gsty].sty=t.value;draw();return}
   if(t.dataset.stc){P.stC=P.stC||{};P.stC[t.dataset.stc]=t.value;draw();return}
   if(t.dataset.nt){P.nt[t.dataset.nt]=t.value;draw();return}
@@ -1157,20 +1179,20 @@ addEventListener("scrap-font",e=>{const f=e.detail&&e.detail.font;if(!f||e.detai
 pane$.addEventListener("keydown",e=>{if(e.key!=="Enter")return;const t=e.target;if(t.id==="twNew"){e.preventDefault();$("#twAdd").click()}if(t.id==="ngNew"){e.preventDefault();$("#ngAdd").click()}if(t.dataset.tnew!=null){e.preventDefault();pane$.querySelector(`[data-tadd="${t.dataset.tnew}"]`).click()}});
 pane$.addEventListener("click",e=>{if(soBlock){e.preventDefault();return}const b=e.target.closest("button,[data-twdel],[data-ngactdel],[data-ngdel],[data-bdgdel]");if(!b)return;const d=b.dataset;
   if(d.twdel!=null){e.stopPropagation();P.tw.splice(+d.twdel,1);draw();pane();return}
-  if(d.tw!=null){P.tw[+d.tw].on=!P.tw[+d.tw].on;draw();pane();return}
-  if(b.id==="twAdd"){const vs=splitTags($("#twNew").value);if(!vs.length)return toast("태그 이름을 적어 주세요");vs.forEach(v=>{const o=P.tw.find(x=>x.t===v);if(o)o.on=true;else P.tw.push({t:v,on:true})});draw();pane();$("#twNew").focus();return}
-  if(d.twp){const o=P.tw.find(x=>x.t===d.twp);if(o)o.on=!o.on;else P.tw.push({t:d.twp,on:true});draw();pane();return}
+  if(d.tw!=null){const x=P.tw[+d.tw];setL(x,NX(LV(x)));draw();pane();return}
+  if(b.id==="twAdd"){const vs=splitTags($("#twNew").value);if(!vs.length)return toast("태그 이름을 적어 주세요");vs.forEach(v=>{const o=P.tw.find(x=>x.t===v);if(o)setL(o,1);else P.tw.push({t:v,on:true,l:1})});draw();pane();$("#twNew").focus();return}
+  if(d.twp){const o=P.tw.find(x=>x.t===d.twp);if(o)setL(o,LV(o)?0:1);else P.tw.push({t:d.twp,on:true});draw();pane();return}
   if(d.age){P.age=P.age===d.age?"":d.age;draw();pane();return}
   if(d.cpp){let g=P.taste.find(g=>g.t==="CP 성향");if(!g){g={id:uid(),t:"CP 성향",tags:[]};P.taste.unshift(g)}const o=g.tags.find(x=>x.t===d.cpp);if(o)o.l=o.l?0:1;else g.tags.push({t:d.cpp,l:1});draw();pane();return}
   if(b.id==="ngAdd"){const vs=splitTags($("#ngNew").value);if(!vs.length)return toast("지양할 소재를 적어 주세요");vs.forEach(v=>{if(!P.ng.tags.includes(v))P.ng.tags.push(v);if(!P.ng.sel.includes(v))P.ng.sel.push(v)});draw();pane();$("#ngNew").focus();return}
   if(d.ngdel!=null){const t=P.ng.tags[+d.ngdel];P.ng.tags.splice(+d.ngdel,1);P.ng.sel=P.ng.sel.filter(x=>x!==t);draw();pane();return}
-  if(d.ngsel!=null){const t=P.ng.tags[+d.ngsel],i=P.ng.sel.indexOf(t);if(i<0)P.ng.sel.push(t);else P.ng.sel.splice(i,1);draw();pane();return}
+  if(d.ngsel!=null){const t=P.ng.tags[+d.ngsel];ngSetL(t,NX(ngL(t)));draw();pane();return}
   if(d.bdgdel!=null){P.bdg.splice(+d.bdgdel,1);draw();pane();return}
-  if(d.bdg!=null){const x=P.bdg[+d.bdg];x.on=!x.on;draw();pane();return}
+  if(d.bdg!=null){const x=P.bdg[+d.bdg];setL(x,NX(LV(x)));draw();pane();return}
   if(d.bdgp!=null){const i=P.bdg.findIndex(x=>x.t===d.bdgp);if(i<0)P.bdg.push({t:d.bdgp,on:true});else P.bdg.splice(i,1);draw();pane();return}
   if(b.id==="bdgAdd"){const vs=splitTags($("#bdgNew").value);if(!vs.length)return toast("배지 이름을 적어 주세요");vs.forEach(v=>{if(!P.bdg.some(x=>x.t===v))P.bdg.push({t:v,on:false})});draw();pane();$("#bdgNew").focus();return}
   if(d.ngactdel!=null){P.ng.act.splice(+d.ngactdel,1);draw();pane();return}
-  if(d.ngact!=null){const x=P.ng.act[+d.ngact];x.on=!x.on;draw();pane();return}
+  if(d.ngact!=null){const x=P.ng.act[+d.ngact];setL(x,NX(LV(x)));draw();pane();return}
   if(b.id==="ngActAdd"){const vs=splitTags($("#ngActNew").value);if(!vs.length)return toast("항목을 적어 주세요");vs.forEach(v=>{if(!P.ng.act.some(x=>x.t===v))P.ng.act.push({t:v,on:false})});draw();pane();$("#ngActNew").focus();return}
   if(b.id==="psAdd"){P.pair.subs.push({a:"",b:"",n:""});draw();pane();return}
   if(d.psdel!=null){P.pair.subs.splice(+d.psdel,1);draw();pane();return}
@@ -1284,7 +1306,7 @@ async function savePNG(){
   if(P.clearBg){s.classList.add("clear");fitRatio()}
   toast("이미지를 만드는 중…");const sc=$("#scaler"),prev=sc.style.transform;sc.style.transform="none";
   try{if(document.fonts)await document.fonts.ready;
-    const c=await html2canvas(s,{scale,backgroundColor:null,useCORS:true,logging:false});
+    const c=await html2canvas(s,{scale,backgroundColor:null,useCORS:true,logging:false,onclone:doc=>{doc.querySelectorAll("#sheet .hlm").forEach(el=>{const g=el.style.backgroundImage;const tw=doc.createTreeWalker(el,4),ts=[];let n;while((n=tw.nextNode()))ts.push(n);ts.forEach(tn=>{const fr=doc.createDocumentFragment();for(const ch of Array.from(tn.data)){const sp=doc.createElement("span");sp.textContent=ch;sp.style.backgroundImage=g;fr.appendChild(sp)}tn.parentNode.replaceChild(fr,tn)});el.style.backgroundImage="none"})}});
     const url=c.toDataURL("image/png");download(url,`profile-${stamp()}.png`);
     const isIOS=/iP(hone|ad|od)/.test(navigator.userAgent);if(isIOS)showImg(url);if(window.SCRAP_COMMON&&SCRAP_COMMON.stamp)SCRAP_COMMON.stamp("저장했어요",c.width+" × "+c.height+"px");else if(!isIOS)toast("PNG로 저장했어요")}
   catch(e){console.error(e);toast("이미지를 만들지 못했어요")}
