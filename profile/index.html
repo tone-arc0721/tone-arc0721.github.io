@@ -548,7 +548,7 @@ html.L-pc .pv{position:sticky;top:72px}
 .sk-msg[data-o=h] .sc{max-width:none}
 /* 플레이어: 어두운 판 + 트랙 번호 */
 .sheet.sk-player{background:var(--bg)}
-.sk-player .cd{--cd:#17151A;--ik:#F3F0F6;--sb:#A9A3B3;--fn:#7E788A;--ln:#2C2932;background:var(--cd);border:0;border-radius:22px;color:var(--ik)}
+.sk-player .cd{--cd:#17151A;--ik:#F3F0F6;--sb:#B4AEBE;--fn:#8E889A;--ln:#2C2932;--ac:var(--pac);--ac2:var(--pac2);--acs:var(--pacs);--acs2:var(--pacs2);background:var(--cd);border:0;border-radius:22px;color:var(--ik)}
 .sk-player .hd{margin:14px 14px 0;border-radius:14px;height:190px}
 .sk-player .av{border-color:#17151A}
 .sk-player .sc{border-top:1px solid var(--ln);padding-top:10px;margin-top:14px}
@@ -623,8 +623,16 @@ html.L-pc .pv{position:sticky;top:72px}
 .sk-line .tg.l2{color:var(--sb)}.sk-line .tg.l3{color:var(--fn)}.sk-line .tg.off{display:none}
 .sk-line .lg{display:none}
 .sk-line .kd,.sk-line .pm,.sk-line .mb{border-radius:6px}
-.sk-line .ng{border-style:solid;border-width:1px;border-color:var(--ln)}
-.sk-line .nt{background:none;border-left:2px solid var(--ac);padding:4px 12px}
+.sk-line .sc-ng,.sk-line .sc-nt{display:block}
+.sk-line .ng,.sk-line .nt{display:grid;grid-template-columns:104px minmax(0,1fr);column-gap:14px;border:0;border-radius:0;padding:0;margin:0;background:none}
+.sk-line .ng>b,.sk-line .nt>b{grid-column:1;grid-row:1 / span 9;margin-top:2px;font-size:11.5px;letter-spacing:.08em;align-self:start}
+.sk-line .ng>*:not(b),.sk-line .nt>*:not(b){grid-column:2}
+.sk-line .ng .tags{margin-top:0}
+.sheet.sk-line .ng .tg.on,.sheet.sk-line .ng .tg.l1{color:var(--ac);font-weight:700}
+.sheet.sk-line .ng .tg.l3{color:var(--fn)}
+.sk-line .nt small{margin-left:0}
+.sk-line .nt p{margin-top:2px}
+.sk-line .sc-nt .fr{margin-left:118px}
 .sk-line .gt{margin-top:6px}
 /* 소프트: 사진 없이 가운데 정렬 */
 .sheet.sk-soft{background:var(--bg);padding:30px}
@@ -804,9 +812,13 @@ html.L-pc .pv{position:sticky;top:72px}
 .sk-bubble .ng{border-radius:18px;background:var(--cd)}
 
 .sk-soft .gt{text-align:center}
-.sk-soft .ng{text-align:left}
-.sk-soft .nt{text-align:left;border-radius:12px;border-left:0}
-.sk-soft .cards{text-align:left}
+.sk-soft .ng{text-align:center}
+.sk-soft .nt{text-align:center;border-radius:12px;border-left:0}
+.sk-soft .bdg,.sk-soft .nga,.sk-soft .ps,.sk-soft .pmt{justify-content:center}
+.sk-soft .nga .tags,.sk-soft .nga .ck{flex:0 1 auto}
+.sk-soft .ck .ci{justify-content:center}
+.sk-soft .alb{grid-template-columns:repeat(auto-fit,minmax(104px,128px));justify-content:center}
+.sk-soft .pmt small{margin-left:0}
 </style>
 <script src="../kit/common-kit.js"></script>
 </head>
@@ -928,10 +940,13 @@ function STL(k){const [en,ko]=ST_T[k],m=P.stLang||"en",own=stOwn(k).trim();
   if(m==="custom")return own?esc(own):en;
   if((k==="ng"||k==="nt")&&own&&own!==en&&own!==ko)return esc(own);
   return m==="ko"?esc(ko):m==="both"?`${en}<span class="stk2">${esc(ko)}</span>`:en}
+function wl(h){const c=[1,3,5].map(i=>{const v=parseInt(h.slice(i,i+2),16)/255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)});return .2126*c[0]+.7152*c[1]+.0722*c[2]}
+function plAcc(a){let[H,S,L]=hx2hsl(a),x=a;const bgL=wl("#17151A");let i=0;while((wl(x)+.05)/(bgL+.05)<5.5&&i<30){L=Math.min(.92,L+.03);x=hsl2hx(H,Math.min(S,.75),L);i++}return x}
 function sheetHTML(){
   const pal=PAL.find(p=>p.id===P.pal)||PAL[0],ac=P.acc||pal.ac,h=P.o==="h";
   const ik=P.ink||pal.ik,sb=P.ink?mix(P.ink,pal.cd,.66):pal.sb,fn=P.ink?mix(P.ink,pal.cd,.45):pal.fn;
-  const sty=`--bg:${pal.bg};--cd:${pal.cd};--ik:${ik};--sb:${sb};--fn:${fn};--ln:${pal.ln};--ac:${ac};--ac2:${mix(ac,pal.bg,.55)};--acs:${hexA(ac,lum(pal.bg)<.3?.18:.1)};--acs2:${mix(ac,pal.cd,.16)};--cdA:${hexA(pal.cd,lum(pal.bg)<.3?.82:.74)}`;
+  const pl=P.skin==="player"?plAcc(ac):null;
+  const sty=(pl?`--pac:${pl};--pac2:${mix(pl,"#17151A",.55)};--pacs:${hexA(pl,.2)};--pacs2:${mix(pl,"#17151A",.24)};`:"")+`--bg:${pal.bg};--cd:${pal.cd};--ik:${ik};--sb:${sb};--fn:${fn};--ln:${pal.ln};--ac:${ac};--ac2:${mix(ac,pal.bg,.55)};--acs:${hexA(ac,lum(pal.bg)<.3?.18:.1)};--acs2:${mix(ac,pal.cd,.16)};--cdA:${hexA(pal.cd,lum(pal.bg)<.3?.82:.74)}`;
   const hd=!P.show.hd?"":`<div class="hd${P.hd?"":" def"}" data-img="hd" data-z="${P.hdZ||100}" style="${imgSty(P.hd,P.hdX,P.hdY)}">${P.cap?`<div class="cap">${esc(P.cap)}</div>`:""}</div>`;
   const ini=(P.name||"?").trim().slice(0,1);
   const ST=t=>`<div class="st"><i class="no"></i>${t}</div>`,SC=(k,h)=>h?`<div class="sc sc-${k}">${h}</div>`:"";
