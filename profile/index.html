@@ -273,6 +273,9 @@ html.L-pc .pv{position:sticky;top:72px}
 .sheet .ng b{color:var(--ac);font-size:13px;letter-spacing:.04em}
 .sheet .ng .tags{margin-top:6px}
 .sheet .okb{border-style:solid}
+.sheet .ngw p{margin:8px 0 0;font-size:12.5px;color:var(--sb);white-space:pre-wrap}
+.sheet .ngw .nga{margin-top:8px}
+.sheet .ngw>.tags,.sheet .ngw>.ck{margin-top:0}
 .sheet .okb .gt{margin:8px 0 0;font-size:12px}
 .sheet .okb .lg{margin-top:6px}
 .sheet .sc-ok+.sc-ng .ng{margin-top:10px}
@@ -628,7 +631,7 @@ html.L-pc .pv{position:sticky;top:72px}
 .sk-line .tg.l2{color:var(--sb)}.sk-line .tg.l3{color:var(--fn)}.sk-line .tg.off{display:none}
 .sk-line .lg{display:none}
 .sk-line .kd,.sk-line .pm,.sk-line .mb{border-radius:6px}
-.sk-line .sc-ok,.sk-line .sc-ng,.sk-line .sc-nt{display:block}
+.sk-line .sc-ok:has(>.ng),.sk-line .sc-ng:has(>.ng),.sk-line .sc-nt{display:block}
 .sk-line .ng,.sk-line .nt{display:grid;grid-template-columns:104px minmax(0,1fr);column-gap:14px;border:0;border-radius:0;padding:0;margin:0;background:none}
 .sk-line .ng>b,.sk-line .nt>b{grid-column:1;grid-row:1 / span 9;margin-top:2px;font-size:11.5px;letter-spacing:.08em;align-self:start}
 .sk-line .ng>*:not(b),.sk-line .nt>*:not(b){grid-column:2}
@@ -970,10 +973,10 @@ function sheetHTML(){
   const grpHtml=gs=>{used=new Set();const h=gs.map(g=>`<div class="gt">${esc(g.t)}</div><div class="${ck?"ck":"tags"}${g.sty?" gs-"+g.sty:""}">${g.tags.filter(t=>t.l).map(tagHtml).join("")}</div>${descs(g)}`).join("");return h+(used.size>1||used.has(2)||used.has(3)?`<div class="lg">${ck?"✓ 좋아요 · □ 괜찮아요 · ✕ 지뢰":"채움 좋아요 · 테두리 괜찮아요 · 취소선 지뢰"}</div>`:"")};
   const infoG=P.taste.filter(g=>g.sec!=="ok"&&g.tags.some(t=>t.l)),okG=P.taste.filter(g=>g.sec==="ok"&&g.tags.some(t=>t.l));
   const taste=P.show.taste&&infoG.length?`${ST(STL("taste"))}${grpHtml(infoG)}`:"";
-  const okS=P.show.ok!==false&&okG.length?`<div class="ng okb"><b>◯ ${STL("ok")}</b>${grpHtml(okG)}</div>`:"";
+  const okS=P.show.ok!==false&&okG.length?(P.okngBox?`<div class="ng okb"><b>◯ ${STL("ok")}</b>${grpHtml(okG)}</div>`:`${ST(STL("ok"))}<div class="okw">${grpHtml(okG)}</div>`):"";
   const albL=P.cards.filter(c=>c.k==="img");const cards=P.show.cards&&albL.length?`${ST(STL("cards"))}<div class="alb">${albL.map(c=>`<div class="ac"><div class="ai" ${c.img?`data-img="c:${c.id}" data-z="${c.z||100}"`:""} style="${imgSty(c.img,c.x,c.y)}">${c.img?"":esc((c.t||"?").trim().slice(0,1))}</div>${c.t?`<div class="an">${esc(c.t)}</div>`:""}${c.s?`<div class="as">${esc(c.s)}</div>`:""}</div>`).join("")}</div>`:"";
   const nt=P.show.notice&&(P.nt.t||P.nt.b)?`<div class="nt"><b>▲ ${STL("nt")}</b>${P.nt.tm?`<small>${esc(P.nt.tm)}</small>`:""}${P.nt.b?`<p data-rich="nt">${rich(P.nt.b)}</p>`:""}</div>`:"";
-  const ngT=P.ng.tags.map(t=>[t,ngL(t)]).filter(a=>a[1]),ngA=(P.ng.act||[]).map(x=>[x.t,LV(x)]).filter(a=>a[1]);const ng=P.show.ng&&(ngT.length||ngA.length||P.ng.b)?`<div class="ng"><b>⊘ ${STL("ng")}</b>${ngT.length?(P.ngMode==="check"?`<div class="ck">${ngT.map(([t,l])=>l===1?`<span class="ci cx on"><i>✕</i>${esc(t)}</span>`:l===3?lvCk(t,3):`<span class="ci c0"><i></i>${esc(t)}</span>`).join("")}</div>`:lvList(ngT,false,"ng")):""}${ngA.length?`<div class="nga"><span class="arw">↳</span>${lvList(ngA,P.ngMode==="check","na")}</div>`:""}${P.ng.b?`<p data-rich="ngb">${rich(P.ng.b)}</p>`:""}</div>`:"";
+  const ngT=P.ng.tags.map(t=>[t,ngL(t)]).filter(a=>a[1]),ngA=(P.ng.act||[]).map(x=>[x.t,LV(x)]).filter(a=>a[1]);const ng=P.show.ng&&(ngT.length||ngA.length||P.ng.b)?(P.okngBox?`<div class="ng"><b>⊘ ${STL("ng")}</b>`:`${ST(STL("ng"))}<div class="ngw">`)+`${ngT.length?(P.ngMode==="check"?`<div class="ck">${ngT.map(([t,l])=>l===1?`<span class="ci cx on"><i>✕</i>${esc(t)}</span>`:l===3?lvCk(t,3):`<span class="ci c0"><i></i>${esc(t)}</span>`).join("")}</div>`:lvList(ngT,false,"ng")):""}${ngA.length?`<div class="nga"><span class="arw">↳</span>${lvList(ngA,P.ngMode==="check","na")}</div>`:""}${P.ng.b?`<p data-rich="ngb">${rich(P.ng.b)}</p>`:""}</div>`:"";
   const pm=P.pair.main,pair=P.show.pair&&(pm.a||pm.b||pm.img||P.pair.subs.length)?`${ST(STL("pair"))}<div class="pm">${pm.img&&!P.pair.noImg?`<div class="pmi" data-img="pair" data-z="${pm.z||100}" style="${imgSty(pm.img,pm.x,pm.y)}"></div>`:""}${pm.c?`<div class="pmc">${esc(pm.c)}</div>`:""}<div class="pmt"><b>${esc(pm.a)}</b>${pm.a&&pm.b?'<span class="px">×</span>':""}<b>${esc(pm.b)}</b>${pm.n?`<small>${esc(pm.n)}</small>`:""}</div></div>${P.pair.subs.filter(x=>x.a||x.b).length?`<div class="ps">${P.pair.subs.filter(x=>x.a||x.b).map(x=>`<span>${esc(x.a)}${x.a&&x.b?"<i>×</i>":""}${esc(x.b)}${x.n?`<em>${esc(x.n)}</em>`:""}${x.c?`<em class="c">${esc(x.c)}</em>`:""}</span>`).join("")}</div>`:""}`:"";
   const mu=P.music,tsec=v=>{const m=/^(\d+):(\d{1,2})$/.exec(String(v||"").trim());return m?+m[1]*60+ +m[2]:0},pct=tsec(mu.len)?Math.min(100,Math.round(tsec(mu.cur)/tsec(mu.len)*100)):35;
   const music=P.show.music?`<div class="mb"><div class="mbc" data-img="music" data-z="${mu.z||100}" style="${imgSty(mu.img,mu.x,mu.y)}">${mu.img?"":"♪"}</div><div class="mbl">NOW PLAYING</div><div class="mbt">${esc(mu.t)}${mu.a?`<small>${esc(mu.a)}</small>`:""}</div><div class="mbp"><i style="width:${pct}%"></i></div><div class="mbtm"><span>${esc(mu.cur)}</span><span>${esc(mu.len)}</span></div><div class="mbk"><span>⇄</span><span>◁◁</span><span>‖</span><span>▷▷</span><span>↻</span></div></div>`:"";
@@ -1019,14 +1022,14 @@ function txKeys(){const sh=$("#sheet"),t=e=>e.textContent.trim().slice(0,40),L=[
   add(".nm",()=>"nm",()=>"닉네임");add(".hn",()=>"hn",()=>"아이디");add(".bio",()=>"bio",()=>"자기소개");add(".mood",()=>"mood",()=>"상태 한 줄");
   add(".bdg span",e=>"bdg:"+t(e),e=>"배지 "+t(e));
   add(".st",e=>"st:"+((/sc-([a-z]+)/.exec(e.closest(".sc")?.className||"")||[])[1]||"x"),e=>"소제목 "+t(e));
-  add(".ng>b",()=>"st:ngt",()=>"NG 제목");add(".okb>b",()=>"st:okt",()=>"OK 제목");add(".okb .tags>.tg,.okb .ck>.ci",e=>"tg:"+(e.parentElement.previousElementSibling?.textContent||"").trim()+":"+t(e),e=>"태그 "+t(e));add(".nt>b",()=>"st:ntt",()=>"공지 제목");
+  add(".ng>b",()=>"st:ngt",()=>"NG 제목");add(".okb>b",()=>"st:okt",()=>"OK 제목");add(".okb .tags>.tg,.okb .ck>.ci,.okw .tags>.tg,.okw .ck>.ci",e=>"tg:"+(e.parentElement.previousElementSibling?.textContent||"").trim()+":"+t(e),e=>"태그 "+t(e));add(".nt>b",()=>"st:ntt",()=>"공지 제목");
   add(".gt",e=>"gt:"+t(e),e=>"묶음 이름 "+t(e));
   add(".sc-taste .tags>.tg,.sc-taste .ck>.ci",e=>"tg:"+(e.parentElement.previousElementSibling?.textContent||"").trim()+":"+t(e),e=>"태그 "+t(e));
   add(".sc-tw .tg,.sc-tw .ci",e=>"tw:"+t(e),e=>"트윗 성향 "+t(e));
-  add(".ng:not(.okb)>.tags>.tg,.ng:not(.okb)>.ck>.ci",e=>"ng:"+t(e),e=>"NG "+t(e));add(".nga .tg,.nga .ci",e=>"na:"+t(e),e=>"대처 "+t(e));
+  add(".ng:not(.okb)>.tags>.tg,.ng:not(.okb)>.ck>.ci,.ngw>.tags>.tg,.ngw>.ck>.ci",e=>"ng:"+t(e),e=>"NG "+t(e));add(".nga .tg,.nga .ci",e=>"na:"+t(e),e=>"대처 "+t(e));
   add(".rows dt",e=>"dt:"+t(e),e=>"항목 "+t(e));add(".rows dd",e=>"dd:"+(e.previousElementSibling?.textContent||"").trim(),e=>"내용");
   add(".pmt b",e=>"pm:"+t(e),e=>"페어 "+t(e));add(".pmc",()=>"pmc",()=>"페어 출처");add(".an",e=>"an:"+t(e),e=>"캐릭터 "+t(e));add(".as",e=>"as:"+t(e),e=>"작품명");
-  add(".nt>p",()=>"ntb",()=>"공지 내용");add(".ng>p",()=>"ngb",()=>"NG 한마디");add(".fr",()=>"fr",()=>"자유 칸");add(".ft",()=>"ft",()=>"아래 아이디")}
+  add(".nt>p",()=>"ntb",()=>"공지 내용");add(".ng>p,.ngw>p",()=>"ngb",()=>"NG 한마디");add(".fr",()=>"fr",()=>"자유 칸");add(".ft",()=>"ft",()=>"아래 아이디")}
 function txApply(){P.tx=P.tx||{};txKeys();$$("#sheet [data-tx]").forEach(e=>{const v=P.tx[e.dataset.tx];if(!v)return;if(v.b)txBg(e,v.b);if(v.c)e.style.color=v.c;if(v.w)e.style.fontWeight=v.w;if(v.s&&v.s!==1){const b=parseFloat(getComputedStyle(e).fontSize)||14;e.style.fontSize=(b*v.s).toFixed(1)+"px"}});
   if(txSel){const e=$(`#sheet [data-tx="${CSS.escape(txSel)}"]`);if(e)e.classList.add("txsel")}}
 let txOn=false,txSel=null,txRng=null;
@@ -1173,7 +1176,7 @@ function pane(){
     <div class="chips">${P.tw.map((x,i)=>`<button class="chip l${LV(x)}" data-so="tw:${i}" data-tw="${i}" data-lv="${LV(x)}">${esc(x.t)}<span data-twdel="${i}" aria-label="지우기" style="opacity:.6;margin-left:2px">×</span></button>`).join("")}</div>
     <div class="addrow"><input type="text" id="twNew" placeholder="새 태그 · 쉼표로 여러 개 (예: 그림트, 낙서)"><button class="btn sm" id="twAdd">＋ 추가</button></div>
     <label class="f">계정 성향 빠른 추가</label><div class="pre">${TW_PRE.map(t=>`<button type="button" data-twp="${esc(t)}" class="${P.tw.some(x=>x.t===t&&LV(x))?"have":""}">${esc(t)}</button>`).join("")}</div>`;
-  if(tab==="taste")h=`<h3>TYPE · OK 태그<span class="sp"></span></h3><div style="display:flex;gap:16px;flex-wrap:wrap;margin:-2px 0 6px">${showTog("taste","TYPE 칸 보이기")}${showTog("ok","OK 칸 보이기")}</div><p class="hint" style="margin-bottom:8px">묶음마다 오른쪽 칸에서 <b>TYPE</b>(CP 성향·플랫폼처럼 내 분류) 또는 <b>OK</b>(좋아하는 소재·지향, NG와 짝)를 고르세요.</p>
+  if(tab==="taste")h=`<h3>TYPE · OK 태그<span class="sp"></span></h3><div style="display:flex;gap:16px;flex-wrap:wrap;margin:-2px 0 6px">${showTog("taste","TYPE 칸 보이기")}${showTog("ok","OK 칸 보이기")}</div><label class="f">OK · NG 칸 모양</label><div class="seg" style="margin-bottom:8px"><button data-okng="0" aria-pressed="${!P.okngBox}">디자인에 맞추기</button><button data-okng="1" aria-pressed="${!!P.okngBox}">상자로 강조</button></div><p class="hint" style="margin-bottom:8px">묶음마다 오른쪽 칸에서 <b>TYPE</b>(CP 성향·플랫폼처럼 내 분류) 또는 <b>OK</b>(좋아하는 소재·지향, NG와 짝)를 고르세요.</p>
     <div class="seg" style="margin-bottom:8px"><button data-tmode="tag" aria-pressed="${P.tasteMode!=="check"}">태그로 보기</button><button data-tmode="check" aria-pressed="${P.tasteMode==="check"}">체크 목록으로 보기</button></div>
     <p class="hint" style="margin-bottom:10px">태그를 누를 때마다 <b>좋아요 → 괜찮아요 → 지뢰 → 숨김</b> 순서로 바뀌어요. ‘태그 편집’에서 ★ 강조, 설명 달기, 태그 지우기를 할 수 있어요(설명은 비워 두면 안 보여요). 묶음은 오른쪽 ×로 지워요.</p>
     <div class="lgd"><span class="chip l1">좋아요</span><span class="chip l2">괜찮아요</span><span class="chip l3">지뢰</span><span class="chip l0">숨김</span><span class="lgt">· 끌어서 순서 바꾸기 · 묶음 오른쪽 칸은 시트에 보이는 태그 모양(진하게 / 연하게 / 점선)</span></div>
@@ -1371,6 +1374,7 @@ pane$.addEventListener("click",e=>{if(soBlock){e.preventDefault();return}const b
   if(d.skin){P.skin=d.skin;draw();pane();return}
   if(d.ratio){P.ratio=d.ratio;draw();pane();return}
   if(d.fs){P.fs=+d.fs;draw();pane();return}
+  if(d.okng!=null){P.okngBox=d.okng==="1";draw();pane();return}
   if(d.tmode){P.tasteMode=d.tmode;draw();pane();return}
   if(d.layauto!=null){P.lay.auto=d.layauto==="1";draw();pane();return}
   if(d.layr!=null){P.lay.r=+d.layr;draw();pane();return}
