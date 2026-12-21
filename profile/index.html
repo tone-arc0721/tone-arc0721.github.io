@@ -119,6 +119,9 @@ html.sc-saas #pane .chip.l2{border-style:dashed;background:var(--card);color:var
 html.sc-saas #pane .chip.l3{color:#d92d20;border-color:#f3a59d;background:var(--card);text-decoration:line-through}
 html.sc-saas.ui-dark #pane .chip.l3{color:#f97066;border-color:#7a2e2a}
 html.sc-saas #pane .chip.l0{opacity:.45;border-style:dotted;background:transparent}
+.rtg{display:flex;align-items:center;gap:8px;margin-top:6px}.rtl{flex:none;width:44px;font-size:11.5px;color:var(--faint)}.rtg .pre{margin:0}
+.rtb{display:inline-flex;align-items:center;gap:6px}.rti{display:inline-block;border:1.5px solid currentColor;border-radius:2px;flex:none;opacity:.8}
+.rth{margin-top:8px}.rth .lnk{border:0;background:none;padding:0;color:var(--ink);text-decoration:underline;font:inherit;cursor:pointer;margin-left:4px}
 .lgd{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:2px 0 10px}.lgd .chip{height:24px;font-size:11.5px;padding:0 9px;pointer-events:none}.lgd .lgt{font-size:11.5px;color:var(--faint)}
 [data-so]{touch-action:pan-y}[data-so].soing{position:relative;z-index:20;box-shadow:0 8px 20px rgba(0,0,0,.25);opacity:.92;transition:none}[data-so].sotgt{outline:2px solid var(--acc);outline-offset:2px}
 .chip.l0{color:var(--faint)}
@@ -1116,7 +1119,9 @@ function balance(){if(P.o!=="h"||!P.lay.auto)return;const cols=$$("#sheet .bd>di
   const ch=c=>{const l=c.lastElementChild;return l?l.getBoundingClientRect().bottom-c.getBoundingClientRect().top:0};
   secs.forEach(x=>{(ch(cols[0])<=ch(cols[1])?cols[0]:cols[1]).appendChild(x)})}
 /* 고정 비율: 내용이 넘치면 통째로 줄이고, 남으면 가운데에 둬요 */
-let fitK=1;const RATIOS={auto:0,"16:9":9/16,"1:1":1,"4:5":5/4,"3:4":4/3};
+let fitK=1;const RATIOS={auto:0,"16:9":9/16,"4:3":3/4,"5:4":4/5,"1:1":1,"4:5":5/4,"3:4":4/3,"9:16":16/9};
+const RATIO_UI=[["넓은 틀",[["16:9","트위터 피드에서 안 잘려요"],["4:3","옆으로 조금 넓게"],["5:4","거의 정사각, 조금 넓게"]]],["정사각",[["1:1","어디에 올려도 무난해요"]]],["긴 틀",[["4:5","인스타 피드"],["3:4","세로로 조금 길게"],["9:16","스토리 · 폰 배경화면"]]]];
+const ratioIco=k=>{const [w,h]=k.split(":").map(Number),m=Math.max(w,h),W=Math.round(16*w/m),H=Math.round(16*h/m);return`<i class="rti" style="width:${W}px;height:${H}px"></i>`};
 function fitRatio(){const s=$("#sheet"),fw=s.querySelector(".fitw");if(!fw)return;const rt=RATIOS[P.ratio]||0;
   fw.style.transform="";fw.style.width="";fw.style.marginTop="";fw.style.marginLeft="";fitK=1;s.classList.toggle("fixed",!!rt);
   if(!rt){s.style.height="";return}
@@ -1262,8 +1267,10 @@ function pane(){
       <label class="f">아래 줄 오른쪽 글</label><input type="text" data-k="barR" value="${esc(P.barR==null?"PROFILE":P.barR)}">`:""}
     ${P.skin==="home"?`<div class="ps-row" style="grid-template-columns:1fr 1fr;margin-top:8px"><input type="text" data-k="today" value="${esc(P.today||"12")}" aria-label="TODAY"><input type="text" data-k="total" value="${esc(P.total||"3,402")}" aria-label="TOTAL"></div><p class="hint">홈페이지 디자인의 방문자 숫자예요 (장식용).</p>`:""}
     <h3>크기 · 글자</h3>
-    <label class="f">소개표 비율</label><div class="pre">${[["auto","내용 따라 늘리기"],["16:9","16:9"],["1:1","1:1"],["4:5","4:5"],["3:4","3:4"]].map(([k,n])=>`<button type="button" data-ratio="${k}" class="${(P.ratio||"auto")===k?"have":""}">${n}</button>`).join("")}</div>
-    <p class="hint">고정 비율은 내용이 넘치면 전체를 알맞게 줄여요. 공간이 남으면 칸 사이를 고르게 벌려 카드가 틀을 채워요. 트위터 피드에서 잘리지 않게 보이려면 가로 + 16:9가 좋아요.</p>${P.ratio&&P.ratio!=="auto"?`<label class="tog"><input type="checkbox" id="fillGap" ${P.fill!==false?"checked":""}> 남는 공간을 칸 사이에 나눠 채우기 <span style="color:var(--faint)">· 끄면 가운데에 놓아요</span></label>`:""}
+    <label class="f">소개표 비율</label><div class="pre"><button type="button" data-ratio="auto" class="${(P.ratio||"auto")==="auto"?"have":""}">내용 따라 늘리기</button></div>
+    ${RATIO_UI.map(([g,l])=>`<div class="rtg"><span class="rtl">${g}</span><div class="pre">${l.map(([k,d])=>`<button type="button" data-ratio="${k}" class="rtb ${P.ratio===k?"have":""}" title="${d}">${ratioIco(k)}${k}</button>`).join("")}</div></div>`).join("")}
+    ${(()=>{const it=RATIO_UI.flatMap(x=>x[1]).find(x=>x[0]===P.ratio);if(!it)return"";const rt=RATIOS[P.ratio],want=rt<1?"h":rt>1?"v":"";const tip=want&&want!==P.o?` · <b>${want==="h"?"가로":"세로"} 시트</b>가 더 잘 맞아요 <button type="button" class="lnk" data-ori="${want}">${want==="h"?"가로":"세로"}로 바꾸기</button>`:"";return`<p class="hint rth">${P.ratio} · ${it[1]}${tip}</p>`})()}
+    <p class="hint">고정 비율은 내용이 넘치면 전체를 알맞게 줄여요. 공간이 남으면 칸 사이를 고르게 벌려 카드가 틀을 채워요.</p>${P.ratio&&P.ratio!=="auto"?`<label class="tog"><input type="checkbox" id="fillGap" ${P.fill!==false?"checked":""}> 남는 공간을 칸 사이에 나눠 채우기 <span style="color:var(--faint)">· 끄면 가운데에 놓아요</span></label>`:""}
     <label class="f">글자 크기</label><div class="pre">${[[1,"보통"],[1.12,"크게"],[1.25,"아주 크게"]].map(([k,n])=>`<button type="button" data-fs="${k}" class="${(+P.fs||1)===k?"have":""}">${n}</button>`).join("")}</div>
     <label class="f">닉네임 글꼴</label><select id="fhSel">${fontOptions(P.fh,true)}</select>
     <label class="f">본문 글꼴</label><select id="fbSel">${fontOptions(P.fb||"Pretendard",false)}</select>
@@ -1407,6 +1414,7 @@ pane$.addEventListener("click",e=>{if(soBlock){e.preventDefault();return}const b
   if(d.clr){setImg(d.clr,"");pane();return}
   if(d.skin){P.skin=d.skin;draw();pane();return}
   if(d.ratio){P.ratio=d.ratio;draw();pane();return}
+  if(d.ori){P.o=d.ori;draw();pane();return}
   if(d.fs){P.fs=+d.fs;draw();pane();return}
   if(d.fmt){P.fmt=d.fmt;save();fmtUI();pane();return}
   if(d.okng!=null){P.okngBox=d.okng==="1";draw();pane();return}
