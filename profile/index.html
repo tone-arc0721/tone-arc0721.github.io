@@ -396,6 +396,7 @@ html.L-pc .pv{position:sticky;top:72px}
 .sheet.fh .nm,.sheet.fh .pmt b{font-family:var(--fh),'Noto Sans KR',sans-serif!important}
 .sheet .fitw{transform-origin:0 0}
 .sheet.fixed{overflow:hidden}
+.sheet.sk-mag.fixed{background:var(--cd)}
 .sheet.clear{background:transparent!important;background-image:none!important;padding:0!important}
 .sheet.nohd .av{margin-top:18px!important}
 .sheet.nohd .pf{padding-top:4px}
@@ -434,6 +435,7 @@ html.L-pc .pv{position:sticky;top:72px}
 .sheet .tags.gs-fill .tg.l1,.sheet .tags.gs-fill .tg.on{background:var(--acs2);color:var(--ac);font-weight:700}
 .sheet .tags.gs-fill .tg.l3{background:transparent;border-color:var(--ln);color:var(--fn)}
 .sheet .alb{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:12px}
+.sheet.fixed .alb{grid-template-columns:repeat(auto-fill,minmax(104px,160px))}
 .sheet[data-o=h] .alb{grid-template-columns:repeat(4,minmax(0,1fr))}
 .sheet .ac{min-width:0;text-align:center}
 .sheet .ai{aspect-ratio:1/1;border-radius:calc(var(--r) - 4px);background:var(--acs) center/cover no-repeat;display:flex;align-items:center;justify-content:center;color:var(--ac);font-size:22px;font-weight:700}
@@ -1116,13 +1118,30 @@ function balance(){if(P.o!=="h"||!P.lay.auto)return;const cols=$$("#sheet .bd>di
 /* 고정 비율: 내용이 넘치면 통째로 줄이고, 남으면 가운데에 둬요 */
 let fitK=1;const RATIOS={auto:0,"16:9":9/16,"1:1":1,"4:5":5/4,"3:4":4/3};
 function fitRatio(){const s=$("#sheet"),fw=s.querySelector(".fitw");if(!fw)return;const rt=RATIOS[P.ratio]||0;
-  fw.style.transform="";fw.style.width="";fw.style.marginTop="";fitK=1;s.classList.toggle("fixed",!!rt);
+  fw.style.transform="";fw.style.width="";fw.style.marginTop="";fw.style.marginLeft="";fitK=1;s.classList.toggle("fixed",!!rt);
   if(!rt){s.style.height="";return}
   s.style.height=Math.round(s.offsetWidth*rt)+"px";const cs=getComputedStyle(s);
-  const iw=s.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight),ih=s.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom);
-  const hAt=k=>{fw.style.width=iw/k+"px";if(P.o==="h")balance();return fw.offsetHeight*k};
-  let k=1;if(hAt(1)>ih){let lo=.3,hi=1;for(let i=0;i<9;i++){const m=(lo+hi)/2;if(hAt(m)<=ih)lo=m;else hi=m}k=lo;hAt(k)}
-  fitK=k;if(k<1){fw.style.transform=`scale(${k})`}else{fw.style.width="";if(P.fill!==false)fillGaps(fw,ih);const h0=fw.offsetHeight;fw.style.marginTop=Math.max(0,(ih-h0)/2)+"px"}}
+  const W=s.clientWidth,H=s.clientHeight,pad=Math.max(14,Math.min(parseFloat(cs.paddingLeft)||0,parseFloat(cs.paddingRight)||0,40));
+  const ov=visBox(fw,s,1);const ox=Math.max(0,ov.l0)+Math.max(0,ov.r0),oy=Math.max(0,ov.t0)+Math.max(0,ov.b0);
+  const aw=W-2*pad-ox;
+  const hAt=k=>{fw.style.width=aw/Math.max(k,.7)+"px";if(P.o==="h")balance();return (fw.offsetHeight+oy)*k};
+  const avail=H-2*pad;let k=1;
+  if(hAt(1)>avail){let lo=.08,hi=1;for(let i=0;i<12;i++){const m=(lo+hi)/2;if(hAt(m)<=avail)lo=m;else hi=m}k=lo;hAt(k)}
+  fitK=k;if(k<1)fw.style.transform=`scale(${k})`;else if(P.fill!==false)fillGaps(fw,avail-oy);
+  /* 실제로 그려진 범위를 재서 상하좌우 여백을 똑같이 */
+  const v=visBox(fw,s,0);const dx=(v.r-v.l)/2,dy=(v.b-v.t)/2;
+  fw.style.marginLeft=dx+"px";fw.style.marginTop=dy+"px";
+  for(let i=0;i<2;i++){const w=visBox(fw,s,0),ex=(w.r-w.l)/2,ey=(w.b-w.t)/2;if(Math.abs(ex)<1&&Math.abs(ey)<1)break;fw.style.marginLeft=(parseFloat(fw.style.marginLeft)+ex)+"px";fw.style.marginTop=(parseFloat(fw.style.marginTop)+ey)+"px"}}
+/* fitw 안 내용이 실제로 그려지는 범위(그림자·장식 포함)를 시트 기준 px로 재요 */
+function visBox(fw,s,rel){const so=s.getBoundingClientRect(),z=so.width/(s.offsetWidth||1)||1,fo=fw.getBoundingClientRect();let t=1e9,l=1e9,r=-1e9,b=-1e9;
+  const pseudo={receipt:{t:9,b:9},note:{l:16}}[P.skin]||{};
+  [fw,...fw.querySelectorAll("*")].forEach(e=>{if(e!==fw&&e.closest("[data-html2canvas-ignore]"))return;const q=e.getBoundingClientRect();if(!q.width||!q.height)return;const c=getComputedStyle(e);if(c.visibility==="hidden")return;
+    let sx=0,sy=0,sb=0;const bs=c.boxShadow;if(bs&&bs!=="none"&&!/inset/.test(bs)){const n=(bs.match(/-?[\d.]+px/g)||[]).map(parseFloat);sx=n[0]||0;sy=n[1]||0;sb=n[2]||0}
+    const hasPaint=e===fw?false:true;if(!hasPaint)return;
+    t=Math.min(t,q.top+Math.min(0,sy-sb));l=Math.min(l,q.left+Math.min(0,sx-sb));r=Math.max(r,q.right+Math.max(0,sx+sb));b=Math.max(b,q.bottom+Math.max(0,sy+sb))});
+  if(t>1e8)return{t:0,l:0,r:0,b:0,t0:0,l0:0,r0:0,b0:0};
+  const T=(t-so.top)/z-(pseudo.t||0),L=(l-so.left)/z-(pseudo.l||0),R=(so.right-r)/z-(pseudo.r||0),B=(so.bottom-b)/z-(pseudo.b||0);
+  return{t:T,l:L,r:R,b:B,t0:(fo.top-t)/z+(pseudo.t||0),l0:(fo.left-l)/z+(pseudo.l||0),r0:(r-fo.right)/z+(pseudo.r||0),b0:(b-fo.bottom)/z+(pseudo.b||0)}}
 /* 고정 비율에서 남는 높이를 칸 사이 간격으로 고르게 나눠 카드가 틀을 채우게 해요 */
 function fillGaps(fw,ih){const z=fw.getBoundingClientRect().height/(fw.offsetHeight||1)||1;
   const groups=[...new Set($$("#sheet .sc").filter(x=>x.offsetHeight&&!x.parentElement.closest(".sc")).map(x=>x.parentElement))];if(!groups.length)return;
