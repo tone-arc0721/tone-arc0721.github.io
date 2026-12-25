@@ -687,7 +687,7 @@ html.studio .sec-memo .hint,html.studio .sec-save .hint{margin-top:4px}
 .hlgrid{display:grid;grid-template-columns:repeat(auto-fill,26px);gap:7px}
 .palfold>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:6px;padding:0;font-weight:400}.palfold>summary::-webkit-details-marker{display:none}
 .palfold .pf-chev{width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform 160ms cubic-bezier(.23,1,.32,1)}.palfold[open] .pf-chev{transform:rotate(225deg)}
-.hlgrid button{width:26px;height:26px;aspect-ratio:1;border-radius:7px;border:1px solid rgba(0,0,0,.08);cursor:pointer;padding:0}
+.hlgrid button{width:26px;height:26px;aspect-ratio:1;max-width:100%;border-radius:7px;border:1px solid rgba(0,0,0,.08);cursor:pointer;padding:0}
 .hlgrid button[data-v="#ffffff"]{border-color:rgba(0,0,0,.25)}
 .hlgrid button.cur{outline:2px solid var(--ink);outline-offset:1px}
 .sec-h.fold{cursor:pointer;user-select:none;-webkit-user-select:none}
@@ -857,7 +857,7 @@ html.dockb.L-pc .pnl-grab{display:none}
 html.dockb.L-pc #secPrev{left:calc(80px + var(--pnlw,0px))!important;bottom:0!important;padding:10px 22px 10px!important}
 html.dockb.L-pc.pnl-open .wrap{animation:pnlSide .16s ease}
 @keyframes pnlSide{from{opacity:0;translate:-14px 0}}
-html.dockb.L-pc .stkbar,html.dockb.L-pc .hlpop{bottom:12px!important}
+html.dockb.L-pc .stkbar{bottom:12px!important}html.dockb.L-pc .hlpop{bottom:auto!important}.L-pc .hlpop{overflow-y:auto;overscroll-behavior:contain}
 
 @media (max-width:480px){.svc{display:none!important}}
 </style>
@@ -1329,7 +1329,7 @@ const FONT_GROUPS=[
 const FONTS=FONT_GROUPS.flatMap(([g,l])=>l.map(([v,n])=>[v,n,g]));
 function FONTS_CUSTOM(){const c=FONTS.filter(x=>x[2]==='내 폰트');return c.length?`<optgroup label="내 폰트">${c.map(([v,n])=>`<option value="${v}">${n}</option>`).join('')}</optgroup>`:''}
 function fontFallback(v){const f=FONTS.find(x=>x[0]===v);const g=f?f[2]:'';return /명조|세리프|타자기/.test(g)?'Noto Serif KR':'Noto Sans KR'}
-const STYLE_KEYS=['theme','font','fs','lh','ls','w','pad','fw','sx','wrap','pgap','indent','indentDlg','ratio','valign','names','rule','star','keepStar','bgType','bgColor','bgFit','bgBase','bgFade','g1','g2','gType','gAngle','pat','patColor','patSize','patA','ovColor','ovA','ink','inkColor','frame','frameColor','cornerChar','phPos','phW','phR','phRatio','phZoom','phHr','phGap','creditAlign','creditLabel','creditPos','creditSize','creditPx','creditY','panel','panelColor','panelA','dim','dimA','freeH','fitText','deco','decoC1','decoC2','dkf','dkHtml','dkSafe','dkHtmlTop','dlg','dlgColor','dlgChar','dlgMarks','parOn','fgnOn','parColor','fgnColor','trColor','trSize','autoTr','ebSize','talign','tlCard','tlNode','tlTime','tlLine','showDate','showTime','showMe','timeStep','timeFmt','unread','chatStyle','prof','charAccent','hlLast','tcLast','hlSoft','hlPins','tcPins'];
+const STYLE_KEYS=['theme','font','fs','lh','ls','w','pad','fw','sx','wrap','pgap','indent','indentDlg','ratio','valign','names','rule','star','keepStar','bgType','bgColor','bgFit','bgBase','bgFade','g1','g2','gType','gAngle','pat','patColor','patSize','patA','ovColor','ovA','ink','inkColor','frame','frameColor','cornerChar','phPos','phW','phR','phRatio','phZoom','phHr','phGap','creditAlign','creditLabel','creditPos','creditSize','creditPx','creditY','panel','panelColor','panelA','dim','dimA','freeH','fitText','deco','decoC1','decoC2','dkf','dkHtml','dkSafe','dkHtmlTop','dlg','dlgColor','dlgChar','dlgMarks','parOn','fgnOn','parColor','fgnColor','trColor','trSize','autoTr','ebSize','talign','tlCard','tlNode','tlTime','tlLine','showDate','showTime','showMe','timeStep','timeFmt','unread','chatStyle','prof','charAccent','hlLast','tcLast','hlSoft','hlFull','hlPins','tcPins'];
 const DEF={dkIn:100,raw:'',split:'blank',me:'나',ai:'캐릭터',blocks:[],mode:'text',
   theme:'paper',font:'Pretendard',fs:16,lh:1.75,ls:0,w:800,pad:48,ratio:'4/5',valign:'center',
   title:'',subtitle:'',creditL:'',creditR:'',names:true,rule:true,star:true,keepStar:false,
@@ -1651,10 +1651,13 @@ function toHsl(c){let[r,g,b]=hx(c).map(v=>v/255);const mx=Math.max(r,g,b),mn=Mat
 function fromHsl(h,s,l){h=((h%360)+360)%360;const f=n=>{const k=(n+h/30)%12,a=s*Math.min(l,1-l);return Math.round(255*(l-a*Math.max(-1,Math.min(k-3,9-k,1))))};return'#'+[f(0),f(8),f(4)].map(v=>v.toString(16).padStart(2,'0')).join('')}
 function hlRec(k){const t=THEMES[k]||THEMES.paper,dark=hx(t.bg).reduce((a,v)=>a+v,0)/765<.45;let[h,s]=toHsl(themeAcc(k));
   if(/^(talk|insta|xdm)D?$/.test(k)){h=k.startsWith('talk')?52:208;s=.9}
-  if(s<.12){return dark?['#5a5a5a','#6e6658','#4f5866','#6a5a62','#5b6655']:['#d9d9d9','#ece6c8','#d6dde8','#ead6dc','#dce6d3']}
-  const S2=Math.min(.85,Math.max(.45,s));
-  return dark?[fromHsl(h,S2*.7,.36),fromHsl(h,S2*.5,.28),fromHsl(h+35,S2*.6,.33),fromHsl(h-35,S2*.6,.33),fromHsl(52,.55,.32)]
-             :[fromHsl(h,S2,.84),fromHsl(h,S2*.9,.91),fromHsl(h+35,S2*.85,.86),fromHsl(h-35,S2*.85,.86),fromHsl(52,.95,.78)]}
+  if(s<.12){return dark?['#6b6330','#6a3f4c','#3a5470','#3f5f3f','#57467a']:['#f6e7a1','#f5d3dc','#d2e3f3','#d6ebcf','#e4d9f4']}
+  /* 테마 색과 너무 비슷한 색은 빼고, 서로 잘 구분되는 색으로 골라요 */
+  const S2=Math.min(.85,Math.max(.45,s)),dh=(a,b)=>{const x=Math.abs((((a-b)%360)+360)%360);return Math.min(x,360-x)},out=[];
+  for(const c of [52,h+180,h+120,h-120,330,200,140,h+60,h-60,25,270]){const hh=((c%360)+360)%360;if(dh(hh,h)<50||out.some(o=>dh(o,hh)<35))continue;out.push(hh);if(out.length===5)break}
+  return out.map(hh=>hh>40&&hh<70?(dark?fromHsl(hh,.5,.32):fromHsl(hh,.95,.78)):(dark?fromHsl(hh,S2*.6,.33):fromHsl(hh,S2*.85,.85)))}
+/* 대사 기본 색: 테마 색이 살짝 섞인 어두운 색 (어두운 배경이면 밝은 색) */
+function dlgAuto(t){const bg=t.bg,dark=hx(bg).reduce((a,v)=>a+v,0)/765<.45;let acc=[t.me,t.ai].sort((a,b)=>(csat(b)+cdist(b,bg)/442)-(csat(a)+cdist(a,bg)/442))[0];if(cdist(acc,bg)<30)acc=t.narrInk;const[h,s]=toHsl(acc);if(s<.12)return t.ink;const L=toHsl(t.ink)[2];return fromHsl(h,Math.min(.3,Math.max(.18,s*.5)),dark?Math.min(.9,Math.max(L-.02,.82)):Math.min(.2,Math.max(L+.03,.13)))}
 function tcRec(k){const t=THEMES[k]||THEMES.paper,dark=hx(t.bg).reduce((a,v)=>a+v,0)/765<.45;let[h,s]=toHsl(themeAcc(k));
   if(/^(talk|insta|xdm)D?$/.test(k)){h=k.startsWith('talk')?40:208;s=.8}
   if(s<.12)return dark?['#e8e8e8','#b8b8b8','#e6a5a5','#a9c3e6','#d9c58f']:['#2a2a2a','#6f6f6f','#a33a3a','#2f5b94','#7a6a3a'];
@@ -2460,8 +2463,8 @@ function colorMarks(){body.querySelectorAll('span.par,span.fgn').forEach(sp=>{if
 function applyStyle(skipProfiles){
   const t=thm(S.theme);
   const ink=S.ink==='theme'?t.ink:S.ink==='custom'?S.inkColor:S.ink;
-  const vars={bg:t.bg,ai:t.ai,aiInk:t.aiInk,me:t.me,meInk:t.meInk,ink,narrInk:S.ink==='theme'?t.narrInk:rgba(ink,.6),rule:rgba(ink,.18),tint:rgba(ink,.07),
-    fs:S.fs+'px',lh:S.lh,ls:S.ls+'em',font:`'${S.font}','${fontFallback(S.font)}'`,pad:S.pad+'px',crs:crsVal(),valign:S.valign||'center',dlgw:(S.dlg==='bold'||S.dlg==='both')?'700':'inherit',dlgc:(S.dlg==='color'||S.dlg==='both')?S.dlgColor:'inherit',talign:S.talign||'left',phgap:Math.round(S.fs*S.phGap)+'px',phw:(isSide(S.phPos)?Math.min(S.phW,70):S.phW)+'%',phr:S.phR+'px'};
+  const vars={bg:t.bg,ai:t.ai,aiInk:t.aiInk,me:t.me,meInk:t.meInk,ink,narrInk:S.ink==='theme'?mixC(t.narrInk,ink,.3):rgba(ink,.6),rule:rgba(ink,.18),tint:rgba(ink,.07),
+    fs:S.fs+'px',lh:S.lh,ls:S.ls+'em',font:`'${S.font}','${fontFallback(S.font)}'`,pad:S.pad+'px',crs:crsVal(),valign:S.valign||'center',dlgw:(S.dlg==='bold'||S.dlg==='both')?'700':'inherit',dlgc:(S.dlg==='color'||S.dlg==='both')?S.dlgColor:S.ink==='theme'?dlgAuto(t):'inherit',talign:S.talign||'left',phgap:Math.round(S.fs*S.phGap)+'px',phw:(isSide(S.phPos)?Math.min(S.phW,70):S.phW)+'%',phr:S.phR+'px'};
   {const dk=hx(t.bg).reduce((a,v)=>a+v,0)/765<.45;vars.cen=mixC(t.bg,themeAcc(S.theme),dk?.25:.28)}
   vars.frc=S.frameColor;vars.trc=S.trColor||t.narrInk;vars.trs=(S.trSize||.85)+'em';vars.parc=S.parColor;vars.fgnc=S.fgnColor;vars.pgap=(S.pgap==null?1:S.pgap)+'em';vars.ind=(S.indent||0)+'em';vars.fw=S.fw||400;vars.sx=(S.sx||100)/100;
   colorMarks();
@@ -2581,7 +2584,7 @@ function segments(r){
   return list.map(([t,st,en])=>{if(en<t.length)t.splitText(en);if(st>0)t=t.splitText(st);return t}).filter(t=>t.data.trim()||t.data.length);
 }
 // 형광펜: 글자 아래쪽만 칠해지게 (위 42%는 비움)
-const HLG=c=>`linear-gradient(transparent 42%, ${c} 42%)`;
+const HLG=c=>S.hlFull?`linear-gradient(${c},${c})`:`linear-gradient(transparent 42%, ${c} 42%)`;/* 굵기: 아래만 / 글자 전체 */
 function hlMig(root){if(!root)return;root.querySelectorAll('span.f').forEach(sp=>{const b=sp.style.backgroundColor;if(b&&b!=='transparent'&&!/rgba\(\s*0,\s*0,\s*0,\s*0\s*\)/.test(b)){sp.style.backgroundImage=HLG(b);sp.style.backgroundColor=''}})}
 try{new MutationObserver(()=>hlMig(body)).observe(body,{childList:true,subtree:true})}catch(e){}
 function styleSeg(t,prop,val){const p=t.parentElement;
@@ -2609,7 +2612,7 @@ function inlineFmt(cmd,v,r){
     segs.forEach(t=>{if(on)liftFrom(t,e=>decoOf(e).includes(kind),dropDeco(kind));else{const p=t.parentElement;const cur=p.tagName==='SPAN'&&p.classList.contains('f')&&p.childNodes.length===1?(p.style.textDecorationLine||''):'';styleSeg(t,'textDecorationLine',(cur.replace('none','')+' '+kind).trim())}})}
   else if(cmd==='size')segs.forEach(t=>styleSeg(t,'fontSize',`calc(var(--fs) * ${v})`));
   else if(cmd==='color')segs.forEach(t=>styleSeg(t,'color',v));
-  else if(cmd==='hl')segs.forEach(t=>{if(v==='transparent'){styleSeg(t,'backgroundImage','none');styleSeg(t,'backgroundColor','transparent')}else{styleSeg(t,'backgroundColor','');styleSeg(t,'backgroundImage',HLG(v))}});
+  else if(cmd==='hl')segs.forEach(t=>{if(v==='transparent'){styleSeg(t,'backgroundImage','none');styleSeg(t,'backgroundColor','transparent');styleSeg(t,'padding','')}else{styleSeg(t,'backgroundColor','');styleSeg(t,'backgroundImage',HLG(v));styleSeg(t,'padding',S.hlFull?'.14em 0 .04em':'');styleSeg(t,'boxDecorationBreak',S.hlFull?'clone':'');styleSeg(t,'webkitBoxDecorationBreak',S.hlFull?'clone':'')}});
   else if(cmd==='clear')segs.forEach(t=>liftFrom(t,isFmt,unwrap));
   host0=hostOf(segs[0]);if(host0)host0.normalize();
   return segs;
@@ -2646,11 +2649,11 @@ function cenPop(){const st=S.cenStyle==='blur'?'blur':'bar';
     <button data-cmd="censor" class="cenact">선택한 부분 가리기 / 풀기</button>
     <div class="lab">가리는 방식 · 모든 검열에 적용</div>
     <div class="censeg"><button data-cmd="censty" data-v="bar" class="${st==='bar'?'on':''}"><i class="cs-bar" style="background:${getComputedStyle(sheet).getPropertyValue('--cen')}"></i>막대</button><button data-cmd="censty" data-v="blur" class="${st==='blur'?'on':''}"><i class="cs-blur">가나다</i>흐리게</button></div>`}
-function lnPop(k){const th=S[k+'Th']||2,cur=S[k+'Col']||'currentColor';const pal=[['currentColor','글자색과 같게'],...tcRec(S.theme).slice(0,3).map(c=>[c,'테마 추천']),['#e5484d',''],['#f08c00',''],['#2e9e5b',''],['#3b82f6',''],['#7b4bb3',''],['#e8317f',''],['#111111',''],['#ffffff','']];
+function lnPop(k){const th=S[k+'Th']||2,cur=S[k+'Col']||'currentColor';const pal=[['currentColor','글자색과 같게'],['#111111','검정'],['#e5484d','빨강'],['#f08c00','주황'],['#2e9e5b','초록'],['#3b82f6','파랑'],['#7b4bb3','보라'],['#e8317f','분홍'],['#ffffff','흰색']];
   const nm=k==='u'?'밑줄':'취소선';
   $('#'+k+'pop').innerHTML=`<div class="hh"><b>${nm}</b><button data-cmd="lnoff" data-k="${k}">${nm} 지우기</button></div>
     <div class="lab">두께</div><div class="lnth">${[[1,'얇게'],[2,'보통'],[3,'굵게'],[5,'아주 굵게']].map(([v,l])=>`<button data-cmd="lnth" data-k="${k}" data-v="${v}" class="${th===v?'on':''}"><i style="height:${v}px"></i>${l}</button>`).join('')}</div>
-    <div class="lab">색 · 누르면 바로 적용</div><div class="hlgrid">${pal.map(([c,t])=>`<button data-cmd="lnapply" data-k="${k}" data-v="${c}" title="${t}" class="${c===cur?'cur':''} ${c==='currentColor'?'cc':''}" style="background:${c==='currentColor'?'transparent':c}">${c==='currentColor'?'Aa':''}</button>`).join('')}</div>
+    <div class="lab">색 · 누르면 바로 적용</div><div class="hlgrid" style="grid-template-columns:repeat(9,minmax(0,1fr));gap:5px">${pal.map(([c,t])=>`<button data-cmd="lnapply" data-k="${k}" data-v="${c}" title="${t}" class="${c===cur?'cur':''} ${c==='currentColor'?'cc':''}" style="background:${c==='currentColor'?'transparent':c}">${c==='currentColor'?'Aa':''}</button>`).join('')}</div>
     <label class="custom">직접 고르기 <input type="color" id="${k}Custom" value="${cur.startsWith('#')?cur:'#e5484d'}"></label>`;
   $('#'+k+'Custom').onchange=e=>{const v=e.target.value;S[k+'Col']=v;save();applyLine(k,v,S[k+'Th']||2);lnPop(k);$('#'+k+'pop').classList.remove('on')};
   document.documentElement.style.setProperty('--'+k+'lc',cur)}
@@ -2660,6 +2663,7 @@ function applyLine(k,col,th){if(!restore()){toast('먼저 미리보기에서 글
   const h=hostOf(segs[0]);if(h)h.normalize();save&&save()}
 function hlPop(){const cur=S.hlLast||'#fff07a';const btn=(c,n)=>`<button data-cmd="hl" data-v="${c}" class="${c===cur?'cur':''}" style="background:${c}"></button>`;
   $('#hlpop').innerHTML=`<div class="hh"><b>형광펜</b><button data-cmd="hlsoft" data-v="0" class="${S.hlSoft?'':'on'}">진하게</button><button data-cmd="hlsoft" data-v="1" class="${S.hlSoft?'on':''}">연하게</button><button data-cmd="hloff">지우기</button></div>
+    <div class="lab">굵기</div><div class="lnth" style="grid-template-columns:repeat(2,1fr);margin-bottom:4px">${[[0,'아래만'],[1,'글자 전체']].map(([v,l])=>`<button data-cmd="hlfull" data-v="${v}" class="${!!S.hlFull===!!v?'on':''}"><span style="font-size:13px;font-weight:600;padding:0 3px;background:${v?`linear-gradient(${S.hlSoft?rgba(cur,.45):cur},${S.hlSoft?rgba(cur,.45):cur})`:`linear-gradient(transparent 42%,${S.hlSoft?rgba(cur,.45):cur} 42%)`}">가나다</span>${l}</button>`).join('')}</div>
     ${(S.hlPins||[]).length?`<div class="lab">고정한 색 <button class="pinx" data-cmd="pinclr" data-v="hl">비우기</button></div><div class="hlgrid">${S.hlPins.map(c=>btn(c)).join('')}</div>`:''}
     <div class="lab">테마 추천 <button class="pinx" data-cmd="pinadd" data-v="hl">지금 색 고정</button></div><div class="hlgrid">${hlRec(S.theme).map(c=>btn(c)).join('')}</div>
     <div class="lab">기본</div><div class="hlgrid">${HL_BASE.map(x=>btn(...x)).join('')}</div>
@@ -2693,6 +2697,7 @@ function onTool(e){
   if(c==='censty'){S.cenStyle=b.dataset.v;save();applyStyle();cenPop();return}
   if(c==='hlmenu'){$('#cenpop').classList.remove('on');$('#tcpop').classList.remove('on');const p=$('#hlpop');if(!p.classList.contains('on'))hlPop();p.classList.toggle('on');return}
   if(c==='hlsoft'){S.hlSoft=b.dataset.v==='1';save();hlPop();return}
+  if(c==='hlfull'){S.hlFull=b.dataset.v==='1';save();hlPop();return}
   if(c==='hloff'){exec('hl','transparent');$('#hlpop').classList.remove('on');return}
   if(c==='hl'){S.hlLast=b.dataset.v;save();exec('hl',S.hlSoft?rgba(b.dataset.v,.45):b.dataset.v);hlPop();$('#hlpop').classList.remove('on');return}
   if(c==='censor'){exec('censor');$('#cenpop').classList.remove('on');return}
@@ -3453,5 +3458,16 @@ if(window.__panel||window.parent!==window){
 })();
 </script>
 <script>window.SCRAP_COMMON&&SCRAP_COMMON.coachLater("excerpt",[{"s": ["#raw"], "t": "로그 붙여넣기", "d": "채팅 로그를 여기 붙여 넣으면 대사와 지문이 나뉘어요. 로그 보관함에서 발췌기로 보낸 글도 여기로 들어와요."}, {"s": ["#list"], "t": "문단 고르기", "d": "발췌할 문단을 골라요. 미리보기에서 글자를 드래그하면 굵기·형광펜도 넣을 수 있어요."}, {"s": ["#imgBtn"], "t": "이미지 저장", "d": "완성한 발췌를 이미지로 저장해요."}, {"s": [".sc-hide"], "t": "가리기", "d": "밖에서 화면을 열 때 사진과 프롬 내용을 가려요. 모든 페이지에 같이 적용돼요."}],1400);</script>
+<script>
+/* PC: 형광펜·밑줄 같은 팝업이 왼쪽 설정칸 밑으로 들어가거나 화면 밖으로 나가지 않게 미리보기 영역 안으로 맞춰요 */
+(function(){const pops=['#hlpop','#tcpop','#cenpop','#upop','#spop'].map(q=>document.querySelector(q)).filter(Boolean);
+function fit(p){if(!p.classList.contains('on')||!document.documentElement.classList.contains('L-pc'))return;p.style.marginLeft='';p.style.maxHeight='';
+  const w=p.closest('.hlwrap'),row=w&&w.parentElement;if(!row)return;let L=row.getBoundingClientRect().left,R=Math.min(innerWidth,row.getBoundingClientRect().right);
+  const pn=document.querySelector('.wrap');if(pn){const pr=pn.getBoundingClientRect();if(pr.width&&pr.right<innerWidth/2)L=Math.max(L,pr.right)}
+  const r=p.getBoundingClientRect();let dx=0;if(r.left<L+8)dx=L+8-r.left;else if(r.right>R-8)dx=R-8-r.right;if(dx)p.style.marginLeft=dx+'px';
+  p.style.maxHeight=Math.max(160,innerHeight-p.getBoundingClientRect().top-12)+'px'}
+const mo=new MutationObserver(ms=>ms.forEach(m=>{const t=m.target;if(t.classList.contains('on'))pops.forEach(o=>{if(o!==t&&o.classList.contains('on'))o.classList.remove('on')});fit(t)}));/* 하나를 열면 다른 팝업은 닫혀요 */pops.forEach(p=>mo.observe(p,{attributes:true,attributeFilter:['class']}));
+addEventListener('resize',()=>pops.forEach(fit))})();
+</script>
 </body>
 </html>
