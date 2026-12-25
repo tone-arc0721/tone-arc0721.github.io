@@ -105,13 +105,13 @@ phone:t=>`<div style="background:${t.bg};padding:18px;font-family:'Pretendard','
   <div style="border:1px solid ${t.ln};border-radius:999px;padding:7px 12px;font-size:11px;color:${t.sub}">메시지 보내기…</div></div></div>`};
 
 const DEF_GX={
- sentinel:{type:'센티넬',rank:'S',ability:'염동력 · 공간 왜곡',guide:72,rampage:35,match:94,center:'서울 중앙 센터 1팀'},
- omega:{sg:'알파',scent:'젖은 삼나무 · 위스키 · 담배',cycle:'러트 예정 · 3주 후',mark:'각인 전',supp:'억제제 복용 중',dom:80},
- hunter:{rank:'S',cls:'암살자',lv:87,gate:'S급 게이트 3회 클리어',skill:'그림자 이동 · 은신',guild:'무명 길드'},
- regress:{n:7,point:'원작 1부 시작 1년 전',goal:'주인공의 죽음 막기',left:3,know:'원작 결말을 아는 사람'},
- beast:{species:'늑대 수인',form:'귀와 꼬리만 남김',instinct:60,trait:'달 밝은 밤 예민해짐',ears:'늑대'},
- idol:{agency:'STAR ENT.',pos:'메인보컬 · 리더',fandom:'세라',debut:'2021.04.29',group:'LUMINA'},
- rofan:{family:'에르하르트',title:'공작',crest:'독수리',domain:'북부 설원령',engage:'황녀와 정략 혼약 중',rep:78,role:'원작 남주의 정적',flag:40,motto:'검은 늘 북쪽을 향한다'}};
+ sentinel:{type:'센티넬',rank:'S',ability:'',guide:72,rampage:35,match:94,center:''},
+ omega:{sg:'알파',scent:'',cycle:'',mark:'각인 전',supp:'',dom:80},
+ hunter:{rank:'S',cls:'',lv:87,gate:'',skill:'',guild:''},
+ regress:{n:7,point:'',goal:'',left:3,know:''},
+ beast:{species:'',form:'',instinct:60,trait:'',ears:''},
+ idol:{agency:'',pos:'',fandom:'',debut:'',group:''},
+ rofan:{family:'',title:'공작',crest:'',domain:'',engage:'',rep:78,role:'',flag:40,motto:''}};
 const GX=[['sentinel','센티넬버스',[['type','구분',['센티넬','가이드']],['rank','등급',['S','A','B','C']],['ability','능력'],['center','소속'],['guide','가이딩 안정도','r'],['rampage','폭주 위험','r'],['match','매칭률','r']]],
  ['omega','오메가버스',[['sg','2차 성별',['알파','베타','오메가','우성 알파','열성 오메가']],['scent','페로몬 향'],['cycle','주기'],['mark','각인',['각인 전','각인 완료','임시 각인']],['supp','억제제'],['dom','페로몬 세기','r']]],
  ['hunter','헌터·게이트',[['rank','각성 등급',['S','A','B','C','F']],['cls','클래스'],['lv','레벨','n'],['skill','스킬'],['gate','기록'],['guild','길드']]],
@@ -243,20 +243,30 @@ TH.push(
 SPECIAL.add('로판물');
 const PUR={
  profile:{n:'프로필 카드',lab:['PROFILE','STORY'],f:null},
- intro:{n:'인물 소개',lab:['ABOUT','TMI'],f:[['oneline','한 줄 소개','t','차가워 보이지만 제일 오래 남는 사람'],['look','외형','t','검은 머리, 날카로운 눈매, 186cm'],['pers','성격','t','무뚝뚝 · 책임감 · 은근한 다정함'],['like','좋아하는 것','t','블랙커피, 조용한 새벽'],['hate','싫어하는 것','t','거짓말, 단 음식'],['rel','나와의 관계','t','같은 팀 사수와 신입'],['tmi','TMI','a','회식에선 늘 먼저 계산한다. 고양이를 은근히 무서워한다.']]},
- status:{n:'상태창',lab:['STATUS','NOW'],f:[['place','장소','t','사무실'],['time','시간','t','밤 11:20'],['outfit','의상','t','풀어 헤친 넥타이'],['act','지금 하는 일','t','서류 정리 중'],['love','호감도','g',72],['tension','긴장감','g',40],['inner','속마음','t','…왜 자꾸 신경 쓰이지'],['scene','상황','a','모두 퇴근한 사무실, 둘만 남았다.']]},
- relation:{n:'관계도',lab:['RELATIONS','NOTE'],f:[['r1','인물 1','t','한서윤 — 짝사랑 상대'],['r2','인물 2','t','강민재 — 동기이자 라이벌'],['r3','인물 3','t','최팀장 — 껄끄러운 상사'],['key','핵심 한마디','t','셋 다 서로를 오해하고 있다'],['note','관계 요약','a','셋 사이에 묘한 긴장이 흐른다. 누구도 먼저 말하지 않는다.']]},
- record:{n:'기록·일지',lab:['RECORD','DIARY'],f:[['date','날짜','t','12월 8일 (월)'],['weather','날씨','t','눈'],['place','장소','t','회사 옥상'],['who','함께한 사람','t','한서윤'],['event','오늘의 사건','t','처음으로 이름을 불렀다'],['feel','한 줄 감상','t','생각보다 떨렸다'],['body','일지','a','퇴근길에 눈이 내렸다. 우산 하나를 같이 썼다.']]}};
+ intro:{n:'인물 소개',lab:['ABOUT','TMI'],f:[['oneline','한 줄 소개','t','인물을 한 줄로 소개해요'],['look','외형','t','머리색 · 눈매 · 키 같은 외형'],['pers','성격','t','성격 키워드 세 가지'],['like','좋아하는 것','t','좋아하는 것'],['hate','싫어하는 것','t','싫어하는 것'],['rel','나와의 관계','t','나와 어떤 사이인지'],['tmi','TMI','a','사소하지만 재미있는 습관이나 비밀을 적어요.']]},
+ status:{n:'상태창',lab:['STATUS','NOW'],f:[['place','장소','t','지금 있는 장소'],['time','시간','t','시간'],['outfit','의상','t','입고 있는 옷'],['act','지금 하는 일','t','지금 하는 일'],['love','호감도','g',72],['tension','긴장감','g',40],['inner','속마음','t','속으로 하는 생각'],['scene','상황','a','지금 어떤 상황인지 짧게 적어요.']]},
+ relation:{n:'관계도',lab:['RELATIONS','NOTE'],f:[['r1','인물 1','t','인물 이름 — 관계'],['r2','인물 2','t','인물 이름 — 관계'],['r3','인물 3','t','인물 이름 — 관계'],['key','핵심 한마디','t','관계를 한마디로'],['note','관계 요약','a','인물들 사이가 어떤지 짧게 정리해요.']]},
+ record:{n:'기록·일지',lab:['RECORD','DIARY'],f:[['date','날짜','t','날짜'],['weather','날씨','t','날씨'],['place','장소','t','장소'],['who','함께한 사람','t','함께한 사람'],['event','오늘의 사건','t','오늘 있었던 일'],['feel','한 줄 감상','t','한 줄 감상'],['body','일지','a','오늘 있었던 일을 일기처럼 적어요.']]}};
 const TYN={t:'글자',a:'긴 글',g:'게이지',tg:'태그'};
 const CATS=['전체','특수물 전체',...[...new Set(TH.map(t=>t[2]))]];
 const clone=o=>JSON.parse(JSON.stringify(o));
-function defaults(){const PD={};Object.entries(PUR).forEach(([k,v])=>{if(v.f)PD[k]=Object.fromEntries(v.f.map(x=>[x[0],x[3]]))});
-  return {pur:'profile',base:{name:'윤서준',en:'YOON SEOJUN',tags:'#오피스, #무뚝뚝',title:'우리의 계절',quote:'아직 안 갔어?',story:'야근이 일상인 팀장. 늘 마지막까지 남아 있는 당신이 자꾸 신경 쓰인다.',pf:[['나이','29세'],['직업','마케팅 2팀 팀장'],['성격','무뚝뚝하지만 다정함']]},PD,XT:{intro:[],status:[['체력','g',85]],relation:[],record:[]},gx:clone(DEF_GX)}}
+/* 처음엔 칸을 비워 두고, 비어 있는 칸은 예시 글로 미리보기를 채워요 (입력하면 바로 바뀜) */
+const EXB={"name": "캐릭터 이름", "en": "CHARACTER NAME", "tags": "#키워드, #분위기", "title": "제목이나 시리즈 이름", "quote": "대표 대사 한 줄", "story": "인물을 소개하는 짧은 글을 적어요. 성격이나 배경, 나와의 관계를 담으면 좋아요."},EXPF={"나이": "00세", "직업": "직업 · 소속", "성격": "성격 키워드"},EXGX={"sentinel": {"ability": "능력 이름", "center": "소속 센터"}, "omega": {"scent": "향 · 향 · 향", "cycle": "다음 주기", "supp": "억제제 상태"}, "hunter": {"cls": "클래스", "gate": "대표 기록", "skill": "대표 스킬", "guild": "소속 길드"}, "regress": {"point": "돌아온 시점", "goal": "이번 회차 목표", "know": "혼자만 아는 비밀"}, "beast": {"species": "종족", "form": "변신 상태", "trait": "종족 특징", "ears": "동물"}, "idol": {"agency": "소속사", "pos": "포지션", "fandom": "팬덤 이름", "debut": "데뷔일", "group": "그룹 이름"}, "rofan": {"family": "가문 이름", "crest": "문장", "domain": "영지 이름", "engage": "혼약 상태", "role": "원작 속 역할", "motto": "가훈 한 줄"}};
+const OLD_B={"name": "윤서준", "en": "YOON SEOJUN", "tags": "#오피스, #무뚝뚝", "title": "우리의 계절", "quote": "아직 안 갔어?", "story": "야근이 일상인 팀장. 늘 마지막까지 남아 있는 당신이 자꾸 신경 쓰인다."},OLD_PF=["29세", "마케팅 2팀 팀장", "무뚝뚝하지만 다정함"],OLD_F={"intro": {"oneline": "차가워 보이지만 제일 오래 남는 사람", "look": "검은 머리, 날카로운 눈매, 186cm", "pers": "무뚝뚝 · 책임감 · 은근한 다정함", "like": "블랙커피, 조용한 새벽", "hate": "거짓말, 단 음식", "rel": "같은 팀 사수와 신입", "tmi": "회식에선 늘 먼저 계산한다. 고양이를 은근히 무서워한다."}, "status": {"place": "사무실", "time": "밤 11:20", "outfit": "풀어 헤친 넥타이", "act": "서류 정리 중", "inner": "…왜 자꾸 신경 쓰이지", "scene": "모두 퇴근한 사무실, 둘만 남았다."}, "relation": {"r1": "한서윤 — 짝사랑 상대", "r2": "강민재 — 동기이자 라이벌", "r3": "최팀장 — 껄끄러운 상사", "key": "셋 다 서로를 오해하고 있다", "note": "셋 사이에 묘한 긴장이 흐른다. 누구도 먼저 말하지 않는다."}, "record": {"date": "12월 8일 (월)", "weather": "눈", "place": "회사 옥상", "who": "한서윤", "event": "처음으로 이름을 불렀다", "feel": "생각보다 떨렸다", "body": "퇴근길에 눈이 내렸다. 우산 하나를 같이 썼다."}},OLD_GX={"sentinel": {"ability": "염동력 · 공간 왜곡", "center": "서울 중앙 센터 1팀"}, "omega": {"scent": "젖은 삼나무 · 위스키 · 담배", "cycle": "러트 예정 · 3주 후", "supp": "억제제 복용 중"}, "hunter": {"cls": "암살자", "gate": "S급 게이트 3회 클리어", "skill": "그림자 이동 · 은신", "guild": "무명 길드"}, "regress": {"point": "원작 1부 시작 1년 전", "goal": "주인공의 죽음 막기", "know": "원작 결말을 아는 사람"}, "beast": {"species": "늑대 수인", "form": "귀와 꼬리만 남김", "trait": "달 밝은 밤 예민해짐", "ears": "늑대"}, "idol": {"agency": "STAR ENT.", "pos": "메인보컬 · 리더", "fandom": "세라", "debut": "2021.04.29", "group": "LUMINA"}, "rofan": {"family": "에르하르트", "crest": "독수리", "domain": "북부 설원령", "engage": "황녀와 정략 혼약 중", "role": "원작 남주의 정적", "motto": "검은 늘 북쪽을 향한다"}};
+const exOf=(v,e)=>String(v??'').trim()?v:e;
+function defaults(){const PD={};Object.entries(PUR).forEach(([k,v])=>{if(v.f)PD[k]=Object.fromEntries(v.f.map(x=>[x[0],x[2]==='g'?x[3]:'']))});
+  return {pur:'profile',base:{name:'',en:'',tags:'',title:'',quote:'',story:'',pf:[['나이',''],['직업',''],['성격','']]},PD,XT:{intro:[],status:[['체력','g',85]],relation:[],record:[]},gx:clone(DEF_GX)}}
 function fix(S){const d=defaults();S=S&&typeof S==='object'?S:d;S.pur=PUR[S.pur]?S.pur:'profile';S.base=Object.assign(d.base,S.base||{});if(!Array.isArray(S.base.pf))S.base.pf=[];
+  Object.keys(OLD_B).forEach(k=>{if(S.base[k]===OLD_B[k])S.base[k]=''});S.base.pf.forEach(r=>{if(OLD_PF.includes(r[1]))r[1]=''});
+  if(S.PD)Object.keys(OLD_F).forEach(p=>{const o=S.PD[p];if(o)Object.keys(OLD_F[p]).forEach(k=>{if(o[k]===OLD_F[p][k])o[k]=''})});
+  if(S.gx)Object.keys(OLD_GX).forEach(g=>{const o=S.gx[g];if(o)Object.keys(OLD_GX[g]).forEach(k=>{if(o[k]===OLD_GX[g][k])o[k]=''})});
   S.PD=S.PD||{};Object.keys(d.PD).forEach(k=>{S.PD[k]=Object.assign(d.PD[k],S.PD[k]||{})});S.XT=S.XT||{};Object.keys(d.XT).forEach(k=>{if(!Array.isArray(S.XT[k]))S.XT[k]=d.XT[k]});
   S.gx=S.gx||{};Object.keys(DEF_GX).forEach(k=>{S.gx[k]=Object.assign(clone(DEF_GX[k]),S.gx[k]||{})});return S}
-function compose(S,slots){const b=S.base,pur=S.pur,d=S.PD[pur];L=PUR[pur].lab;
-  C={name:b.name,en:b.en,tags:b.tags,gx:S.gx,title:'',quote:'',story:'',pf:[]};
+function compose(S,slots){const b0=S.base,pur=S.pur,d0=S.PD[pur]||{};L=PUR[pur].lab;
+  const b=Object.assign({},b0);Object.keys(EXB).forEach(k=>b[k]=exOf(b0[k],EXB[k]));b.pf=(b0.pf||[]).map(([a,v])=>[a,exOf(v,EXPF[String(a).trim()]||'')]);
+  const d=Object.assign({},d0);(PUR[pur].f||[]).forEach(x=>{if(x[2]!=='g')d[x[0]]=exOf(d0[x[0]],x[3])});
+  const gx={};Object.keys(S.gx||{}).forEach(g=>{gx[g]=Object.assign({},S.gx[g]);Object.keys(EXGX[g]||{}).forEach(k=>gx[g][k]=exOf(S.gx[g][k],EXGX[g][k]))});
+  C={name:b.name,en:b.en,tags:b.tags,gx,title:'',quote:'',story:'',pf:[]};
   if(pur==='profile')Object.assign(C,{title:b.title,quote:b.quote,pf:b.pf.map(x=>x.slice()),story:b.story});
   if(pur==='intro')Object.assign(C,{title:'인물 소개',quote:d.oneline,pf:[['외형',d.look],['성격',d.pers],['좋아함',d.like],['싫어함',d.hate],['관계',d.rel]],story:d.tmi});
   if(pur==='status')Object.assign(C,{title:`${d.place} · ${d.time}`,quote:d.inner,pf:[['의상',d.outfit],['행동',d.act],['호감도',d.love+'%'],['긴장감',d.tension+'%']],story:d.scene});
@@ -316,12 +326,12 @@ function themeRow(sel,S,opt){css();opt=opt||{};const {list,fav}=themeOrder(opt.f
 const GXOF={g_sentinel:'sentinel',g_omega:'omega',g_hunter:'hunter',g_regress:'regress',g_beast:'beast',g_idol:'idol',g_noble:'rofan',g_invite:'rofan',g_decree:'rofan',g_gossip:'rofan',g_villain:'rofan'};
 function formHtml(S,opt){css();opt=opt||{};const b=S.base,pur=S.pur,P=PUR[pur],d=S.PD[pur];
   let h=`<div class="ak-chips">${Object.entries(PUR).map(([k,v])=>`<button type="button" class="ak-chip" data-akpur="${k}" aria-pressed="${pur===k}">${v.n}</button>`).join('')}</div>`;
-  h+=`<div class="ak-f"><label>이름</label><input data-akk="name" value="${E(b.name)}"></div><div class="ak-f"><label>영문 이름</label><input data-akk="en" value="${E(b.en)}"></div><div class="ak-f"><label>해시태그 <span style="font-weight:400">쉼표로</span></label><input data-akk="tags" value="${E(b.tags)}"></div>`;
-  if(pur==='profile'){h+=`<div class="ak-f"><label>제목</label><input data-akk="title" value="${E(b.title)}"></div><div class="ak-f"><label>대사</label><input data-akk="quote" value="${E(b.quote)}"></div><div class="ak-f"><label>프로필 항목</label>${b.pf.map(([a,v],i)=>`<div class="ak-pf"><input value="${E(a)}" data-akpa="${i}" aria-label="항목 이름"><input value="${E(v)}" data-akpb="${i}" aria-label="항목 내용"><button type="button" data-akpdel="${i}" aria-label="빼기">✕</button></div>`).join('')}<button type="button" class="ak-btn" data-akpadd>+ 항목 추가</button></div><div class="ak-f"><label>이야기</label><textarea data-akk="story">${E(b.story)}</textarea></div>`}
-  else{h+=P.f.map(([k,l,ty])=>`<div class="ak-f"><label>${l}${ty==='g'?`<b data-akgv="${k}">${d[k]}%</b>`:''}</label>${ty==='a'?`<textarea data-akp="${k}">${E(d[k])}</textarea>`:ty==='g'?`<input type="range" min="0" max="100" value="${+d[k]||0}" data-akp="${k}">`:`<input value="${E(d[k])}" data-akp="${k}">`}</div>`).join('');
+  h+=`<div class="ak-f"><label>이름</label><input data-akk="name" value="${E(b.name)}" placeholder="${E(EXB.name)}"></div><div class="ak-f"><label>영문 이름</label><input data-akk="en" value="${E(b.en)}" placeholder="${E(EXB.en)}"></div><div class="ak-f"><label>해시태그 <span style="font-weight:400">쉼표로</span></label><input data-akk="tags" value="${E(b.tags)}" placeholder="${E(EXB.tags)}"></div>`;
+  if(pur==='profile'){h+=`<div class="ak-f"><label>제목</label><input data-akk="title" value="${E(b.title)}" placeholder="${E(EXB.title)}"></div><div class="ak-f"><label>대사</label><input data-akk="quote" value="${E(b.quote)}" placeholder="${E(EXB.quote)}"></div><div class="ak-f"><label>프로필 항목</label>${b.pf.map(([a,v],i)=>`<div class="ak-pf"><input value="${E(a)}" data-akpa="${i}" aria-label="항목 이름"><input value="${E(v)}" data-akpb="${i}" aria-label="항목 내용" placeholder="${E(EXPF[String(a).trim()]||'내용')}"><button type="button" data-akpdel="${i}" aria-label="빼기">✕</button></div>`).join('')}<button type="button" class="ak-btn" data-akpadd>+ 항목 추가</button></div><div class="ak-f"><label>이야기</label><textarea data-akk="story" placeholder="${E(EXB.story)}">${E(b.story)}</textarea></div>`}
+  else{h+=P.f.map(([k,l,ty,ex])=>`<div class="ak-f"><label>${l}${ty==='g'?`<b data-akgv="${k}">${d[k]}%</b>`:''}</label>${ty==='a'?`<textarea data-akp="${k}" placeholder="${E(ex)}">${E(d[k])}</textarea>`:ty==='g'?`<input type="range" min="0" max="100" value="${+d[k]||0}" data-akp="${k}">`:`<input value="${E(d[k])}" data-akp="${k}" placeholder="${E(ex)}">`}</div>`).join('');
     const L2=S.XT[pur]||[];h+=`<div class="ak-sec">＋ 내가 추가한 항목</div>${L2.map(([l,ty,v],i)=>`<div class="ak-xt"><input value="${E(l)}" data-akxl="${i}" aria-label="항목 이름"><select data-akxty="${i}" aria-label="종류">${Object.entries(TYN).map(([k,n])=>`<option value="${k}" ${ty===k?'selected':''}>${n}</option>`).join('')}</select>${ty==='g'?`<input type="range" min="0" max="100" value="${+v||0}" data-akxv="${i}">`:ty==='a'?`<textarea data-akxv="${i}">${E(v)}</textarea>`:`<input value="${E(v)}" data-akxv="${i}" placeholder="${ty==='tg'?'쉼표로 여러 개':'내용'}">`}<span class="xb"><button type="button" data-akxm="${i}|-1" aria-label="위로">↑</button><button type="button" data-akxm="${i}|1" aria-label="아래로">↓</button><button type="button" data-akxd="${i}" aria-label="빼기">✕</button></span></div>`).join('')}<div class="ak-chips"><button type="button" class="ak-btn" data-akxadd="t">+ 글자</button><button type="button" class="ak-btn" data-akxadd="g">+ 게이지</button><button type="button" class="ak-btn" data-akxadd="tg">+ 태그</button><button type="button" class="ak-btn" data-akxadd="a">+ 긴 글</button></div>`}
   const gk=opt.struct&&GXOF[opt.struct];
-  if(gk){const G=GX.find(x=>x[0]===gk);const g=S.gx[gk];h+=`<div class="ak-sec">${G[1]} 항목</div>`+G[2].map(([f,l,o])=>`<div class="ak-f"><label>${l}</label>${Array.isArray(o)?`<select data-akgk="${gk}" data-akgf="${f}">${o.map(v=>`<option ${g[f]===v?'selected':''}>${v}</option>`).join('')}</select>`:o==='r'?`<input type="range" min="0" max="100" value="${E(g[f])}" data-akgk="${gk}" data-akgf="${f}">`:`<input ${o==='n'?'type="number"':''} value="${E(g[f])}" data-akgk="${gk}" data-akgf="${f}">`}</div>`).join('')}
+  if(gk){const G=GX.find(x=>x[0]===gk);const g=S.gx[gk];h+=`<div class="ak-sec">${G[1]} 항목</div>`+G[2].map(([f,l,o])=>`<div class="ak-f"><label>${l}</label>${Array.isArray(o)?`<select data-akgk="${gk}" data-akgf="${f}">${o.map(v=>`<option ${g[f]===v?'selected':''}>${v}</option>`).join('')}</select>`:o==='r'?`<input type="range" min="0" max="100" value="${E(g[f])}" data-akgk="${gk}" data-akgf="${f}">`:`<input ${o==='n'?'type="number"':''} value="${E(g[f])}" data-akgk="${gk}" data-akgf="${f}" placeholder="${E((EXGX[gk]||{})[f]||'')}">`}</div>`).join('')}
   return h}
 /* 내용 칸 이벤트: change(S, redraw) — redraw true면 칸을 다시 그려야 함 */
 function bindForm(box,getS,onChange,getStruct){
@@ -341,5 +351,5 @@ function bindForm(box,getS,onChange,getStruct){
     else if(ds.akxd!==undefined){S.XT[pur].splice(+ds.akxd,1)}else return;re();onChange(true)});
   re();return re}
 
-window.SCRAP_ARCHIVE={themeRow,formHtml,bindForm,arcPrefs,GXOF,TH,STRU,PUR,TYN,GX,SPECIAL,CATS,FONT,E,themeObj,defaults,fix,compose,render,fullHtml,parseData,widgetHtml,canEdit,applyEdit,themePrompt};
+window.SCRAP_ARCHIVE={EXB,EXPF,EXGX,themeRow,formHtml,bindForm,arcPrefs,GXOF,TH,STRU,PUR,TYN,GX,SPECIAL,CATS,FONT,E,themeObj,defaults,fix,compose,render,fullHtml,parseData,widgetHtml,canEdit,applyEdit,themePrompt};
 })();

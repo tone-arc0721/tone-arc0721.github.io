@@ -910,22 +910,33 @@ const PAL=[
  {id:"plum",n:"자두 밤",bg:"#16101F",cd:"#1F1729",ik:"#EEE7F7",sb:"#B3A6C6",fn:"#7E7192",ln:"#322845",ac:"#B794F6"},
  {id:"noir",n:"누아르",bg:"#0B0B0C",cd:"#151517",ik:"#F1F1F1",sb:"#A8A8AD",fn:"#6F6F75",ln:"#26262A",ac:"#E8E8E8"}
 ];
+/* 처음엔 칸을 비워 두고, 비어 있는 칸은 예시 글로 미리보기를 채워요 (입력하면 바로 바뀜) */
+const EXP={"name": "닉네임", "handle": "아이디", "bio": "자기소개를 적어요. 어떤 계정인지, 무엇을 좋아하는지 한두 줄이면 돼요.", "nt": "팔로우 전에 알려 두고 싶은 내용을 적어요.", "ct": "캐릭터 이름", "cs": "작품명 · @출처", "pa": "캐릭터", "pb": "나", "pn": "페어 한 줄 설명", "sa": "캐릭터", "sb": "상대", "sn": "서브"},EXA={"접속률": "접속 빈도 · 주로 들어오는 시간", "계정 성향": "계정 성향 키워드", "전공 분야": "주로 하는 활동 (글 · 그림 등)", "맞팔": "맞팔 방식", "블언블": "블언블 괜찮은지"},OLDP={"name": "모모", "handle": "momo_archive", "bio": "좋아하는 이야기를 모으는 중.\n캐릭터와 오래도록 다정하게 놀아요.", "nt": "맞팔은 멘션 주시면 확인해요.\n스포 있는 트윗은 미리 말머리를 달아요.", "acct": {"접속률": "낮음 · 주로 밤", "계정 성향": "과몰입 · 진한 드림러", "전공 분야": "글 · 그림", "맞팔": "멘션 주시면 확인해요", "블언블": "자유"}, "cards": ["리안", "카일"], "cs": "작품명 · @출처", "main": ["리안", "나", "메인 페어 · 드림"], "sub": ["카일", "나", "서브"]};
+const exOf=(v,e)=>String(v??"").trim()?v:e;
+function withEx(P){const m=P.pair.main||{};return Object.assign({},P,{name:exOf(P.name,EXP.name),handle:exOf(P.handle,EXP.handle),bio:exOf(P.bio,EXP.bio),
+  acct:(P.acct||[]).map(r=>Object.assign({},r,{v:exOf(r.v,EXA[String(r.k||"").trim()]||"")})),
+  cards:(P.cards||[]).map(c=>c.k!=="img"?c:Object.assign({},c,{t:exOf(c.t,EXP.ct),s:exOf(c.s,EXP.cs)})),
+  nt:Object.assign({},P.nt,{b:exOf(P.nt&&P.nt.b,EXP.nt)}),
+  pair:Object.assign({},P.pair,{main:Object.assign({},m,{a:exOf(m.a,EXP.pa),b:exOf(m.b,EXP.pb),n:exOf(m.n,EXP.pn)}),subs:(P.pair.subs||[]).map(x=>Object.assign({},x,{a:exOf(x.a,EXP.sa),b:exOf(x.b,EXP.sb),n:exOf(x.n,EXP.sn)}))})})}
+function clearOldEx(){const O=OLDP;if(P.name===O.name)P.name="";if(P.handle===O.handle)P.handle="";if(P.bio===O.bio)P.bio="";if(P.nt&&P.nt.b===O.nt)P.nt.b="";
+  (P.acct||[]).forEach(r=>{if(O.acct[r.k]===r.v)r.v=""});(P.cards||[]).forEach(c=>{if(O.cards.includes(c.t)&&!c.img)c.t="";if(c.s===O.cs)c.s=""});
+  const m=P.pair&&P.pair.main;if(m&&m.a===O.main[0]&&m.b===O.main[1]&&m.n===O.main[2]){m.a="";m.b="";m.n=""}(P.pair&&P.pair.subs||[]).forEach(x=>{if(x.a===O.sub[0]&&x.b===O.sub[1]&&x.n===O.sub[2]){x.a="";x.b="";x.n=""}})}
 const TW_DEF=["RT","마음","탐라대화","멘션","인용","일상트","썰","앓이","사담","욕트","우울트","스포"];
 const def=()=>({
   o:"v",skin:"paper",ratio:"auto",fs:1,fh:"",fb:"Pretendard",tasteMode:"tag",clearBg:false,pal:"base",acc:"",ink:"",serif:true,sharp:false,credit:true,
   hd:"",hdX:50,hdY:50,hdZ:100,av:"",avX:50,avY:50,avZ:100,cap:"",
-  name:"모모",handle:"momo_archive",age:"성인",mood:"ʚ♡ɞ",bdg:[{t:"오픈",on:true},{t:"반이입",on:false},{t:"FUB FREE",on:false}],bio:"좋아하는 이야기를 모으는 중.\n캐릭터와 오래도록 다정하게 놀아요.",
+  name:"",handle:"",age:"성인",mood:"ʚ♡ɞ",bdg:[{t:"오픈",on:true},{t:"반이입",on:false},{t:"FUB FREE",on:false}],bio:"",
   show:{hd:true,av:true,acct:true,tw:true,taste:true,ok:true,ng:true,pair:true,cards:true,music:false,notice:true,free:false},
-  acct:[{k:"접속률",v:"낮음 · 주로 밤"},{k:"계정 성향",v:"과몰입 · 진한 드림러"},{k:"전공 분야",v:"글 · 그림"},{k:"맞팔",v:"멘션 주시면 확인해요"},{k:"블언블",v:"자유"}],
+  acct:[{k:"접속률",v:""},{k:"계정 성향",v:""},{k:"전공 분야",v:""},{k:"맞팔",v:""},{k:"블언블",v:""}],
   tw:TW_DEF.map((t,i)=>({t,on:[0,1,6,7,8].includes(i)})),
   taste:[{id:uid(),t:"성향",tags:["All","BL","GL","HL","드림","기타"].map(t=>({t,l:2}))},
          {id:uid(),t:"활동",tags:["글","그림","소비","썰","사담","코스","RT","기타"].map(t=>({t,l:2}))},
          {id:uid(),t:"좋아하는 소재",sec:"ok",tags:["일상","달달","AU","현대"].map((t,i)=>({t,l:i<2?1:2}))}],
-  cards:[{id:uid(),k:"img",t:"리안",s:"작품명 · @출처",img:"",x:50,y:50},{id:uid(),k:"img",t:"카일",s:"작품명 · @출처",img:"",x:50,y:50}],
-  nt:{t:"",tm:"고정",b:"맞팔은 멘션 주시면 확인해요.\n스포 있는 트윗은 미리 말머리를 달아요."},
+  cards:[{id:uid(),k:"img",t:"",s:"",img:"",x:50,y:50},{id:uid(),k:"img",t:"",s:"",img:"",x:50,y:50}],
+  nt:{t:"",tm:"고정",b:""},
   free:"",
   ng:{t:"",tags:["리버스","겹드림","타커플","기타","지뢰유무","상관없음"],act:["뮤트","언팔","블락","블언블","기타"].map(t=>({t,on:false})),sel:[],b:""},
-  pair:{main:{img:"",x:50,y:50,z:100,a:"리안",b:"나",n:"메인 페어 · 드림"},subs:[{a:"카일",b:"나",n:"서브"}]},
+  pair:{main:{img:"",x:50,y:50,z:100,a:"",b:"",n:""},subs:[{a:"",b:"",n:""}]},
   music:{t:"노래 제목",a:"가수",cur:"01:24",len:"03:47",img:"",x:50,y:50,z:100},
   stk:[]
 });
@@ -942,7 +953,7 @@ const ngL=t=>P.ng.sel.includes(t)?1:(P.ng.lv[t]!=null?P.ng.lv[t]:2);
 function ngSetL(t,l){P.ng.sel=P.ng.sel.filter(x=>x!==t);if(l===1)P.ng.sel.push(t);else P.ng.lv[t]=l}
 const GSTY=k=>P.sty&&P.sty[k]?" gs-"+P.sty[k]:"";
 function fixP(){const d=def();P.show=Object.assign(d.show,P.show||{});P.ng=Object.assign(d.ng,P.ng||{});if(!Array.isArray(P.ng.act))P.ng.act=[];if(!Array.isArray(P.ng.sel))P.ng.sel=P.ng.tags.slice();P.pair=Object.assign(d.pair,P.pair||{});P.pair.main=Object.assign(d.pair.main,P.pair.main||{});P.pair.subs=P.pair.subs||[];P.music=Object.assign(d.music,P.music||{});P.stk=P.stk||[];if(!Array.isArray(P.bdg))P.bdg=[];if(P.mood==null)P.mood="";P.fb=P.fb||"Pretendard";P.sty=Object.assign({tw:"",ng:"",na:"",bdg:""},P.sty||{});P.ng.lv=P.ng.lv||{};(P.tw||[]).forEach(x=>{if(x.l==null)setL(x,x.on?1:P.twHideOff?0:2)});P.twHideOff=false}
-let P;try{P=Object.assign(def(),JSON.parse(localStorage.getItem(KEY)||"null")||{})}catch(e){P=def()}
+let P;try{P=Object.assign(def(),JSON.parse(localStorage.getItem(KEY)||"null")||{})}catch(e){P=def()}try{clearOldEx()}catch(e){}
 fixP();fixLay();
 let saveT=0;const save=()=>{clearTimeout(saveT);saveT=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){toast("저장 공간이 부족해요 · 이미지를 줄이거나 지워 주세요")}},250)};
 
@@ -1107,7 +1118,7 @@ function rzMount(){if(P.lay.auto||P.skin==="panel"||!P.lay.drag)return;
   const bd=$("#sheet .bd.lay-h");if(bd){const c=bd.children;if(c.length>=2){bd.style.position="relative";const a=c[0].getBoundingClientRect(),b=c[1].getBoundingClientRect(),o=bd.getBoundingClientRect(),z=o.width/bd.offsetWidth||1;const g=document.createElement("i");g.className="rzc";g.setAttribute("data-html2canvas-ignore","");g.title="끌어서 왼쪽 : 오른쪽 너비";g.style.left=((a.right+b.left)/2-o.left)/z+"px";bd.appendChild(g)}}}
 function rzColKeys(k){const c=P.o==="h"?(P.lay.col[k]||"R"):null;const sh=k2=>{const el=$(`#sheet .sc-${k2}`);return!!el};return P.lay.order.filter(x=>(c?(P.lay.col[x]||"R")===c:true)&&sh(x))}
 function draw(){
-  const s=$("#sheet"),r=sheetHTML();
+  const s=$("#sheet"),r=(()=>{const real=P;P=withEx(real);try{return sheetHTML()}finally{P=real}})();
   const W=Math.round((P.o==="h"?1000:600)/(+P.fs||1));
   s.setAttribute("style",r.sty+`;width:${W}px`);s.dataset.o=P.o;s.className="sheet sk-"+(P.skin||"paper")+(P.skin==="panel"?" pp-"+(P.pnPos||(P.o==="h"?"l":"t")):"")+(P.serif?" serif":"")+(P.sharp?" sharp":"")+(P.fh?" fh":"")+(P.show.hd?"":" nohd")+(P.show.av?"":" noav");s.innerHTML=r.html;
   balance();rzMount();txApply();
@@ -1203,18 +1214,18 @@ function pane(){
     <p class="hint">끄면 그 칸이 빠지고 나머지가 알아서 붙어요. 헤더는 가로형, 프로필 사진은 정사각형이 좋아요. 미리보기 위 <b>사진 위치 옮기기</b>를 켜고 사진을 끌면 보이는 부분을 바꿀 수 있어요.</p>
     <label class="tog"><input type="checkbox" id="dragTog" ${document.getElementById("pv").classList.contains("drag")?"checked":""}> 사진 위치 옮기기</label>
     <h3>기본 정보</h3>
-    <label class="f">닉네임</label><input type="text" data-k="name" value="${esc(P.name)}">
-    <label class="f">트위터 아이디</label><input type="text" data-k="handle" value="${esc(P.handle)}" placeholder="momo_archive">
+    <label class="f">닉네임</label><input type="text" data-k="name" value="${esc(P.name)}" placeholder="${EXP.name}">
+    <label class="f">트위터 아이디</label><input type="text" data-k="handle" value="${esc(P.handle)}" placeholder="${EXP.handle}">
     <label class="f">연령대</label><div class="pre">${["성인","미성년자","비공개"].map(a=>`<button type="button" data-age="${a}" class="${P.age===a?"have":""}">${a}</button>`).join("")}</div><input type="text" data-k="age" value="${esc(P.age)}" placeholder="직접 쓰기 · 20↑ · 비워 두면 안 보여요">
     <label class="f">상태 한 줄 <span style="color:var(--faint)">· 이름 옆 작은 말풍선 (카오모지 등)</span></label><input type="text" data-k="mood" value="${esc(P.mood||"")}" placeholder="예: ʚ♡ɞ · (｡•̀ᴗ-)✧ · 비워 두면 안 보여요">
-    <label class="f">자기소개</label><textarea data-k="bio">${esc(P.bio)}</textarea>
+    <label class="f">자기소개</label><textarea data-k="bio" placeholder="${EXP.bio}">${esc(P.bio)}</textarea>
     <label class="f">배지 · 드림 성향 <span style="color:var(--faint)">· 자기소개 아래 동그란 칸. 누를 때마다 바뀌어요, ×로 지우기</span></label>
     ${lvLgd("bdg")}<div class="chips">${P.bdg.map((x,i)=>`<button class="chip l${LV(x)}" data-so="bdg:${i}" data-bdg="${i}">${esc(x.t)}<span data-bdgdel="${i}" aria-label="지우기" style="opacity:.6;margin-left:2px">×</span></button>`).join("")}</div>
     <div class="addrow"><input type="text" id="bdgNew" placeholder="쉼표로 여러 개 (예: 소비 85 / 제작 15)"><button class="btn sm" id="bdgAdd">＋</button></div>
     <div class="pre">${BDG_PRE.map(t=>`<button type="button" data-bdgp="${esc(t)}" class="${P.bdg.some(x=>x.t===t)?"have":""}">${esc(t)}</button>`).join("")}</div>
     <label class="f">헤더 캡션 <span style="color:var(--faint)">· 헤더 위 작은 글</span></label><input type="text" data-k="cap" value="${esc(P.cap)}" placeholder="비워 두면 안 보여요">`;
   if(tab==="acct")h=`<h3>계정에 대하여<span class="sp"></span>${showTog("acct","시트에 보이기")}</h3>
-    ${P.acct.map((r,i)=>`<div class="kv"><input type="text" data-acct="${i}" data-f="k" value="${esc(r.k)}" placeholder="항목"><textarea data-acct="${i}" data-f="v" rows="1" placeholder="내용 · 줄바꿈 가능" style="min-height:38px;resize:vertical">${esc(r.v)}</textarea><button class="x" data-acctdel="${i}" aria-label="항목 지우기">×</button></div>`).join("")}
+    ${P.acct.map((r,i)=>`<div class="kv"><input type="text" data-acct="${i}" data-f="k" value="${esc(r.k)}" placeholder="항목"><textarea data-acct="${i}" data-f="v" rows="1" placeholder="${esc(EXA[String(r.k||"").trim()]||"내용 · 줄바꿈 가능")}" style="min-height:38px;resize:vertical">${esc(r.v)}</textarea><button class="x" data-acctdel="${i}" aria-label="항목 지우기">×</button></div>`).join("")}
     <button class="btn sm" id="acctAdd">＋ 항목 추가</button>
     <p class="hint">예: 접속률, 활동 시간, 맞팔, 블언블, 지뢰, 하고 싶은 말 · 내용 칸은 줄바꿈해서 길게 써도 돼요.</p>`;
   if(tab==="tw")h=`<h3>트윗 성향<span class="sp"></span>${showTog("tw","시트에 보이기")}</h3>
@@ -1247,12 +1258,12 @@ function pane(){
     <label class="f">한마디</label><textarea data-ng="b" placeholder="예: 블언블 해 주셔도 괜찮아요" style="min-height:52px">${esc(P.ng.b)}</textarea>`;
   if(tab==="pair"){const m=P.pair.main;h=`<h3>메인 페어<span class="sp"></span>${showTog("pair","시트에 보이기")}</h3>
     <div class="imgrow"><div class="thumb" style="${m.img?`background-image:url(${m.img})`:""}"></div><button class="btn sm" data-pick="pair">페어 이미지</button>${m.img?'<button class="btn sm dan" data-clr="pair">지우기</button>':""}</div>${m.img?zoomEd("pair",m.z):""}
-    <div class="ps-row" style="grid-template-columns:minmax(0,1fr) 18px minmax(0,1fr)"><input type="text" data-pm="a" value="${esc(m.a)}" placeholder="캐릭터"><span>×</span><input type="text" data-pm="b" value="${esc(m.b)}" placeholder="나 · 상대"></div>
-    <input type="text" data-pm="n" value="${esc(m.n)}" placeholder="한 줄 설명 (예: 메인 페어 · 드림)">
+    <div class="ps-row" style="grid-template-columns:minmax(0,1fr) 18px minmax(0,1fr)"><input type="text" data-pm="a" value="${esc(m.a)}" placeholder="캐릭터"><span>×</span><input type="text" data-pm="b" value="${esc(m.b)}" placeholder="${EXP.pb}"></div>
+    <input type="text" data-pm="n" value="${esc(m.n)}" placeholder="${EXP.pn}">
     <input type="text" data-pm="c" value="${esc(m.c||"")}" placeholder="출처 · 태그 (예: #ILWON @ROMEC) · 비워 두면 안 보여요" style="margin-top:6px">
     <label class="tog"><input type="checkbox" id="pairNoImg" ${P.pair.noImg?"checked":""}> 페어 이미지 빼고 이름만</label>
     <h3>서브 페어</h3>
-    ${P.pair.subs.map((x,i)=>`<div class="ps-row"><input type="text" data-ps="${i}:a" value="${esc(x.a)}" placeholder="캐릭터"><span>×</span><input type="text" data-ps="${i}:b" value="${esc(x.b)}" placeholder="상대"><input type="text" data-ps="${i}:n" value="${esc(x.n)}" placeholder="메모 · 출처"><button class="x" data-psdel="${i}" aria-label="서브 페어 지우기">×</button></div>`).join("")}
+    ${P.pair.subs.map((x,i)=>`<div class="ps-row"><input type="text" data-ps="${i}:a" value="${esc(x.a)}" placeholder="캐릭터"><span>×</span><input type="text" data-ps="${i}:b" value="${esc(x.b)}" placeholder="상대"><input type="text" data-ps="${i}:n" value="${esc(x.n)}" placeholder="${EXP.sn}"><button class="x" data-psdel="${i}" aria-label="서브 페어 지우기">×</button></div>`).join("")}
     <button class="btn sm" id="psAdd">＋ 서브 페어 추가</button>
     <p class="hint">미리보기 위 ‘사진 위치 옮기기’(기본 정보 탭)를 켜면 페어 이미지도 끌어서 옮길 수 있어요.</p>`}
   if(tab==="cards")h=`<h3>좋아하는 캐릭터 앨범<span class="sp"></span>${showTog("cards","시트에 보이기")}</h3>
@@ -1265,7 +1276,7 @@ function pane(){
   if(tab==="nt")h=`<h3>고정 공지<span class="sp"></span>${showTog("notice","시트에 보이기")}</h3>
     <label class="f">제목 <span style="color:var(--faint)">· 비워 두면 NOTICE / 팔로 전에 읽어 주세요</span></label><input type="text" data-nt="t" value="${esc(P.nt.t)}" placeholder="비워 두면 자동">
     <label class="f">옆 작은 글</label><input type="text" data-nt="tm" value="${esc(P.nt.tm)}" placeholder="고정 · 25분 전">
-    <label class="f">내용</label><textarea data-nt="b">${esc(P.nt.b)}</textarea>
+    <label class="f">내용</label><textarea data-nt="b" placeholder="${EXP.nt}">${esc(P.nt.b)}</textarea>
     <h3>자유 기입란<span class="sp"></span>${showTog("free","시트에 보이기")}</h3>
     <textarea data-k="free" placeholder="장르명, 자캐, 드림 커플 소개, 하고 싶은 말">${esc(P.free)}</textarea>`;
   if(tab==="deco")h=`<details class="fold" data-fold="skin"${FOLD.skin?" open":""}><summary>디자인<span class="fv"><i class="skp skp-${P.skin||"paper"}" style="${skpVars()}"></i>${esc((SKINS.find(x=>x[0]===(P.skin||"paper"))||SKINS[0])[1])}</span><i class="chev"></i></summary><div class="sw" id="skinSw">${SKINS.map(([k,n,d])=>`<button data-skin="${k}" aria-pressed="${(P.skin||"paper")===k}" title="${d}"><i class="skp skp-${k}" style="${skpVars()}"></i>${n}</button>`).join("")}</div>

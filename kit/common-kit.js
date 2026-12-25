@@ -145,6 +145,8 @@ html.sc-saas.ui-dark .appbar{background:rgba(22,31,51,.82);box-shadow:none}
 html.sc-saas .logo i{border-radius:8px!important;background:var(--acc)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 2px 6px rgba(var(--acc-rgb),.4)}
 html.sc-saas.ui-dark .logo i::before{background:var(--on-accent)}html.sc-saas.ui-dark .logo i::after{background:var(--on-accent)}
 html.sc-saas .svc{background:transparent;border:0;padding:0;gap:2px}
+/* 상단 메뉴는 모든 페이지에서 로고 바로 옆(왼쪽)에 붙어요 */
+.top-in>.logo{margin-right:0!important}.top-in>.svc{margin-right:auto!important}.top-in>.logo .logo-sub{display:none!important}
 html.sc-saas .svc a{border-radius:8px;font-size:13.5px;color:var(--sub);padding:7px 11px}
 html.sc-saas .svc a:hover{color:var(--ink);background:rgba(16,24,40,.04)}
 html.sc-saas .svc a.on,html.sc-saas .svc a[aria-current="page"],html.sc-saas.ui-dark .svc a.on,html.sc-saas.ui-dark .svc a[aria-current="page"]{background:var(--accs);color:var(--acc);box-shadow:none}

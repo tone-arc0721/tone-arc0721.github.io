@@ -235,7 +235,7 @@ html.L-mo #code{height:52vh}
       <div class="sw" id="sw" style="margin-top:8px"></div>
     </details>
     <label class="flab" for="memoIn">캐릭터·세계관 메모 <small>· 선택</small></label>
-    <input class="in" id="memoIn" placeholder="예: 현대 오피스물, 무뚝뚝한 상사 캐릭터">
+    <input class="in" id="memoIn" placeholder="예: 작품 분위기, 캐릭터 특징">
     <label class="flab" for="wishIn">더 바라는 점 <small>· 선택</small></label>
     <input class="in" id="wishIn" placeholder="예: 호감도는 하트 게이지로, 손글씨 느낌">
     <button class="ib dk go" id="aiGo" type="button">AI로 만들기</button>
@@ -253,7 +253,7 @@ html.L-mo #code{height:52vh}
         <div class="seg" id="bgSeg" role="group" aria-label="채팅 배경"><button type="button" data-v="light" aria-label="밝은 채팅창"><svg class="sic" viewBox="0 0 24 24" width="1.15em" height="1.15em" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button><button type="button" data-v="dark" aria-label="어두운 채팅창">☾</button></div>
         <button class="ib" id="reBtn" type="button" title="다시 그리기" aria-label="다시 그리기" style="height:32px">↻</button>
       </div>
-      <div class="stage"><div class="chat" id="chat"><div class="bub">*그가 서류에서 눈을 떼지 않은 채 말했다.* <b>"아직 안 갔어?"</b></div><iframe id="pv" title="위젯 미리보기" sandbox="allow-scripts"></iframe><div class="empty" id="empty">아직 위젯이 없어요.<br>‘AI로 만들기’를 누르거나 ‘예시로 시작’에서 골라 보세요.</div></div></div>
+      <div class="stage"><div class="chat" id="chat"><div class="bub">*지문은 이렇게 보여요.* <b>"대사는 이렇게 보여요."</b></div><iframe id="pv" title="위젯 미리보기" sandbox="allow-scripts"></iframe><div class="empty" id="empty">아직 위젯이 없어요.<br>‘AI로 만들기’를 누르거나 ‘예시로 시작’에서 골라 보세요.</div></div></div>
       <div class="sent" id="sent" hidden></div>
       <div class="card" id="propsCard" hidden>
         <div class="h"><b>값 바꿔 보기</b><small id="propsHint">AI가 채팅에서 채울 값</small></div>
@@ -371,7 +371,7 @@ function bindColor(){$("#sw").onclick=e=>{const d=e.target.closest(".dot");if(d)
 /* ---------- 예시 ---------- */
 const TPL={
 jsx:{
-status:`function StatusBoard({ place = "사무실", time = "밤 11:20", outfit = "검은 셔츠, 풀어 헤친 넥타이", love = "72", thought = "…왜 자꾸 신경 쓰이지" }) {
+status:`function StatusBoard({ place = "지금 있는 장소", time = "시간", outfit = "입고 있는 옷", love = "72", thought = "속으로 하는 생각" }) {
   const [open, setOpen] = useState(true);
   const color = "#f472b6";
   const v = Math.max(0, Math.min(100, Number(love) || 0));
@@ -398,7 +398,7 @@ status:`function StatusBoard({ place = "사무실", time = "밤 11:20", outfit =
     </div>
   );
 }`,
-choice:`function ChoiceBox({ title = "어떻게 할까?", a = "커피를 건넨다", b = "먼저 퇴근한다", c = "옆자리에 앉는다" }) {
+choice:`function ChoiceBox({ title = "선택지 위 질문", a = "첫 번째 행동", b = "두 번째 행동", c = "세 번째 행동" }) {
   const [pick, setPick] = useState(null);
   const color = "#f472b6";
   const items = [a, b, c].filter(Boolean);
@@ -419,7 +419,7 @@ choice:`function ChoiceBox({ title = "어떻게 할까?", a = "커피를 건넨�
     </div>
   );
 }`,
-msg:`function Messenger({ name = "팀장님", time = "오후 11:42", msg1 = "아직 안 자?", msg2 = "내일 회의 자료 봤어" }) {
+msg:`function Messenger({ name = "보낸 사람", time = "보낸 시각", msg1 = "첫 번째 메시지", msg2 = "두 번째 메시지" }) {
   const color = "#f472b6";
   const bubble = { background: "#fff", borderRadius: "4px 14px 14px 14px", padding: "8px 11px", display: "inline-block", maxWidth: "80%", boxShadow: "0 1px 2px rgba(0,0,0,.05)" };
   return (
@@ -436,28 +436,28 @@ msg:`function Messenger({ name = "팀장님", time = "오후 11:42", msg1 = "아
 html:{
 status:`<details open style="border-radius:16px;background:#fff;border:1px solid #eee;box-shadow:0 6px 20px rgba(0,0,0,.06);overflow:hidden;font-size:13px;line-height:1.6;color:#222">
   <summary style="list-style:none;background:#f472b6;color:#fff;padding:10px 14px;font-weight:700;display:flex;justify-content:space-between;cursor:pointer">
-    <span>[장소: 사무실]</span><span>[시간: 밤 11:20] ▾</span>
+    <span>[장소: 지금 있는 장소]</span><span>[시간: 시간] ▾</span>
   </summary>
   <div style="padding:12px 14px;display:grid;gap:10px">
-    <div>의상 · [의상: 검은 셔츠, 풀어 헤친 넥타이]</div>
+    <div>의상 · [의상: 입고 있는 옷]</div>
     <div>호감도 <b style="color:#f472b6">[호감도: 72]</b> / 100</div>
-    <div style="background:#fafafa;border-radius:10px;padding:8px 10px;color:#555">속마음 · [속마음: …왜 자꾸 신경 쓰이지]</div>
+    <div style="background:#fafafa;border-radius:10px;padding:8px 10px;color:#555">속마음 · [속마음: 속으로 하는 생각]</div>
   </div>
 </details>`,
 choice:`<div style="font-size:13px;line-height:1.5">
-  <div style="font-weight:700;margin-bottom:8px;color:#333">[질문: 어떻게 할까?]</div>
+  <div style="font-weight:700;margin-bottom:8px;color:#333">[질문: 선택지 위 질문]</div>
   <div style="display:grid;gap:6px">
-    <div style="padding:10px 12px;border-radius:12px;border:1.5px solid #f472b6;color:#333">1. [선택지1: 커피를 건넨다]</div>
-    <div style="padding:10px 12px;border-radius:12px;border:1.5px solid #e5e5e5;color:#333">2. [선택지2: 먼저 퇴근한다]</div>
-    <div style="padding:10px 12px;border-radius:12px;border:1.5px solid #e5e5e5;color:#333">3. [선택지3: 옆자리에 앉는다]</div>
+    <div style="padding:10px 12px;border-radius:12px;border:1.5px solid #f472b6;color:#333">1. [선택지1: 첫 번째 행동]</div>
+    <div style="padding:10px 12px;border-radius:12px;border:1.5px solid #e5e5e5;color:#333">2. [선택지2: 두 번째 행동]</div>
+    <div style="padding:10px 12px;border-radius:12px;border:1.5px solid #e5e5e5;color:#333">3. [선택지3: 세 번째 행동]</div>
   </div>
 </div>`,
 msg:`<div style="border-radius:18px;overflow:hidden;background:#eef2f7;font-size:13px;line-height:1.5">
-  <div style="background:#f472b6;color:#fff;padding:10px 14px;font-weight:700">[보낸 사람: 팀장님]</div>
+  <div style="background:#f472b6;color:#fff;padding:10px 14px;font-weight:700">[보낸 사람: 보낸 사람]</div>
   <div style="padding:12px;display:grid;gap:6px">
-    <div><span style="background:#fff;border-radius:4px 14px 14px 14px;padding:8px 11px;display:inline-block">[메시지1: 아직 안 자?]</span></div>
-    <div><span style="background:#fff;border-radius:4px 14px 14px 14px;padding:8px 11px;display:inline-block">[메시지2: 내일 회의 자료 봤어]</span></div>
-    <div style="font-size:11px;color:#888">[시각: 오후 11:42]</div>
+    <div><span style="background:#fff;border-radius:4px 14px 14px 14px;padding:8px 11px;display:inline-block">[메시지1: 첫 번째 메시지]</span></div>
+    <div><span style="background:#fff;border-radius:4px 14px 14px 14px;padding:8px 11px;display:inline-block">[메시지2: 두 번째 메시지]</span></div>
+    <div style="font-size:11px;color:#888">[시각: 보낸 시각]</div>
   </div>
 </div>`}};
 const TPL_INFO={status:["캐릭터 상태창","매 답변 맨 끝에 지금 장소·시간·의상·호감도·속마음을 보여 줄 때 호출",{place:"현재 장소",time:"현재 시각",outfit:"캐릭터의 지금 옷차림",love:"호감도 0~100 숫자",thought:"캐릭터의 속마음 한 줄"}],
@@ -518,8 +518,8 @@ function drawProps(){const box=$("#props");box.innerHTML="";$("#propsCard").hidd
   cur.props.forEach(p=>{const v=String(w.vals[p.name]??"");const isCol=/^#[0-9a-f]{6}$/i.test(v);const isNum=/^\d{1,3}$/.test(v)&&+v<=100&&/love|hp|mp|호감|체력|점수|level|exp|percent|score|affinity|trust/i.test(p.name+" "+(w.pdesc[p.name]||""));
     const row=document.createElement("div");row.className="prow";
     row.innerHTML=`<label title="${esc(p.name)}">${esc(p.name)}</label><div class="pin">${isCol?`<input type="color"><input type="text" class="hexin">`:isNum?`<input type="range" min="0" max="100"><input type="text" class="num" inputmode="numeric">`:`<input type="text">`}</div>`;
-    const ins=[...row.querySelectorAll("input")];ins.forEach(i=>i.value=v);
-    ins.forEach(inp=>inp.oninput=()=>{let nv=inp.value;if(inp.classList.contains("hexin")){nv=hexNorm(nv);if(!nv)return}w.vals[p.name]=nv;ins.forEach(o=>{if(o!==inp)o.value=nv});save();sendRender();drawInfo(true)});
+    const ins=[...row.querySelectorAll("input")];const plain=!isCol&&!isNum;const def=String(p.def??"");ins.forEach(i=>{i.value=plain&&v===def?"":v;if(plain)i.placeholder=def});/* 예시 값은 흐리게 보이고, 입력하면 바로 바뀌어요 (비우면 다시 예시) */
+    ins.forEach(inp=>inp.oninput=()=>{let nv=inp.value;if(plain&&!nv.trim())nv=def;if(inp.classList.contains("hexin")){nv=hexNorm(nv);if(!nv)return}w.vals[p.name]=nv;ins.forEach(o=>{if(o!==inp)o.value=plain&&nv===def?"":nv});save();sendRender();drawInfo(true)});
     box.appendChild(row)})}
 
 /* ---------- 미리보기 (격리된 iframe: 이 페이지의 저장소·AI 키에 접근 못 해요) ---------- */
@@ -588,7 +588,7 @@ function drawInfo(onlyVals){const box=$("#info");if(!w.code.trim()){box.innerHTM
   const P=PLAT[w.plat];infoVals={};
   if(onlyVals&&w.otab!=="info")return;
   let h=`<p class="tip"><b>${esc(P.n)}</b> 기준이에요. 칸마다 복사해서 플랫폼 제작창에 붙여넣으세요.</p>`;
-  h+=F("캐릭터","",{nocopy:1,sub:"보관함 정리용",input:`<input class="in" id="fChar" value="${esc(w.char)}" placeholder="예: 윤서준">`});
+  h+=F("캐릭터","",{nocopy:1,sub:"보관함 정리용",input:`<input class="in" id="fChar" value="${esc(w.char)}" placeholder="예: 캐릭터 이름">`});
   if(w.mode==="jsx"){
     infoVals.name=cur.name||"";infoVals.call=cur.name?callExample():"";infoVals.rule=ruleLine();
     infoVals.props=cur.props.map(p=>`${p.name}: ${w.pdesc[p.name]||""} (예: ${w.vals[p.name]??p.def})`).join("\n");
