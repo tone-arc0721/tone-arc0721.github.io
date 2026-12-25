@@ -1422,7 +1422,7 @@ function parse(quiet){
   const raw=rawText().replace(/\r/g,'').trim();if(!raw){toast('로그를 먼저 붙여넣어 주세요');return}
   let parts;
   if(S.split==='line')parts=raw.split('\n');
-  else if(S.split==='name'){parts=[];raw.split('\n').forEach(l=>{if(NAME_RE.test(l)||!parts.length)parts.push(l);else parts[parts.length-1]+='\n'+l})}
+  else if(S.split==='name'){parts=[];let afterDv=false;raw.split('\n').forEach(l=>{const dv=l.trim().length<=40&&typeof DV_RE!=='undefined'&&DV_RE.test(l);if(NAME_RE.test(l)||dv||afterDv||!parts.length){if(afterDv&&!l.trim())return;parts.push(l);afterDv=dv}else parts[parts.length-1]+='\n'+l})}/* 장면 전환 줄은 따로 한 칸 */
   else parts=raw.split(/\n\s*\n/);
   let lastSp=S.noname==='alt'?'me':'';
   let lastName='';
@@ -2091,7 +2091,8 @@ function buildBody(keep){
     return;
   }
   if(!bl.length){body.innerHTML=`<div class="empty-sheet">${S.blocks.length?'2번에서 발췌할 메시지를 골라주세요.':'1번에 로그를 붙여넣고 불러오세요.'}</div>`;return}
-  const paras=keep||bl.map(b=>`<p class="tb ${b.sp}${b.quote?' q':''}${b.sys?' sysp':''}"${b.sp!=='narr'?` data-k="${esc(nameOf(b))}"`:''}>${b.sp!=='narr'?`<span class="who">${esc(nameOf(b))}</span>`:''}${emph(fmt(b.text))}${trHTML(b.tr)}</p>`).join('');
+  const dvSeg=t=>{const L=String(t||'').split('\n');if(L.length<2||!L.some(l=>l.trim().length<=40&&DV_RE.test(l)))return null;const o=[];let cur=[];L.forEach(l=>{if(l.trim().length<=40&&DV_RE.test(l)){if(cur.join('').trim())o.push({t:cur.join('\n')});cur=[];o.push({dv:l.trim()})}else cur.push(l)});if(cur.join('').trim())o.push({t:cur.join('\n')});return o};/* 메시지 안에 붙어 있는 장면 전환 줄도 따로 선으로 */
+  const paras=keep||bl.map(b=>{const one=(t,first)=>`<p class="tb ${b.sp}${b.quote?' q':''}${b.sys?' sysp':''}"${b.sp!=='narr'?` data-k="${esc(nameOf(b))}"`:''}>${b.sp!=='narr'&&first?`<span class="who">${esc(nameOf(b))}</span>`:''}${emph(fmt(t))}${first?trHTML(b.tr):''}</p>`;const sg=S.dvOn?dvSeg(b.text):null;if(!sg)return one(b.text,true);let first=true;return sg.map(x=>{if(x.dv)return`<p class="tb narr">${esc(x.dv)}</p>`;const h=one(x.t,first);first=false;return h}).join('')}).join('');
   if(S.mode==='text'){body.contentEditable='true';body.innerHTML=paras}
   else if(S.mode==='photo'){body.innerHTML=`<div class="pw ${S.phPos}"><div class="pic">${phHTML()}</div><div class="ptext" contenteditable="true">${paras}</div></div>`}
   else{
