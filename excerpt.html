@@ -1390,7 +1390,7 @@ function pickSquare(cb){pickCb=f=>{const r=new FileReader();r.onload=()=>cropAva
 
 /* ---------- 1. log ---------- */
 $('#raw').value=S.raw;$('#meName').value=S.me==='나'?'':S.me;$('#aiName').value=S.ai==='캐릭터'?'':S.ai;
-seg('#splitSeg','split');
+seg('#splitSeg','split',()=>{/* 나누는 방식을 바꾸면 바로 다시 나눠서 미리보기에 반영 */if(!S.whole&&($('#raw').value||'').trim()){parse(true);confirmRebuild()}});
 let rawT;$('#raw').oninput=()=>{if($('#lastBar'))$('#lastBar').style.display='none';S.raw=$('#raw').value;save();if(S.whole){clearTimeout(rawT);rawT=setTimeout(()=>selectionChanged(),300)}};
 const NAME_RE=/^\s*[\[【]?([^\n:：\]】]{1,20}?)[\]】]?\s*[:：]\s*/;
 function logState(){const done=!S.whole&&S.blocks.length>0;$('#secLog').classList.toggle('whole',!!S.whole);document.body.classList.toggle('whole',!!S.whole);$('#nFmt').textContent=S.whole?'2':'3';$('#nStyle').textContent=S.whole?'3':'4';$('#secLog').classList.toggle('done',done);
@@ -2548,7 +2548,12 @@ function applyStyle(skipProfiles){
   $('#ebWrap').style.display=S.frame==='emoji'?'':'none';
   sheet.querySelectorAll('.corner').forEach(c=>{c.textContent=S.frame==='corner'?S.cornerChar:'';c.style.color=S.frameColor;c.style.display=S.frame==='corner'?'':'none'});
   body.querySelectorAll('.who').forEach(n=>n.style.display=S.names?'':'none');
-  body.querySelectorAll('.tb[data-k]').forEach(p=>{const sc=(S.spk||{})[p.dataset.k];if(sc){p.style.setProperty('--dlgc',sc);return}if(S.dlgChar&&(S.dlg==='color'||S.dlg==='both')){let a=accentOf(prof(p.dataset.k));/* 캐릭터 색이 검정·회색뿐이면 테마에 맞춘 대사 강조 색으로 */const own=(S.prof[p.dataset.k]||{}).bub;if(csat(a)<.04&&!own)a=S.dlgColor||dlgAuto(thm(S.theme));else if(!own){const tb=thm(S.theme).bg;a=toneC(a,hx(tb).reduce((x,v)=>x+v,0)/765<.45,.5)}p.style.setProperty('--dlgc',a)}else p.style.removeProperty('--dlgc')});
+  /* 화자마다 자동으로 다른 색: 첫 화자는 테마 대사 색, 다음 화자부터는 같은 밝기·채도에서 색상만 돌려 테마와 어울리게 */
+  const spOrder=[];body.querySelectorAll('.tb[data-k]').forEach(p=>{if(!spOrder.includes(p.dataset.k))spOrder.push(p.dataset.k)});
+  const spAuto=k=>{const i=spOrder.indexOf(k);const cm=S.dlg==='color'||S.dlg==='both';const base=cm?S.dlgColor:(S.ink==='theme'?dlgAuto(t):null);if(!base||i<=0||spOrder.length<2)return null;
+    const dk=hx(t.bg).reduce((x,v)=>x+v,0)/765<.45;let[h,sa,l]=toHsl(base);const neutral=sa<.08;
+    const hh=neutral?[0,215,20,150,280,40,190,330][i%8]:h+[0,60,-60,120,-120,180,30,-30][i%8];const s2=Math.max(neutral?.38:sa,cm?.3:.42);const l2=dk?(cm?Math.min(.84,Math.max(l,.7)):.76):(cm?Math.min(.45,Math.max(l,.32)):Math.min(.34,Math.max(l,.28)));return fromHsl(hh,s2,l2)};
+  body.querySelectorAll('.tb[data-k]').forEach(p=>{const sc=(S.spk||{})[p.dataset.k];if(sc){p.style.setProperty('--dlgc',sc);return}{const au=!S.dlgChar||!(S.dlg==='color'||S.dlg==='both')?spAuto(p.dataset.k):null;if(au){p.style.setProperty('--dlgc',au);return}}if(S.dlgChar&&(S.dlg==='color'||S.dlg==='both')){let a=accentOf(prof(p.dataset.k));/* 캐릭터 색이 검정·회색뿐이면 테마에 맞춘 대사 강조 색으로 */const own=(S.prof[p.dataset.k]||{}).bub;if(csat(a)<.04&&!own)a=S.dlgColor||dlgAuto(thm(S.theme));else if(!own){const tb=thm(S.theme).bg;a=toneC(a,hx(tb).reduce((x,v)=>x+v,0)/765<.45,.5)}p.style.setProperty('--dlgc',a)}else p.style.removeProperty('--dlgc')});
   renderSpk();const pw=body.querySelector('.pw');if(pw)pw.className='pw '+S.phPos;
   layoutPhoto();
   body.querySelectorAll('.msgs').forEach(msgs=>{const isMix=msgs.classList.contains('mix');
@@ -2557,7 +2562,12 @@ function applyStyle(skipProfiles){
     const ibg=(()=>{const inr=sheet.querySelector('.inner');let c=inr?getComputedStyle(inr).backgroundColor:'';if(!c||/rgba\(0, 0, 0, 0\)|transparent/.test(c))c=getComputedStyle(sheet).backgroundColor;const m=(c||'').match(/[\d.]+/g);return m&&(m.length<4||+m[3]>.5)?'#'+m.slice(0,3).map(v=>(Math.round(+v)).toString(16).padStart(2,'0')).join(''):thm(S.theme).bg})();
     const lumC=c=>{const[r,g,b]=hx(c);return(.299*r+.587*g+.114*b)/255};
     /* 말풍선 색이 배경(꾸밈 템플릿 포함)과 너무 비슷하면 살짝 진하게(어두운 배경은 밝게), 글자는 검정 또는 흰색 */
-    const bubOf=(k,p)=>{const own=S.prof[k]||{};let bc=p.bub;if(!own.bub&&/^#[0-9a-f]{6}$/i.test(bc)){const dk=lumC(ibg)<.45;for(let i=0;i<10&&cdist(bc,ibg)<34;i++)bc=mixC(bc,dk?'#ffffff':'#000000',.05)}const ink=own.ink||(lumC(bc)>.56?'#1d1d1f':'#ffffff');return[bc,ink]};
+    const lOrder=[];msgs.querySelectorAll('.row[data-k]').forEach(r=>{const k=r.dataset.k;if(k&&k!==S.me&&prof(k).side!=='R'&&!lOrder.includes(k))lOrder.push(k)});
+    const tAcc=(()=>{try{return toHsl(themeAcc(S.theme))}catch(e){return[0,0,.5]}})();
+    /* 화자가 여럿이면 두 번째 상대부터 테마 색을 살짝 돌린 말풍선 색 */
+    const bubOf=(k,p)=>{const own=S.prof[k]||{};let bc=p.bub;const dk=lumC(ibg)<.45;const li=lOrder.indexOf(k);
+      if(!own.bub&&li>0){const hh=(tAcc[1]<.08?[0,215,20,150,280,40][li%6]:tAcc[0]+[0,60,-60,120,-120,180][li%6]);bc=dk?fromHsl(hh,.32,.27):fromHsl(hh,.42,.9)}
+      if(!own.bub&&/^#[0-9a-f]{6}$/i.test(bc)){for(let i=0;i<14&&(cdist(bc,ibg)<48||Math.abs(lumC(bc)-lumC(ibg))<(dk?.1:.14));i++)bc=mixC(bc,dk?'#ffffff':'#000000',.05)}const ink=own.ink||(lumC(bc)>.56?'#1d1d1f':'#ffffff');return[bc,ink]};
     msgs.querySelectorAll('.row').forEach(r=>{
       if(r.classList.contains('C')||r.classList.contains('D')||r.classList.contains('T')){prev=null;return}
       const k=r.dataset.k,p=prof(k);r.classList.toggle('R',p.side==='R');r.classList.toggle('L',p.side!=='R');
@@ -3397,7 +3407,7 @@ $('#shA').oninput=e=>{S.shA=(+e.target.value)/100;$('#shAV').textContent=e.targe
 const dvSet=seg('#dvSeg','dvStyle',()=>{body.querySelectorAll('.dvrow').forEach(el=>{const m=DV_RE.exec(el.dataset.dvtxt||'');if(m)el.innerHTML=dividerHTML(m[1]||'',m[2]||'')});fitSoon()});
 $('#dvColor').value=S.dvColor||'#a1a1aa';$('#dvColor').oninput=e=>{S.dvColor=e.target.value;save();decoExtra()};
 $('#dvColorClr').onclick=()=>{S.dvColor='';save();decoExtra();toast('선 색을 테마 색으로 되돌렸어요')};
-$('#tDv').classList.toggle('on',S.dvOn);$('#tDv').onclick=()=>{S.dvOn=!S.dvOn;$('#tDv').classList.toggle('on',S.dvOn);save();decoExtra();fitSoon()};
+$('#tDv').classList.toggle('on',S.dvOn);$('#tDv').onclick=()=>{S.dvOn=!S.dvOn;$('#tDv').classList.toggle('on',S.dvOn);save();if(S.whole)confirmRebuild();decoExtra();fitSoon()};
 setTimeout(()=>{try{decoExtra();fitSoon()}catch(e){}},0);
 
 /* ---------- 비율보다 길면 여러 장으로 · 장마다 비슷한 양으로 ---------- */
