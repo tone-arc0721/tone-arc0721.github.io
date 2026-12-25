@@ -211,7 +211,7 @@ details.acc .acc-b>label.f:first-child{margin-top:0}
 
 
 .presets{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-.presets .spklist{display:flex;flex-direction:column;gap:6px}.spk{display:flex;align-items:center;gap:8px;font-size:13px}.spk>span:first-child{min-width:56px;max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}.spk button{border:0;background:none;color:var(--faint);cursor:pointer;font-size:12px;padding:4px 6px}
+.presets .spklist{display:flex;flex-direction:column;gap:6px}.spk{display:flex;align-items:center;gap:8px;font-size:13px}.spk .spkn{min-width:56px;max-width:140px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600;font-size:13px;color:var(--ink);text-align:left;padding:4px 0;border:0;background:none;cursor:pointer;font-family:inherit}.spk button{border:0;background:none;color:var(--faint);cursor:pointer;font-size:12px;padding:4px 6px}
 .pchip{display:flex;align-items:center;border:1px solid var(--line2);background:#fff;border-radius:999px;overflow:hidden}
 .presets .pchip button{border:0;background:none;font-size:12.5px;padding:6px 10px;cursor:pointer;color:var(--ink)}
 .presets .pchip button+button{padding-left:2px;color:var(--faint)}
@@ -957,7 +957,7 @@ html.dockb.L-pc .stkbar{bottom:12px!important}html.dockb.L-pc .hlpop{bottom:auto
         <div class="line"><div class="seg" id="dlgSeg" style="flex:1"><button data-v="none">없음</button><button data-v="bold">굵게</button><button data-v="color">색</button><button data-v="both">굵게+색</button></div><input type="color" id="dlgColor"></div>
         <div class="line" style="margin-top:8px;gap:6px"><span>대사로 볼 기호</span><button class="chip" data-dm="dq">“ ” " "</button><button class="chip" data-dm="sq">‘ ’ ' '</button><button class="chip" data-dm="cj">「 」 『 』</button><button class="chip" data-dm="ang">《 》 〈 〉 &lt; &gt;</button><button class="chip" data-dm="paren">( )</button></div>
         <div class="line" style="margin-top:8px"><button class="chip" id="tDlgChar">캐릭터마다 다른 색 (참여자 말풍선 색)</button></div>
-        <label class="f">화자별 색 <span style="font-weight:400;color:var(--faint)">· 대사와 화자 이름에 함께 들어가요</span></label>
+        <label class="f">화자 <span style="font-weight:400;color:var(--faint)">· 이름을 누르면 바꿀 수 있어요 · 색은 대사와 이름에 함께 들어가요</span></label>
         <div id="spkList" class="spklist"></div>
         <label class="f">괄호 · 외국어 글자 색</label>
         <div class="line"><button class="chip" id="tParC">(괄호 안) 글자</button><input type="color" id="parColor"><button class="chip" id="tFgnC">외국어 글자</button><input type="color" id="fgnColor"></div>
@@ -1834,9 +1834,18 @@ function renamePerson(k){
     $('#rnOk').onclick=()=>{const n=$('#rnName').value.trim();if(!n||n===k){closeModal();return}
       if(n===S.me||S.people.includes(n)){toast('이미 있는 이름이에요');return}
       if(S.prof[k]){S.prof[n]=S.prof[k];delete S.prof[k]}
+      if(S.spk&&S.spk[k]){S.spk=Object.assign({},S.spk);S.spk[n]=S.spk[k];delete S.spk[k]}
       if(isMe)S.me=n;else{S.people=S.people.map(x=>x===k?n:x);S.blocks.forEach(b=>{if(b.sp==='ai'&&(b.name||S.ai)===k)b.name=n});if(S.ai===k)S.ai=n}
-      save();closeModal();renderList();selectionChanged()}})
+      save();closeModal();if(isMe){const mi=$('#meName');if(mi)mi.value=n==='나'?'':n}renderList();selectionChanged()}})
 }
+/* 발췌(통째로 보기)에서 화자 이름 바꾸기: 로그 속 ‘이름:’을 한꺼번에 바꿔요 */
+function renameSpk(k){if(!(S.whole&&S.mode!=='chat')){renamePerson(k);return}
+  modal(`<b>이름 바꾸기</b><p class="hint" style="margin:4px 0 0">로그에서 ‘${esc(k)}:’로 시작하는 줄의 이름이 모두 바뀌어요.</p><input type="text" id="rnName" value="${esc(k)}" style="margin-top:12px"><div class="btns" style="margin-top:14px"><button class="btn ghost" data-close>취소</button><button class="btn" id="rnOk">적용</button></div>`,()=>{
+    $('#rnOk').onclick=()=>{const n=$('#rnName').value.trim().replace(/[:：]/g,'');if(!n||n===k){closeModal();return}
+      const re=new RegExp('^(\\s*)'+k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(\\s?[:：])','gm');S.raw=($('#raw').value||S.raw||'').replace(re,'$1'+n.replace(/\$/g,'$$$$')+'$2');$('#raw').value=S.raw;
+      if(S.spk&&S.spk[k]){S.spk=Object.assign({},S.spk);S.spk[n]=S.spk[k];delete S.spk[k]}if(S.prof[k]){S.prof[n]=S.prof[k];delete S.prof[k]}
+      if(S.me===k){S.me=n;const mi=$('#meName');if(mi)mi.value=n==='나'?'':n}if(S.ai===k){S.ai=n;const ai=$('#aiName');if(ai)ai.value=n==='캐릭터'?'':n}
+      save();closeModal();try{logState()}catch(e){}buildBody();applyStyle();toast('이름을 바꿨어요')}})}
 const SKIN_THEMES=['paper','talk','insta','basic','script','tl','feed','paperD','talkD','instaD','basicD','scriptD','tlD','feedD','night'];
 function onSkin(){const wasDark=isDarkT(S.theme);
   if((S.chatStyle==='bubble'||S.chatStyle==='script')&&SKIN_THEMES.includes(S.theme)){const t=S.chatStyle==='bubble'?'basic':'script';if(S.theme!==t&&S.theme!==t+'D'){S.theme=t;toast(S.chatStyle==='bubble'?'기본 스타일 색으로 바꿨어요':'대본 스타일 색으로 바꿨어요')}}
@@ -1848,7 +1857,7 @@ function onSkin(){const wasDark=isDarkT(S.theme);
   renderThemes();save();applyStyle()}
 function renderProfiles(){
   const ns=names();$('#pplCount').textContent=`· ${ns.length}명${ns.length>MAXP?' (6명 권장)':''}`;renderCastRow(ns);
-  $('#profList').innerHTML=ns.map((k,ix)=>{const p=prof(k);return`<div class="prof" data-k="${esc(k)}"><span class="pnum" title="로그에 [${ix+1}] 로 쓰면 이 사람">${ix<6?ix+1:''}</span><button class="pav" data-act="av">${p.av?`<img src="${p.av}">`:esc(k[0]||'?')}</button><button class="pn" data-act="rename" style="border:0;background:none;text-align:left;cursor:pointer;padding:0;color:inherit">${esc(k)}${k===S.me?' <span style="color:var(--faint);font-weight:400">(나)</span>':''}</button><input type="color" data-act="bub" value="${p.bub}" title="말풍선 색"><input type="color" data-act="ink" value="${p.ink}" title="글자 색"><button class="side" data-act="side">${p.side==='R'?'→':'←'}</button><button class="side keep${castByName(k)?' on':''}" data-act="keep" title="${castByName(k)?'저장한 인물 · 눌러서 별명·저장 관리':'이 인물 저장하기'}" aria-label="${castByName(k)?'저장한 인물 관리':'인물 저장'}">${castByName(k)?'★':'☆'}</button>${k===S.me?'<span style="width:32px;flex:none"></span>':'<button class="side" data-act="del" title="삭제" style="min-width:32px;color:#b42318">✕</button>'}</div>`}).join('');
+  $('#profList').innerHTML=ns.map((k,ix)=>{const p=prof(k);return`<div class="prof" data-k="${esc(k)}"><span class="pnum" title="로그에 [${ix+1}] 로 쓰면 이 사람">${ix<6?ix+1:''}</span><button class="pav" data-act="av">${p.av?`<img src="${p.av}">`:esc(k[0]||'?')}</button><button class="pn" data-act="rename" title="이름 바꾸기" style="border:0;background:none;text-align:left;cursor:pointer;padding:0;color:inherit">${esc(k)}${k===S.me?' <span style="color:var(--faint);font-weight:400">(나)</span>':''}<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-left:4px;vertical-align:-1px;opacity:.5" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></button><input type="color" data-act="bub" value="${p.bub}" title="말풍선 색"><input type="color" data-act="ink" value="${p.ink}" title="글자 색"><button class="side" data-act="side">${p.side==='R'?'→':'←'}</button><button class="side keep${castByName(k)?' on':''}" data-act="keep" title="${castByName(k)?'저장한 인물 · 눌러서 별명·저장 관리':'이 인물 저장하기'}" aria-label="${castByName(k)?'저장한 인물 관리':'인물 저장'}">${castByName(k)?'★':'☆'}</button>${k===S.me?'<span style="width:32px;flex:none"></span>':'<button class="side" data-act="del" title="삭제" style="min-width:32px;color:#b42318">✕</button>'}</div>`}).join('');
   
 }
 $('#profList').addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const k=b.closest('.prof').dataset.k;
@@ -2096,9 +2105,10 @@ let spkKey='';function renderSpk(){const el=$('#spkList');if(!el)return;const ns
   const key=ns.join('\u0001')+'|'+JSON.stringify(S.spk||{});if(key===spkKey)return;spkKey=key;
   if(!ns.length){el.innerHTML='<span class="hint" style="margin:0">‘이름: 대사’ 형식의 줄이 있으면 화자가 여기에 나와요.</span>';return}
   el.innerHTML=ns.map(k=>{const c=(S.spk||{})[k],p=body.querySelector(`.tb[data-k="${CSS.escape(k)}"]`),cur=c||(()=>{const d=p&&(p.querySelector('.dlg')||p);const m=d?getComputedStyle(d).color.match(/\d+/g):null;return m?'#'+m.slice(0,3).map(v=>(+v).toString(16).padStart(2,'0')).join(''):'#333333'})();
-    return`<span class="spk${c?' on':''}"><span>${esc(k)}</span><input type="color" data-spk="${esc(k)}" value="${cur}" aria-label="${esc(k)} 색">${c?`<button data-spkx="${esc(k)}">자동으로</button>`:'<span style="font-size:11.5px;color:var(--faint)">자동</span>'}</span>`}).join('')}
+    return`<span class="spk${c?' on':''}"><button class="spkn" data-spkrn="${esc(k)}" title="이름 바꾸기">${esc(k)}<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-left:4px;vertical-align:-1px;opacity:.5" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></button><input type="color" data-spk="${esc(k)}" value="${cur}" aria-label="${esc(k)} 색">${c?`<button data-spkx="${esc(k)}">자동으로</button>`:'<span style="font-size:11.5px;color:var(--faint)">자동</span>'}</span>`}).join('')}
 document.addEventListener('input',e=>{const t=e.target.closest&&e.target.closest('[data-spk]');if(!t)return;S.spk=Object.assign({},S.spk,{[t.dataset.spk]:t.value});save();body.querySelectorAll('.tb[data-k]').forEach(p=>{if(p.dataset.k===t.dataset.spk)p.style.setProperty('--dlgc',t.value)})});
 document.addEventListener('change',e=>{const t=e.target.closest&&e.target.closest('[data-spk]');if(t)applyStyle()});
+document.addEventListener('click',e=>{const r=e.target.closest&&e.target.closest('[data-spkrn]');if(r){renameSpk(r.dataset.spkrn);return}});
 document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-spkx]');if(!t)return;const o=Object.assign({},S.spk);delete o[t.dataset.spkx];S.spk=o;save();applyStyle()});
 function accentOf(p){const h=(p.bub||'#888').replace('#','');const n=parseInt(h.length===3?h.split('').map(c=>c+c).join(''):h,16);const R=n>>16&255,G=n>>8&255,B=n&255;const L=(0.299*R+0.587*G+0.114*B)/255;return L>0.82?(p.ink&&p.ink.toLowerCase()!=='#ffffff'?p.ink:'#555555'):p.bub}
 function blockById(id){return S.blocks.find(b=>b.id===id)}
