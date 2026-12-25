@@ -478,7 +478,23 @@ const SCRAP_FONT={groups:FONT_GROUPS,list:FONT_LIST,current:fontCurrent,selected
 
 
 function navToActive(){d.querySelectorAll(".svc").forEach(n=>{const a=n.querySelector("a.on,a[aria-current='page']");if(a&&n.scrollWidth>n.clientWidth)n.scrollLeft=Math.max(0,a.offsetLeft-n.offsetLeft-(n.clientWidth-a.offsetWidth)/2)})}
-function boot(){mountHide();mountFont();mountMode();sw();try{navToActive();setTimeout(navToActive,300)}catch(e){}}
+/* PC에서 왼쪽 설정 칸(.work 첫 칸) 너비를 끌어서 조절해요 · 페이지마다 따로 기억 */
+function mountSplit(){const wk=d.querySelector(".work");if(!wk||wk.dataset.split)return;wk.dataset.split="1";
+  const key="scrap-split:"+location.pathname.replace(/\/index\.html$/,"/"),first=()=>[...wk.children].find(x=>x.offsetWidth>0&&!x.classList.contains("sc-rz"));
+  const st=d.createElement("style");st.textContent="html:not(.L-mo) .work.sc-split{grid-template-columns:var(--scW) minmax(0,1fr)!important}html:not(.L-mo) .work[data-split]{position:relative}.sc-rz{display:none}html:not(.L-mo) .work>.sc-rz{display:block;position:absolute;top:0;bottom:0;width:14px;margin-left:-7px;cursor:col-resize;z-index:40;touch-action:none}.sc-rz::after{content:'';position:absolute;left:6px;top:0;bottom:0;width:2px;border-radius:2px;background:transparent;transition:background .15s}.sc-rz:hover::after,.sc-rz.on::after{background:var(--acc,#18181b);opacity:.35}body.sc-rzing{cursor:col-resize;user-select:none}";(d.head||root).appendChild(st);
+  const h=d.createElement("div");h.className="sc-rz";h.setAttribute("role","separator");h.setAttribute("aria-orientation","vertical");h.title="끌어서 설정 칸 너비 조절 · 두 번 누르면 원래대로";wk.appendChild(h);
+  const gap=()=>parseFloat(getComputedStyle(wk).columnGap)||0;
+  const place=()=>{const f=first();if(!f)return;h.style.left=(f.offsetLeft+f.offsetWidth+gap()/2)+"px"};
+  const lim=v=>Math.max(240,Math.min(v,wk.clientWidth-360));
+  const set=v=>{wk.style.setProperty("--scW",lim(v)+"px");wk.classList.add("sc-split");place()};
+  try{const v=+localStorage.getItem(key);if(v)set(v)}catch(e){}
+  let g=null;h.addEventListener("pointerdown",e=>{const f=first();if(!f)return;e.preventDefault();g={x:e.clientX,w:f.offsetWidth};h.classList.add("on");d.body.classList.add("sc-rzing");try{h.setPointerCapture(e.pointerId)}catch(_){}});
+  h.addEventListener("pointermove",e=>{if(!g)return;set(g.w+e.clientX-g.x);window.dispatchEvent(new Event("resize"))});
+  const up=()=>{if(!g)return;g=null;h.classList.remove("on");d.body.classList.remove("sc-rzing");try{localStorage.setItem(key,String(parseInt(getComputedStyle(wk).getPropertyValue("--scW"))||""))}catch(e){}window.dispatchEvent(new Event("resize"))};
+  h.addEventListener("pointerup",up);h.addEventListener("pointercancel",up);
+  h.addEventListener("dblclick",()=>{wk.classList.remove("sc-split");wk.style.removeProperty("--scW");try{localStorage.removeItem(key)}catch(e){}requestAnimationFrame(place);window.dispatchEvent(new Event("resize"))});
+  addEventListener("resize",()=>requestAnimationFrame(place));try{new ResizeObserver(place).observe(wk)}catch(e){}place();setTimeout(place,400)}
+function boot(){mountHide();mountFont();mountMode();sw();try{navToActive();setTimeout(navToActive,300)}catch(e){}try{mountSplit()}catch(e){}}
 if(d.readyState==="loading")d.addEventListener("DOMContentLoaded",boot);else boot();
 /* 선 아이콘 공통 모양 */
 {const st4=d.createElement("style");st4.textContent=".sic{display:inline-block;flex:none;vertical-align:-.2em;width:1.15em;height:1.15em}";(d.head||root).appendChild(st4)}

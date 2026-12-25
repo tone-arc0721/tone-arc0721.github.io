@@ -246,10 +246,10 @@ details.acc .acc-b>label.f:first-child{margin-top:0}
 #sheet .credit.pin{position:absolute;left:0;right:0;bottom:0;margin:0}
 #sheet .inner.crpin{padding-bottom:calc(var(--fs) * (1.1 + 1.75 * var(--crs)))}
 #sheet .credit>span{flex:1}#sheet .credit .cr{text-align:right}#sheet .credit .sep{display:none;flex:none}
-#sheet .credit.center,#sheet .credit.right{gap:.6em}
+#sheet .credit.center,#sheet .credit.right,#sheet .credit.left{gap:.6em}#sheet .credit.left{justify-content:flex-start}
 #sheet .credit.center{justify-content:center}#sheet .credit.right{justify-content:flex-end}
-#sheet .credit.center>span,#sheet .credit.right>span{flex:none;text-align:left}
-#sheet .credit.both.center .sep,#sheet .credit.both.right .sep{display:inline}
+#sheet .credit.center>span,#sheet .credit.right>span,#sheet .credit.left>span{flex:none;text-align:left}
+#sheet .credit.both.center .sep,#sheet .credit.both.right .sep,#sheet .credit.both.left .sep{display:inline}
 #sheet .credit .lb{opacity:.55;margin-right:.4em}
 #sheet .deco{position:absolute;inset:0;z-index:3;pointer-events:none}
 #sheet .decofoot{display:none}
@@ -850,9 +850,10 @@ html.dockb.L-mo .ovpill{bottom:52px}
 /* ===== PC: 왼쪽 세로 도구 막대 + 그 옆 설정 칸 + 나머지 전부 미리보기 ===== */
 html.dockb.L-pc .dock{left:0!important;right:auto!important;top:var(--abh,57px)!important;bottom:0!important;transform:none;flex-direction:column!important;justify-content:flex-start;width:80px!important;padding:12px 8px!important;gap:4px!important;border-radius:0;border-width:0 1px 0 0!important;box-shadow:none}
 html.dockb.L-pc .dock button{min-width:0!important;width:64px;padding:9px 0!important;border-radius:12px}
-html.dockb.L-pc .wrap{left:80px!important;right:auto!important;top:var(--abh,57px)!important;bottom:0!important;transform:none;width:400px!important;max-height:none!important;border-radius:0;border-width:0 1px 0 0;box-shadow:none;padding:0 20px 24px!important}
+html.dockb.L-pc .wrap{left:80px!important;right:auto!important;top:var(--abh,57px)!important;bottom:0!important;transform:none;width:var(--pnlW,400px)!important;max-height:none!important;border-radius:0;border-width:0 1px 0 0;box-shadow:none;padding:0 20px 24px!important}
 html.dockb.L-pc .pnl-h{cursor:default;margin:0 -20px 6px;padding:14px 16px 12px 20px}
 html.dockb.L-pc .pnl-grab{display:none}
+.pnl-rz{display:none}html.dockb.L-pc.pnl-open .pnl-rz{display:block;position:fixed;top:var(--abh,57px);bottom:0;left:calc(80px + var(--pnlW,400px) - 7px);width:14px;cursor:col-resize;z-index:47;touch-action:none}.pnl-rz::after{content:'';position:absolute;left:6px;top:0;bottom:0;width:2px;background:transparent;transition:background .15s}.pnl-rz:hover::after,.pnl-rz.on::after{background:var(--acc,#18181b);opacity:.35}body.pnl-rzing{cursor:col-resize;user-select:none}
 html.dockb.L-pc #secPrev{left:calc(80px + var(--pnlw,0px))!important;bottom:0!important;padding:10px 22px 10px!important}
 html.dockb.L-pc.pnl-open .wrap{animation:pnlSide .16s ease}
 @keyframes pnlSide{from{opacity:0;translate:-14px 0}}
@@ -1091,7 +1092,7 @@ html.dockb.L-pc .stkbar,html.dockb.L-pc .hlpop{bottom:12px!important}
         <label class="f">글씨 크기</label><div class="seg" id="creditSizeSeg"><button data-v="0.8">작게</button><button data-v="1">기본 (본문과 같게)</button><button data-v="1.2">크게</button><button data-v="custom">직접</button></div>
         <div id="crPxWrap" class="rng" style="margin-top:8px"><input type="range" id="creditPx" min="8" max="48" step="1"><b id="creditPxV"></b></div>
         <label class="f">위치</label><div class="seg" id="creditPosSeg"><button data-v="pin">카드 맨 아래</button><button data-v="flow">글 바로 아래</button></div>
-        <div class="line" style="margin-top:8px"><div class="seg" id="creditAlignSeg" style="flex:1"><button data-v="between">양 끝</button><button data-v="center">가운데</button><button data-v="right">오른쪽</button></div><button class="chip" id="tCreditLabel">‘캐릭터’ ‘제작’ 표시</button></div>
+        <div class="line" style="margin-top:8px"><div class="seg" id="creditAlignSeg" style="flex:1"><button data-v="left">왼쪽</button><button data-v="between">양 끝</button><button data-v="center">가운데</button><button data-v="right">오른쪽</button></div><button class="chip" id="tCreditLabel">‘캐릭터’ ‘제작’ 표시</button></div>
       </div>
     </details>
     <details class="acc">
@@ -2270,7 +2271,11 @@ function dkFit(){const sheet=document.getElementById('sheet');if(!sheet)return;c
     const top=(r.top-ir.top)/z,bot=(r.bottom-ir.top)/z;
     if(bot<=iH*.45)aT=Math.max(aT,bot);else if(top>=iH*.55)aB=Math.max(aB,iH-top)});
   const Tv=(aT>0?aT/K:0)+Lraw,Bv=(aB>0?aB/K:0)+Lraw;
-  sheet.style.setProperty('--dkT',Tv.toFixed(1)+'px');sheet.style.setProperty('--dkB',Bv.toFixed(1)+'px')}
+  sheet.style.setProperty('--dkT',Tv.toFixed(1)+'px');sheet.style.setProperty('--dkB',Bv.toFixed(1)+'px');
+  /* 실제 글(아래 정보 포함)과 위아래 장식 사이 간격을 재서 똑같이 맞춰요 */
+  try{const r2=inr.getBoundingClientRect(),H2=r2.height;let at=r2.top,ab=r2.bottom;sheet.querySelectorAll('.deco .dkx, .deco .dkx *').forEach(el=>{const cz=getComputedStyle(el);if(cz.display==='none'||cz.visibility==='hidden'||+cz.opacity===0)return;const r=el.getBoundingClientRect();if(r.height<.5||r.width<.5||r.height>H2*.3)return;if(r.right<=xL+1||r.left>=xR-1)return;const t=r.top-r2.top,b=r.bottom-r2.top;if(b<=H2*.45)at=Math.max(at,r.bottom);else if(t>=H2*.55)ab=Math.min(ab,r.top)});
+    let tT=1e9,tB=-1e9;const tw=document.createTreeWalker(inr,NodeFilter.SHOW_TEXT);let n;while((n=tw.nextNode())){if(!n.data.trim())continue;const p=n.parentElement;if(!p||p.closest('.deco,[data-html2canvas-ignore]'))continue;const rg=document.createRange();rg.selectNodeContents(n);for(const q of rg.getClientRects()){if(q.height<1)continue;tT=Math.min(tT,q.top);tB=Math.max(tB,q.bottom)}}
+    if(tT<1e8){const diff=((tT-at)-(ab-tB))/z;if(Math.abs(diff)>3){if(diff>0)sheet.style.setProperty('--dkB',(Bv+diff/K).toFixed(1)+'px');else sheet.style.setProperty('--dkT',(Tv-diff/K).toFixed(1)+'px')}}}catch(e){}}
 function updDeco(){if(S.deco==='html')S.deco='none';S.dim=false;S.keepStar=false;const d=S.deco||'none';['receipt','diary','letter'].forEach(x=>sheet.classList.toggle('dc-'+x,d===x));
   DK_FRAMES.forEach(x=>sheet.classList.toggle('dk-'+x,d===x));const c1=S.decoC1||'#ffffff',c2=S.decoC2||'#2b2b2b';const isDk=hx(c1).reduce((a,v)=>a+v,0)/765<.45,fgS=isDk?'#ffffff':'#141416',fgA=a=>isDk?`rgba(255,255,255,${a})`:`rgba(20,20,22,${a})`;sheet.style.setProperty('--dc1',c1);sheet.style.setProperty('--dc2',c2);
   const u=v=>`calc(var(--dku) * ${v})`;const PX={receipt:[3.6,1.6,4.6,1.6],diary:[2.6,.6,.6,.6],letter:[2.6,1,2.8,1],terminal:[3.4,1.2,1.2,1.2],monitor:[1.4,1.4,1.4,1.4],contact:[8.6,1.3,1.3,1.3],hud:[4,2.2,2.4,2.2],magazine:[6.4,1.4,1.6,1.4],book:[2.8,2.4,3,2.4],spread:[2.6,2.2,2.8,2.2],calendar:[8.8,1.3,1.4,1.3],fllive:[4,1.8,2.6,1.8],flpass:[4.6,2,3.6,2],flbrief:[4.6,2.2,3.6,2.2],flhandler:[4.4,2,2.6,2],flrank:[4,2.2,3.4,2.2],flcam:[3.8,1.8,2.6,1.8],tafloor:[5,2.2,2.6,2.2],tasite:[3,2.2,3.2,2.2],ilapprove:[5,2.2,4.6,2.2],ilcargo:[3.4,1.9,3.2,1.9],ilcctv:[3.8,1.8,2.6,1.8],ilair:[4.6,2,2,2],illoan:[2.6,2.4,5.4,2.4],ilcase:[4,2.2,2.4,2.2],ilneon:[4,1.8,2.6,1.8],weekend:[7.6,1.8,2.6,7.4],pitboard:[10.4,1.6,3,1.6],onboard:[4.6,1.6,8,1.6],finish:[8.4,1.8,5.6,1.8],race:[11.4,1.9,3.4,1.9],pass:[11.2,1.9,5,1.9],timing:[8.2,1.5,4.2,1.5],radio:[7.6,1.7,3.6,1.7],html:[0,0,0,0]}[d];
@@ -2282,8 +2287,8 @@ function updDeco(){if(S.deco==='html')S.deco='none';S.dim=false;S.keepStar=false
   
   const box=sheet.querySelector('.deco'),foot=sheet.querySelector('.decofoot');
   const P0='var(--pad)',ink='var(--ink)',E=v=>esc(String(v));const nm=E(dkName(d));
-  const FLX=/^fl/.test(d);/* 프론트라인: 글자 크기 지정이 위치·여백까지 작게 만들던 것을 풀어, 장식을 키우고 가장자리에서 띄워요 */
-  const at=(st,html)=>{st=st.replace(/var\(--fs\)/g,'var(--dku)');if(FLX){const m=st.match(/(?:^|;)\s*font-size:([^;]+)/);if(m){st=st.replace(m[0],m[0].startsWith(';')?'':'');return`<div class="dkx" style="font-size:calc(var(--dku) * var(--dks,1));${st}"><span style="display:contents;font-size:${m[1]}">${html||''}</span></div>`}}return`<div class="dkx" style="font-size:calc(var(--dku) * var(--dks,1));${st}">${html||''}</div>`};
+  const FLX=/^fl/.test(d),MTX=['race','pass','timing','radio','weekend','pitboard','onboard','finish'].includes(d);/* 프론트라인: 글자 크기 지정이 위치·여백까지 작게 만들던 것을 풀어, 장식을 키우고 가장자리에서 띄워요 */
+  const at=(st,html)=>{st=st.replace(/var\(--fs\)/g,'var(--dku)');if(FLX||MTX){const m=st.match(/(?:^|;)\s*font-size:([^;]+)/);if(m){st=st.replace(m[0],'');let fz=m[1].trim();/* 모토원: 작은 글씨는 장식 축소와 상관없이 읽히는 크기로 */if(MTX){const n=fz.match(/^([\d.]+)em$/);if(n)fz=`calc(var(--dku) * ${(+n[1]<.8?+n[1]*.9:+n[1]*.64).toFixed(3)})`}return`<div class="dkx" style="font-size:calc(var(--dku) * var(--dks,1));${st}"><span style="display:contents;font-size:${fz}">${html||''}</span></div>`}}return`<div class="dkx" style="font-size:calc(var(--dku) * var(--dks,1));${st}">${html||''}</div>`};
   let h='';
   if(d==='phone'){const sub=dkv(d,'sub');h=at(`top:calc(${P0} + .7em);left:calc(${P0} + .7em);right:calc(${P0} + .7em)`,
       `<div style="display:flex;justify-content:space-between;align-items:center;padding:.4em 1.5em 0;font-size:.64em;font-weight:700;color:${ink}"><span>${E(dkv(d,'time'))}</span><span style="width:4.4em;height:1.25em;border-radius:1em;background:${c2};display:block"></span><span style="display:flex;align-items:flex-end;gap:.5em"><span style="display:flex;align-items:flex-end;gap:.12em;height:.8em"><i style="display:block;width:.22em;height:35%;border-radius:.1em;background:${ink}"></i><i style="display:block;width:.22em;height:55%;border-radius:.1em;background:${ink}"></i><i style="display:block;width:.22em;height:78%;border-radius:.1em;background:${ink}"></i><i style="display:block;width:.22em;height:100%;border-radius:.1em;background:${ink}"></i></span><span style="display:block;width:1.6em;height:.78em;border-radius:.25em;box-shadow:inset 0 0 0 .09em ${ink};padding:.14em;box-sizing:border-box;opacity:.9"><i style="display:block;width:70%;height:100%;border-radius:.12em;background:${ink}"></i></span></span></div>
@@ -2340,10 +2345,10 @@ function updDeco(){if(S.deco==='html')S.deco='none';S.dim=false;S.keepStar=false
   else if(d==='weekend'){const red='#d10f1b',days=['THU','FRI','SAT','SUN'],on=String(dkv(d,'day')).toUpperCase();
     h=at(`top:calc(${P0} + 1.6em);left:calc(${P0} + 1.8em);right:calc(${P0} + 1.8em);border-bottom:.2em solid ${c2};padding-bottom:.45em;display:flex;align-items:baseline;gap:.7em`,`<b style="color:${red};font-size:.95em;font-weight:800">${E(dkv(d,'no'))}</b><b style="font-size:1.9em;font-weight:800;letter-spacing:-.03em;color:${onC(c1)};line-height:1.05;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${E(dkv(d,'title'))}</b>`)
      +at(`top:calc(${P0} + 6.8em);bottom:calc(${P0} + 2em);left:calc(${P0} + 1.8em);width:3.6em;display:flex;flex-direction:column;justify-content:space-between;align-items:center;background:linear-gradient(${c2},${c2}) center/.2em 100% no-repeat`,days.map(x=>{const a=x===on;return `<b style="width:3.6em;height:3.6em;border-radius:50%;display:grid;place-items:center;box-sizing:border-box;font-size:.78em;font-weight:800;letter-spacing:.04em;${a?`background:${c2};color:${onC(c2)}`:`background:${c1};color:${c2};border:.24em solid ${c2}`}">${x}</b>`}).join(''))}
-  else if(d==='pitboard'){const cell=(v,c)=>`<b style="flex:1;display:grid;place-items:center;font-family:'Arial Black','SUIT',sans-serif;font-weight:900;font-size:2.3em;letter-spacing:-.02em;color:${c};line-height:1">${E(v)}</b>`;
-    h=at(`top:calc(${P0} + 1.2em);left:calc(${P0} + 1.6em);right:calc(${P0} + 1.6em);height:6.6em;background:#0a0a0a;border:.42em solid #8f9097;border-radius:.3em;box-sizing:border-box;display:flex;align-items:stretch;box-shadow:inset 0 .35em 0 ${c2},0 .6em 1.2em -.4em rgba(0,0,0,.6)`,cell(dkv(d,'pos'),'#ffffff')+`<i style="width:.14em;background:#2a2a2e;display:block"></i>`+cell(dkv(d,'gap'),c2)+`<i style="width:.14em;background:#2a2a2e;display:block"></i>`+cell(dkv(d,'lap'),'#ffffff'))
-     +at(`top:calc(${P0} + 7.8em);left:50%;width:.7em;margin-left:-.35em;height:1.5em;background:linear-gradient(90deg,#6c6d73,#b4b5bb,#6c6d73)`)
-     +at(`bottom:calc(${P0} + .9em);left:calc(${P0} + 1.6em);right:calc(${P0} + 1.6em);display:flex;justify-content:space-between;font-size:.58em;letter-spacing:.24em;font-weight:700;color:${fgA(.6)}`,`<span>PIT BOARD</span><span style="color:${c2}">${E(dkName(d))}</span>`)}
+  else if(d==='pitboard'){const num="'Arial Black','SUIT',sans-serif";
+    const ink=fgA(.85),cell=(lb,v,c)=>`<span style="flex:1;display:flex;flex-direction:column;align-items:center;gap:.25em;padding:.7em 0 .8em;border:.12em solid ${fgA(.16)};border-top:.3em solid ${c2};border-radius:.4em"><small style="font-size:.62em;letter-spacing:.3em;font-weight:700;color:${fgA(.5)}">${lb}</small><b style="font-family:${num};font-weight:900;font-size:1.9em;line-height:1;color:${c}">${E(v)}</b></span>`;
+      h=at(`top:calc(${P0} + 1.4em);left:calc(${P0} + 2.2em);right:calc(${P0} + 2.2em);display:flex;gap:.6em`,cell('POS',dkv(d,'pos'),ink)+cell('GAP',dkv(d,'gap'),fgA(.85))+cell('LAP',dkv(d,'lap'),ink))
+    h+=at(`bottom:calc(${P0} + .9em);left:calc(${P0} + 1.6em);right:calc(${P0} + 1.6em);display:flex;justify-content:space-between;font-size:.58em;letter-spacing:.24em;font-weight:700;color:${fgA(.6)}`,`<span>PIT BOARD</span><span style="color:${c2}">${E(dkName(d))}</span>`)}
   else if(d==='onboard'){const br=(pos)=>at(`${pos};width:2.2em;height:2.2em;border-color:${fgA(.75)};border-style:solid;border-width:0`.replace('BR',''));const cn=(st)=>at(`${st};width:2em;height:2em;border:0 solid ${fgA(.7)}`);
     h=cn(`top:calc(${P0} + .8em);left:calc(${P0} + .8em);border-top-width:.2em;border-left-width:.2em`)+cn(`top:calc(${P0} + .8em);right:calc(${P0} + .8em);border-top-width:.2em;border-right-width:.2em`)+cn(`bottom:calc(${P0} + .8em);left:calc(${P0} + .8em);border-bottom-width:.2em;border-left-width:.2em`)+cn(`bottom:calc(${P0} + .8em);right:calc(${P0} + .8em);border-bottom-width:.2em;border-right-width:.2em`)
      +at(`top:calc(${P0} + 1.4em);left:calc(${P0} + 3.4em);right:calc(${P0} + 3.4em);display:flex;justify-content:space-between;align-items:center;font-size:.6em;letter-spacing:.2em;font-weight:700;color:${fgA(.75)}`,`<span style="display:flex;align-items:center;gap:.5em;color:#ff3b30"><i style="width:.8em;height:.8em;border-radius:50%;background:#ff3b30;display:block"></i>REC</span><span><b style="color:${c2}">${E(dkv(d,'no'))}</b> ${E(dkName(d))}</span><span>${E(dkv(d,'lap'))}</span>`)
@@ -2457,7 +2462,8 @@ function applyStyle(skipProfiles){
   const cr=sheet.querySelector('.inner>.credit');
   cr.querySelector('.cl').innerHTML=S.creditL?(S.creditLabel?'<span class="lb">캐릭터</span>':'')+esc(S.creditL):'';
   cr.querySelector('.cr').innerHTML=S.creditR?(S.creditLabel?'<span class="lb">제작</span>':'')+esc(S.creditR):'';
-  cr.className='credit '+S.creditAlign+(S.creditL&&S.creditR?' both':'')+((S.creditPos||'pin')==='pin'?' pin':'');sheet.querySelector('.inner').classList.toggle('crpin',(S.creditPos||'pin')==='pin'&&!!(S.creditL||S.creditR));{const pin=(S.creditPos||'pin')==='pin'&&!!(S.creditL||S.creditR);const pp=S.panel?Math.round(S.fs*1.4):0;const inr2=sheet.querySelector('.inner');const dkF=DK_FRAMES.includes(S.deco),kk=v=>'calc(var(--'+v+',0px) * var(--dkK,1) + '+pp+'px)';inr2.style.paddingBottom=pin?(dkF?'calc(var(--dkB,0px) * var(--dkK,1) + '+(pp+Math.round(S.fs*1.1+S.fs*1.75*crsVal()))+'px)':(pp+Math.round(S.fs*1.1+S.fs*1.75*crsVal()))+'px'):(S.panel?pp+'px':'');cr.style.left=pin?(dkF?kk('dkL'):pp+'px'):'';cr.style.right=pin?(dkF?kk('dkR'):pp+'px'):'';cr.style.bottom=pin?(dkF?kk('dkB'):pp+'px'):''}
+  /* 꾸밈 템플릿 + 가운데 정렬이면, 아래 정보까지 한 덩어리로 묶어 위아래 여백을 똑같이 */const crPin=(S.creditPos||'pin')==='pin'&&!(DK_FRAMES.includes(S.deco)&&(S.valign||'center')==='center');
+  cr.className='credit '+S.creditAlign+(S.creditL&&S.creditR?' both':'')+(crPin?' pin':'');sheet.querySelector('.inner').classList.toggle('crpin',crPin&&!!(S.creditL||S.creditR));{const pin=crPin&&!!(S.creditL||S.creditR);const pp=S.panel?Math.round(S.fs*1.4):0;const inr2=sheet.querySelector('.inner');const dkF=DK_FRAMES.includes(S.deco),kk=v=>'calc(var(--'+v+',0px) * var(--dkK,1) + '+pp+'px)';inr2.style.paddingBottom=pin?(dkF?'calc(var(--dkB,0px) * var(--dkK,1) + '+(pp+Math.round(S.fs*1.1+S.fs*1.75*crsVal()))+'px)':(pp+Math.round(S.fs*1.1+S.fs*1.75*crsVal()))+'px'):(S.panel?pp+'px':'');cr.style.left=pin?(dkF?kk('dkL'):pp+'px'):'';cr.style.right=pin?(dkF?kk('dkR'):pp+'px'):'';cr.style.bottom=pin?(dkF?kk('dkB'):pp+'px'):''}
   {body.querySelectorAll('.credit-in').forEach(x=>x.remove());const pt=body.querySelector('.pw.left .ptext,.pw.right .ptext');
    if((S.creditPos||'pin')==='flow'&&pt&&(S.creditL||S.creditR)){const c2=cr.cloneNode(true);c2.classList.add('credit-in');c2.classList.remove('pin');c2.removeAttribute('contenteditable');c2.contentEditable='false';c2.style.cssText='';pt.appendChild(c2);cr.style.display='none';sheet.querySelector('.inner').classList.remove('crpin');sheet.querySelector('.inner').style.paddingBottom=S.panel?Math.round(S.fs*1.4)+'px':''}}cr.querySelector('.cl').style.display=S.creditL?'':'none';cr.querySelector('.cr').style.display=S.creditR?'':'none';
   cr.style.display=(S.creditL||S.creditR)&&!body.querySelector('.credit-in')?'':'none';
@@ -3183,6 +3189,13 @@ document.documentElement.classList.toggle('studio',STUDIO);document.documentElem
   $('#dock').onclick=e=>{const b=e.target.closest('[data-tab]');if(!b)return;if(root0.classList.contains('pnl-open')&&cur===b.dataset.tab){setPanel(false);return}setTab(b.dataset.tab);setPanel(true)};
   $('#pnlX').onclick=()=>setPanel(false);
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&root0.classList.contains('pnl-open')&&!document.querySelector('.modal.on,.ov.on,.mbg.on')){const a=document.activeElement;if(a&&/INPUT|TEXTAREA/.test(a.tagName))return;setPanel(false)}});
+  (()=>{/* PC: 설정 칸 오른쪽 가장자리를 끌어 너비 조절 · 두 번 누르면 원래대로 */const h=document.createElement('div');h.className='pnl-rz';h.title='끌어서 설정 칸 너비 조절 · 두 번 누르면 원래대로';document.body.appendChild(h);
+    const lim=v=>Math.max(320,Math.min(v,innerWidth-80-420));const set=v=>{root0.style.setProperty('--pnlW',lim(v)+'px');syncPnl()};
+    try{const v=+localStorage.getItem('excerpt-pnlw');if(v)set(v)}catch(e){}
+    let g=null;h.addEventListener('pointerdown',e=>{e.preventDefault();g={x:e.clientX,w:$('.wrap').offsetWidth};h.classList.add('on');document.body.classList.add('pnl-rzing');try{h.setPointerCapture(e.pointerId)}catch(_){}});
+    h.addEventListener('pointermove',e=>{if(g)set(g.w+e.clientX-g.x)});
+    const up=()=>{if(!g)return;g=null;h.classList.remove('on');document.body.classList.remove('pnl-rzing');try{localStorage.setItem('excerpt-pnlw',String($('.wrap').offsetWidth))}catch(e){}};
+    h.addEventListener('pointerup',up);h.addEventListener('pointercancel',up);h.addEventListener('dblclick',()=>{root0.style.removeProperty('--pnlW');try{localStorage.removeItem('excerpt-pnlw')}catch(e){}syncPnl()})})();
   (()=>{const P=$('#pnlH');let d=null;const mx=()=>innerHeight-($('.appbar').offsetHeight||57)-($('#dock').offsetHeight||60)-90;
     try{const v=+localStorage.getItem('excerpt-pnlmax');if(v)root0.style.setProperty('--pnlmax',v+'px')}catch(e){}
     P.addEventListener('pointerdown',e=>{if(e.target.closest('button')||!root0.classList.contains('L-mo'))return;d={y:e.clientY,h:$('.wrap').offsetHeight,m:false};P.setPointerCapture(e.pointerId)});

@@ -93,6 +93,8 @@ html.L-mo .work>*{width:100%;max-width:100%}
 .ed{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
 html.L-pc .ed{position:sticky;top:72px;max-height:calc(100vh - 88px);display:flex;flex-direction:column}
 .tabs{display:flex;gap:2px;padding:8px;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none;flex:none}
+html:not(.L-mo) .tabs{flex-wrap:wrap;overflow:visible;row-gap:4px}
+.pvrz{display:none}html.L-mo .pvrz{display:flex;justify-content:center;align-items:center;height:22px;margin-top:4px;touch-action:none;cursor:row-resize}html.L-mo .pvrz i{width:44px;height:5px;border-radius:3px;background:var(--line2,#d4d4d8)}html.L-mo .pvrz.on i{background:var(--sub)}
 .tabs::-webkit-scrollbar{display:none}
 .tabs button{flex:none;border:none;background:none;padding:7px 11px;border-radius:9px;font-size:13px;color:var(--sub);white-space:nowrap}
 .tabs button[aria-selected=true]{background:var(--soft);color:var(--ink);font-weight:700}
@@ -858,7 +860,7 @@ html.L-pc .pv{position:sticky;top:72px}
     <section class="pv" id="pv" aria-label="미리보기">
       <div class="pvbar"><b>미리보기</b><span class="live">● LIVE</span><span class="sp"></span><button class="btn sm" id="txTog" type="button" aria-pressed="false">글자 꾸미기</button>
         <div class="seg" id="oriSeg" role="group" aria-label="방향"><button data-v="v">세로</button><button data-v="h">가로</button></div></div>
-      <div class="stage" id="stage"><div class="scaler" id="scaler"><div class="sheet" id="sheet"></div></div></div>
+      <div class="stage" id="stage"><div class="scaler" id="scaler"><div class="sheet" id="sheet"></div></div></div><div class="pvrz" id="pvrz" title="끌어서 미리보기 크기 조절 · 두 번 누르면 원래대로" aria-hidden="true"><i></i></div>
       <div class="savebar"><button class="btn k" id="pngBtn" type="button">PNG 저장</button><select id="qSel" aria-label="화질" style="width:auto"><option value="tw">트위터용 (권장)</option><option value="2">2배</option><option value="3">3배</option><option value="4">4배</option></select><select id="fmtSel" aria-label="파일 형식" style="width:auto"><option value="png">PNG</option><option value="jpg">JPG</option></select><span class="hint" id="sizeHint"></span></div>
     </section>
   </div>
@@ -1167,9 +1169,16 @@ function ratio(u){if(RAT[u])return RAT[u];if(RAT[u]===0)return 0;RAT[u]=0;const 
 function sizeImgs(){$$("#sheet [data-img]").forEach(el=>{const m=/url\("?(.*?)"?\)/.exec(el.style.backgroundImage||"");if(!m){el.style.backgroundSize="";return}
   const z=(+el.dataset.z||100)/100,rt=ratio(m[1]),bw=el.clientWidth,bh=el.clientHeight;if(!rt||!bw||!bh){el.style.backgroundSize="cover";return}
   let w,h;if(rt>bw/bh){h=bh*z;w=h*rt}else{w=bw*z;h=w/rt}el.style.backgroundSize=`${Math.round(w)}px ${Math.round(h)}px`})}
+let pvMax=0;try{pvMax=+localStorage.getItem("profile-pvh")||0}catch(e){}
+/* 휴대폰: 미리보기 아래 막대를 끌어 미리보기 크기(=아래 설정 칸 공간)를 조절해요 */
+document.addEventListener("DOMContentLoaded",()=>{const b=$("#pvrz");if(!b)return;let g=null;
+  b.addEventListener("pointerdown",e=>{e.preventDefault();g={y:e.clientY,h:$("#stage").offsetHeight};b.classList.add("on");try{b.setPointerCapture(e.pointerId)}catch(_){}});
+  b.addEventListener("pointermove",e=>{if(!g)return;const s=$("#sheet"),full=$("#stage").clientWidth/s.offsetWidth*s.offsetHeight;let v=Math.max(160,g.h+e.clientY-g.y);pvMax=v>=full-4?0:v;fit()});
+  const up=()=>{if(!g)return;g=null;b.classList.remove("on");try{localStorage.setItem("profile-pvh",String(Math.round(pvMax)))}catch(e){}};
+  b.addEventListener("pointerup",up);b.addEventListener("pointercancel",up);b.addEventListener("dblclick",()=>{pvMax=0;try{localStorage.removeItem("profile-pvh")}catch(e){}fit()})});
 function fit(){
   const s=$("#sheet"),sc=$("#scaler"),st=$("#stage");const W=s.offsetWidth,H=s.offsetHeight;
-  const avail=st.clientWidth;const k=Math.min(1,avail/W);
+  const avail=st.clientWidth;let k=Math.min(1,avail/W);if(document.documentElement.classList.contains("L-mo")&&pvMax>0)k=Math.min(k,pvMax/H);
   sc.style.transform=`scale(${k})`;s.style.setProperty("--hz",(1/k).toFixed(3));sc.style.width=W+"px";sc.style.marginLeft=Math.max(0,(avail-W*k)/2)+"px";st.style.height=Math.ceil(H*k)+"px";
   const w=P.o==="h"?1600:1200,hh=Math.round(H*w/W);$("#sizeHint").textContent=`트위터용 ${w}×${hh}px`+(P.ratio!=="auto"&&P.ratio?` · ${P.ratio} 고정`+(fitK<.8?` · 내용이 많아 ${Math.round(fitK*100)}%로 줄였어요 (칸을 끄거나 ‘내용 따라 늘리기’를 쓰면 커져요)`:""):"")}
 addEventListener("resize",()=>requestAnimationFrame(fit));
