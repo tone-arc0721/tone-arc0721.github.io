@@ -1207,9 +1207,10 @@ html.dockb.L-pc .stkbar,html.dockb.L-pc .hlpop{bottom:12px!important}
       <summary>꾸밈 저장 <span style="font-weight:400;color:var(--faint);font-size:12.5px">· 프리셋 · 공유</span></summary>
       <div class="acc-b">
         <div class="line"><input type="text" id="presetName" placeholder="프리셋 이름" style="flex:1;width:auto"><button class="chip on" id="presetSave">현재 스타일 저장</button></div>
+        <div class="line" style="margin-top:8px;gap:14px;font-size:13px;color:var(--ink)"><label style="display:flex;align-items:center;gap:5px;cursor:pointer"><input type="checkbox" id="psTxt" style="width:16px;height:16px;accent-color:#1d1d1f;margin:0">제목 · 하단 정보 포함</label><label style="display:flex;align-items:center;gap:5px;cursor:pointer"><input type="checkbox" id="psWho" style="width:16px;height:16px;accent-color:#1d1d1f;margin:0">말하는 이름 포함</label></div>
         <div class="presets" id="presetList"></div>
         <div class="line" style="margin-top:10px"><button class="chip" id="exportSet">↗ 지금 꾸미기 공유</button><button class="chip" id="importSet">공유받은 꾸미기 넣기</button></div>
-        <p class="hint">테마·글꼴·색·배경·테두리·비율 같은 꾸밈만 저장·공유돼요. 글 내용, 사진, 프로필 사진, 직접 올린 폰트는 빠져요. 프리셋 옆 ↗로 저장한 프리셋도 공유할 수 있어요.</p>
+        <p class="hint">테마·글꼴·색·배경·테두리·비율 같은 꾸밈이 저장·공유돼요. 위 항목에 체크하고 저장하면 제목·하단 정보, 말하는 이름(나 · 캐릭터)도 함께 저장되고 불러올 때 같이 바뀌어요. 글 내용, 사진, 프로필 사진, 직접 올린 폰트는 빠져요.</p>
       </div>
     </details>
   </section>
@@ -3112,10 +3113,15 @@ function setPresets(p){try{localStorage.setItem('excerpt-presets',JSON.stringify
 function styleSnapshot(){const o={};STYLE_KEYS.forEach(k=>{if(S[k]!==undefined)o[k]=JSON.parse(JSON.stringify(S[k]))});o.prof=Object.fromEntries(Object.entries(S.prof).map(([k,v])=>[k,{side:v.side,bub:v.bub,ink:v.ink}]));return o}
 function applySnapshot(o){const avs=S.prof;STYLE_KEYS.forEach(k=>{if(o[k]!==undefined)S[k]=JSON.parse(JSON.stringify(o[k]))});
   S.prof=Object.fromEntries(Object.entries(S.prof||{}).map(([k,v])=>[k,Object.assign({},v,{av:(avs[k]||{}).av||''})]));
-  if(!FONTS.some(f=>f[0]===S.font))S.font='Pretendard';if(!THEMES[S.theme])S.theme='paper';prevW=S.w;fillFonts();save();applyStyle()}
+  if(o.txt&&typeof o.txt==='object'){['title','subtitle','creditL','creditR'].forEach(k=>{S[k]=String(o.txt[k]||'');const el=$('#'+k);if(el)el.value=S[k]})}
+  let who=false;if(o.who&&typeof o.who==='object'){S.me=String(o.who.me||'나');S.ai=String(o.who.ai||'캐릭터');$('#meName').value=S.me==='나'?'':S.me;$('#aiName').value=S.ai==='캐릭터'?'':S.ai;who=true}
+  if(!FONTS.some(f=>f[0]===S.font))S.font='Pretendard';if(!THEMES[S.theme])S.theme='paper';prevW=S.w;fillFonts();save();if(who){try{logState();renderList();selectionChanged(true)}catch(e){}}applyStyle()}
 function renderPresets(){const p=getPresets();const ks=Object.keys(p);
-  $('#presetList').innerHTML=ks.length?ks.map(k=>`<span class="pchip"><button data-load="${esc(k)}">${esc(k)}</button><button data-share="${esc(k)}" aria-label="공유">↗</button><button data-del="${esc(k)}" aria-label="삭제">✕</button></span>`).join(''):'<span class="hint" style="margin:0">저장한 프리셋이 없어요.</span>'}
-$('#presetSave').onclick=()=>{const n=$('#presetName').value.trim()||('프리셋 '+(Object.keys(getPresets()).length+1));const p=getPresets();p[n]=styleSnapshot();if(setPresets(p)){$('#presetName').value='';renderPresets();toast('‘'+n+'’ 저장했어요')}};
+  $('#presetList').innerHTML=ks.length?ks.map(k=>`<span class="pchip"><button data-load="${esc(k)}">${esc(k)}${p[k].txt||p[k].who?`<small style="color:var(--faint);margin-left:4px">${[p[k].txt?'제목':'',p[k].who?'이름':''].filter(Boolean).join('·')}</small>`:''}</button><button data-share="${esc(k)}" aria-label="공유">↗</button><button data-del="${esc(k)}" aria-label="삭제">✕</button></span>`).join(''):'<span class="hint" style="margin:0">저장한 프리셋이 없어요.</span>'}
+let psOpt={txt:false,who:false};try{Object.assign(psOpt,JSON.parse(localStorage.getItem('excerpt-psopt')||'{}'))}catch(e){}
+function psOptUI(){$('#psTxt').checked=!!psOpt.txt;$('#psWho').checked=!!psOpt.who}
+[['#psTxt','txt'],['#psWho','who']].forEach(([id,k])=>{$(id).onchange=()=>{psOpt[k]=$(id).checked;try{localStorage.setItem('excerpt-psopt',JSON.stringify(psOpt))}catch(e){}psOptUI()}});psOptUI();
+$('#presetSave').onclick=()=>{const n=$('#presetName').value.trim()||('프리셋 '+(Object.keys(getPresets()).length+1));const p=getPresets();p[n]=styleSnapshot();if(psOpt.txt)p[n].txt={title:S.title||'',subtitle:S.subtitle||'',creditL:S.creditL||'',creditR:S.creditR||''};if(psOpt.who)p[n].who={me:$('#meName').value.trim()||S.me||'나',ai:$('#aiName').value.trim()||S.ai||'캐릭터'};if(setPresets(p)){$('#presetName').value='';renderPresets();toast('‘'+n+'’ 저장했어요')}};
 $('#presetList').onclick=e=>{const l=e.target.closest('[data-load]'),d=e.target.closest('[data-del]'),sh=e.target.closest('[data-share]');const p=getPresets();
   if(sh){shareModal(sh.dataset.share,p[sh.dataset.share]);return}
   if(l){applySnapshot(p[l.dataset.load]);toast('불러왔어요')}
