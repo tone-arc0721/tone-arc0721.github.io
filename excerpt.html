@@ -211,10 +211,13 @@ details.acc .acc-b>label.f:first-child{margin-top:0}
 
 
 .presets{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-.presets .spklist{display:flex;flex-direction:column;gap:6px}.spk{display:flex;align-items:center;gap:8px;font-size:13px}.spk .spkn{min-width:56px;max-width:140px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600;font-size:13px;color:var(--ink);text-align:left;padding:4px 0;border:0;background:none;cursor:pointer;font-family:inherit}.spk button{border:0;background:none;color:var(--faint);cursor:pointer;font-size:12px;padding:4px 6px}
+.presets .spklist{display:flex;flex-direction:column;gap:6px}.spk{display:flex;align-items:center;gap:8px;font-size:13px}.spk .spkon{width:16px;height:16px;margin:0;accent-color:#1d1d1f;flex:none;cursor:pointer}.spk.off{opacity:.85}
+.spk .spkn{min-width:56px;max-width:140px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600;font-size:13px;color:var(--ink);text-align:left;padding:4px 0;border:0;background:none;cursor:pointer;font-family:inherit}.spk button{border:0;background:none;color:var(--faint);cursor:pointer;font-size:12px;padding:4px 6px}
 .pchip{display:flex;align-items:center;border:1px solid var(--line2);background:#fff;border-radius:999px;overflow:hidden}
 .presets .pchip button{border:0;background:none;font-size:12.5px;padding:6px 10px;cursor:pointer;color:var(--ink)}
 .presets .pchip button+button{padding-left:2px;color:var(--faint)}
+.pchip{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.pchip.drag{opacity:.6;border-color:var(--ink);border-style:dashed;cursor:grabbing}
 /* preview */
 .prev-h{display:flex;align-items:center;gap:8px;padding:2px 4px 10px}
 .prev-h b{font-size:14px;white-space:nowrap}
@@ -304,6 +307,7 @@ details.acc .acc-b>label.f:first-child{margin-top:0}
 #sheet.dl-bar .tb.dlgp{border-left:3px solid var(--dlgc);padding-left:.85em;text-indent:0}
 #sheet.dl-bar .tb.dlgp>.who,#sheet.dl-bar .tb.dlgp>.wn{font-weight:700}
 #sheet .tb.narr{color:var(--narrInk)}
+#sheet .tb.narr.plain{color:inherit;font-style:normal}
 #sheet .narr{color:var(--narrInk);font-style:italic}
 #sheet .tb.q{border-left:3px solid var(--rule);padding-left:.85em}
 #sheet .bubble.q{border-left:3px solid var(--rule)}
@@ -1236,7 +1240,7 @@ html.dockb.L-pc .stkbar{bottom:12px!important}html.dockb.L-pc .hlpop{bottom:auto
         <div class="line" style="margin-top:8px;gap:14px;font-size:13px;color:var(--ink)"><label style="display:flex;align-items:center;gap:5px;cursor:pointer"><input type="checkbox" id="psTxt" style="width:16px;height:16px;accent-color:#1d1d1f;margin:0">제목 · 하단 정보 포함</label><label style="display:flex;align-items:center;gap:5px;cursor:pointer"><input type="checkbox" id="psWho" style="width:16px;height:16px;accent-color:#1d1d1f;margin:0">말하는 이름 포함</label></div>
         <div class="presets" id="presetList"></div>
         <div class="line" style="margin-top:10px"><button class="chip" id="exportSet">↗ 지금 꾸미기 공유</button><button class="chip" id="importSet">공유받은 꾸미기 넣기</button></div>
-        <p class="hint">테마·글꼴·색·배경·테두리·비율 같은 꾸밈이 저장·공유돼요. 위 항목에 체크하고 저장하면 제목·하단 정보, 말하는 이름(나 · 캐릭터)도 함께 저장되고 불러올 때 같이 바뀌어요. 글 내용, 사진, 프로필 사진, 직접 올린 폰트는 빠져요.</p>
+        <p class="hint">프리셋은 끌어서 순서를 바꿀 수 있어요 (모바일은 꾹 누른 뒤 끌기). 테마·글꼴·색·배경·테두리·비율 같은 꾸밈이 저장·공유돼요. 위 항목에 체크하고 저장하면 제목·하단 정보, 말하는 이름(나 · 캐릭터)도 함께 저장되고 불러올 때 같이 바뀌어요. 글 내용, 사진, 프로필 사진, 직접 올린 폰트는 빠져요.</p>
       </div>
     </details>
   </section>
@@ -1355,7 +1359,7 @@ const FONT_GROUPS=[
 const FONTS=FONT_GROUPS.flatMap(([g,l])=>l.map(([v,n])=>[v,n,g]));
 function FONTS_CUSTOM(){const c=FONTS.filter(x=>x[2]==='내 폰트');return c.length?`<optgroup label="내 폰트">${c.map(([v,n])=>`<option value="${v}">${n}</option>`).join('')}</optgroup>`:''}
 function fontFallback(v){const f=FONTS.find(x=>x[0]===v);const g=f?f[2]:'';return /명조|세리프|타자기/.test(g)?'Noto Serif KR':'Noto Sans KR'}
-const STYLE_KEYS=['theme','font','fs','lh','ls','w','pad','fw','sx','wrap','pgap','indent','indentDlg','ratio','valign','names','rule','star','keepStar','bgType','bgColor','bgFit','bgBase','bgFade','g1','g2','gType','gAngle','pat','patColor','patSize','patA','ovColor','ovA','ink','inkColor','frame','frameColor','cornerChar','phPos','phW','phR','phRatio','phZoom','phHr','phGap','creditAlign','creditLabel','creditPos','creditSize','creditPx','creditY','panel','panelColor','panelA','dim','dimA','freeH','fitText','deco','decoC1','decoC2','dkf','dkHtml','dkSafe','dkHtmlTop','dlg','dlgColor','dlgChar','dlgMarks','parOn','fgnOn','parColor','fgnColor','trColor','trSize','autoTr','ebSize','talign','tlCard','tlNode','tlTime','tlLine','showDate','showTime','showMe','timeStep','timeFmt','unread','chatStyle','prof','charAccent','hlLast','tcLast','hlSoft','hlFull','spk','dlgLay','chatHead','hlPins','tcPins'];
+const STYLE_KEYS=['theme','font','fs','lh','ls','w','pad','fw','sx','wrap','pgap','indent','indentDlg','ratio','valign','names','rule','star','keepStar','bgType','bgColor','bgFit','bgBase','bgFade','g1','g2','gType','gAngle','pat','patColor','patSize','patA','ovColor','ovA','ink','inkColor','frame','frameColor','cornerChar','phPos','phW','phR','phRatio','phZoom','phHr','phGap','creditAlign','creditLabel','creditPos','creditSize','creditPx','creditY','panel','panelColor','panelA','dim','dimA','freeH','fitText','deco','decoC1','decoC2','dkf','dkHtml','dkSafe','dkHtmlTop','dlg','dlgColor','dlgChar','dlgMarks','parOn','fgnOn','parColor','fgnColor','trColor','trSize','autoTr','ebSize','talign','tlCard','tlNode','tlTime','tlLine','showDate','showTime','showMe','timeStep','timeFmt','unread','chatStyle','prof','charAccent','hlLast','tcLast','hlSoft','hlFull','spk','dlgLay','chatHead','noSpk','hlPins','tcPins'];
 const DEF={dkIn:100,raw:'',split:'blank',me:'나',ai:'캐릭터',blocks:[],mode:'text',
   theme:'paper',font:'Pretendard',fs:16,lh:1.75,ls:0,w:800,pad:48,ratio:'4/5',valign:'center',
   title:'',subtitle:'',creditL:'',creditR:'',names:true,rule:true,star:true,keepStar:false,
@@ -1437,6 +1441,7 @@ function parse(quiet){
     let sp,name='',text=p;const m=p.match(NAME_RE);
     if(/^\s*>/.test(p))return{id:i,text:p.replace(/^\s*>\s?/gm,''),sp:'narr',name:'',sel:true,quote:true};
     if((/^\s*#{1,3}\s+\S/.test(p)||(typeof DV_RE!=='undefined'&&DV_RE.test(p)))&&!p.trim().includes('\n'))return{id:i,text:p.trim(),sp:'narr',name:'',sel:true};
+    if(m&&!/^https?$/i.test(m[1])&&(S.noSpk||[]).includes(m[1].trim()))return{id:i,text:p,sp:'narr',name:'',sel:true,plain:true};/* 화자로 안 보는 이름은 원문 그대로 */
     if(m&&!/^https?$/i.test(m[1])){name=castCanon(m[1].trim());text=p.slice(m[0].length);
       sp=(name===S.me||name==='나'||name.toLowerCase()==='user'||name==='유저')?'me':'ai'}
     else if(/^\s*[*＊][^*＊]+[*＊]\s*$/.test(p))sp='narr';
@@ -2084,15 +2089,15 @@ function buildBody(keep){
     const raw=rawText().replace(/\r/g,'').trim();
     if(!raw){body.innerHTML='<div class="empty-sheet">1번에 로그를 붙여넣으면 여기에 바로 나타나요.</div>';return}
     const ws=[];raw.split(/\n\s*\n/).forEach(p=>{const x=synt(p);if(x.onlyTr){if(ws.length)ws[ws.length-1].tr+=(ws[ws.length-1].tr?'\n':'')+x.tr;return}ws.push(x)});
-    const WN=/^([^\s:："“「『'‘*＊\[(<>]{1,12})[ ]?[:：][ \t]*/;/* ‘이름: 대사’ 줄은 이름에 화자 색을 입혀요 */
-    const paras=keep||ws.map(x=>{const nr=!x.sys&&/^\s*[*＊][^*＊]+[*＊]\s*$/.test(x.text),m=!x.sys&&!nr?WN.exec(x.text):null;return`<p class="tb${x.sys?' sysp':nr?' narr':''}"${m?` data-k="${esc(m[1])}"`:''}>${m?`<span class="wn">${esc(m[1])}<i class="wc">:</i></span> ${emph(fmt(x.text.slice(m[0].length)))}`:emph(fmt(x.text))}${trHTML(x.tr)}</p>`}).join('');
+    const WN=/^([^\s:："“「『'‘*＊\[<>][^:：\n"“「『*＊<>]{0,19}?)[ ]?[:：][ \t]*/;/* ‘이름: 대사’ 줄은 이름에 화자 색을 입혀요 */
+    const paras=keep||ws.map(x=>{const nr=!x.sys&&/^\s*[*＊][^*＊]+[*＊]\s*$/.test(x.text),m0=!x.sys&&!nr?WN.exec(x.text):null,m=m0&&!/^https?$/i.test(m0[1].trim())&&!(S.noSpk||[]).includes(m0[1].trim())?[m0[0],m0[1].trim()]:null;return`<p class="tb${x.sys?' sysp':nr?' narr':''}"${m?` data-k="${esc(m[1])}"`:''}>${m?`<span class="wn">${esc(m[1])}<i class="wc">:</i></span> ${emph(fmt(x.text.slice(m[0].length)))}`:emph(fmt(x.text))}${trHTML(x.tr)}</p>`}).join('');
     if(S.mode==='photo')body.innerHTML=`<div class="pw ${S.phPos}"><div class="pic">${phHTML()}</div><div class="ptext" contenteditable="true">${paras}</div></div>`;
     else{body.contentEditable='true';body.innerHTML=paras}
     return;
   }
   if(!bl.length){body.innerHTML=`<div class="empty-sheet">${S.blocks.length?'2번에서 발췌할 메시지를 골라주세요.':'1번에 로그를 붙여넣고 불러오세요.'}</div>`;return}
   const dvSeg=t=>{const L=String(t||'').split('\n');if(L.length<2||!L.some(l=>l.trim().length<=40&&DV_RE.test(l)))return null;const o=[];let cur=[];L.forEach(l=>{if(l.trim().length<=40&&DV_RE.test(l)){if(cur.join('').trim())o.push({t:cur.join('\n')});cur=[];o.push({dv:l.trim()})}else cur.push(l)});if(cur.join('').trim())o.push({t:cur.join('\n')});return o};/* 메시지 안에 붙어 있는 장면 전환 줄도 따로 선으로 */
-  const paras=keep||bl.map(b=>{const one=(t,first)=>`<p class="tb ${b.sp}${b.quote?' q':''}${b.sys?' sysp':''}"${b.sp!=='narr'?` data-k="${esc(nameOf(b))}"`:''}>${b.sp!=='narr'&&first?`<span class="who">${esc(nameOf(b))}</span>`:''}${emph(fmt(t))}${first?trHTML(b.tr):''}</p>`;const sg=S.dvOn?dvSeg(b.text):null;if(!sg)return one(b.text,true);let first=true;return sg.map(x=>{if(x.dv)return`<p class="tb narr">${esc(x.dv)}</p>`;const h=one(x.t,first);first=false;return h}).join('')}).join('');
+  const paras=keep||bl.map(b=>{const one=(t,first)=>`<p class="tb ${b.sp}${b.plain?' plain':''}${b.quote?' q':''}${b.sys?' sysp':''}"${b.sp!=='narr'?` data-k="${esc(nameOf(b))}"`:''}>${b.sp!=='narr'&&first?`<span class="who">${esc(nameOf(b))}</span>`:''}${emph(fmt(t))}${first?trHTML(b.tr):''}</p>`;const sg=S.dvOn?dvSeg(b.text):null;if(!sg)return one(b.text,true);let first=true;return sg.map(x=>{if(x.dv)return`<p class="tb narr">${esc(x.dv)}</p>`;const h=one(x.t,first);first=false;return h}).join('')}).join('');
   if(S.mode==='text'){body.contentEditable='true';body.innerHTML=paras}
   else if(S.mode==='photo'){body.innerHTML=`<div class="pw ${S.phPos}"><div class="pic">${phHTML()}</div><div class="ptext" contenteditable="true">${paras}</div></div>`}
   else{
@@ -2109,10 +2114,17 @@ function buildBody(keep){
 
 /* ---------- apply style ---------- */
 let spkKey='';function renderSpk(){const el=$('#spkList');if(!el)return;const ns=[];body.querySelectorAll('.tb[data-k]').forEach(p=>{const k=p.dataset.k;if(k&&!ns.includes(k))ns.push(k)});
-  const key=ns.join('\u0001')+'|'+JSON.stringify(S.spk||{});if(key===spkKey)return;spkKey=key;
-  if(!ns.length){el.innerHTML='<span class="hint" style="margin:0">‘이름: 대사’ 형식의 줄이 있으면 화자가 여기에 나와요.</span>';return}
+  const raw=S.raw||'',off=(S.noSpk||[]).filter(k=>new RegExp('(^|\\n)\\s*'+k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\s?[:：]').test(raw));
+  const key=ns.join('\u0001')+'|'+off.join('\u0001')+'|'+JSON.stringify(S.spk||{});if(key===spkKey)return;spkKey=key;
+  if(!ns.length&&!off.length){el.innerHTML='<span class="hint" style="margin:0">‘이름: 대사’ 형식의 줄이 있으면 화자가 여기에 나와요.</span>';return}
   el.innerHTML=ns.map(k=>{const c=(S.spk||{})[k],p=body.querySelector(`.tb[data-k="${CSS.escape(k)}"]`),cur=c||(()=>{const d=p&&(p.querySelector('.dlg')||p);const m=d?getComputedStyle(d).color.match(/\d+/g):null;return m?'#'+m.slice(0,3).map(v=>(+v).toString(16).padStart(2,'0')).join(''):'#333333'})();
-    return`<span class="spk${c?' on':''}"><button class="spkn" data-spkrn="${esc(k)}" title="이름 바꾸기">${esc(k)}<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-left:4px;vertical-align:-1px;opacity:.5" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></button><input type="color" data-spk="${esc(k)}" value="${cur}" aria-label="${esc(k)} 색">${c?`<button data-spkx="${esc(k)}">자동으로</button>`:'<span style="font-size:11.5px;color:var(--faint)">자동</span>'}</span>`}).join('')}
+    return`<span class="spk${c?' on':''}"><input type="checkbox" class="spkon" data-spkon="${esc(k)}" checked title="화자로 보기" aria-label="${esc(k)} 화자로 보기"><button class="spkn" data-spkrn="${esc(k)}" title="이름 바꾸기">${esc(k)}<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-left:4px;vertical-align:-1px;opacity:.5" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></button><input type="color" data-spk="${esc(k)}" value="${cur}" aria-label="${esc(k)} 색">${c?`<button data-spkx="${esc(k)}">자동으로</button>`:'<span style="font-size:11.5px;color:var(--faint)">자동</span>'}</span>`}).join('')+off.map(k=>`<span class="spk off"><input type="checkbox" class="spkon" data-spkon="${esc(k)}" title="화자로 보기" aria-label="${esc(k)} 화자로 보기"><span class="spkn" style="cursor:default;color:var(--faint)">${esc(k)}</span><span style="font-size:11.5px;color:var(--faint)">화자 아님 · 원문 그대로</span></span>`).join('')}
+/* 화자로 보기 켜고 끄기: 끄면 그 이름 줄은 화자로 나누지 않고 원문 그대로 보여요 (통으로·나눠 고르기 공통) */
+function setSpkOn(k,on){const L=new Set(S.noSpk||[]);if(on)L.delete(k);else L.add(k);S.noSpk=[...L];
+  (S.blocks||[]).forEach(b=>{if(!on&&b.sp!=='narr'&&(b.sp==='ai'?b.name:'')===k){b.text=k+' : '+b.text;b.sp='narr';b.name='';b.plain=true}
+    else if(on&&b.plain){const m=b.text.match(NAME_RE);if(m&&m[1].trim()===k){b.text=b.text.slice(m[0].length);b.plain=false;const me=k===S.me||k==='나';b.sp=me?'me':'ai';b.name=me?'':k}}});
+  save();spkKey='';try{renderList()}catch(e){}buildBody();applyStyle();toast(on?`‘${k}’을 화자로 봐요`:`‘${k}’ 줄은 원문 그대로 보여요`)}
+document.addEventListener('change',e=>{const t=e.target.closest&&e.target.closest('[data-spkon]');if(t)setSpkOn(t.dataset.spkon,t.checked)});
 document.addEventListener('input',e=>{const t=e.target.closest&&e.target.closest('[data-spk]');if(!t)return;S.spk=Object.assign({},S.spk,{[t.dataset.spk]:t.value});save();body.querySelectorAll('.tb[data-k]').forEach(p=>{if(p.dataset.k===t.dataset.spk)p.style.setProperty('--dlgc',t.value)})});
 document.addEventListener('change',e=>{const t=e.target.closest&&e.target.closest('[data-spk]');if(t)applyStyle()});
 document.addEventListener('click',e=>{const r=e.target.closest&&e.target.closest('[data-spkrn]');if(r){renameSpk(r.dataset.spkrn);return}});
@@ -3189,12 +3201,30 @@ function applySnapshot(o){const avs=S.prof;STYLE_KEYS.forEach(k=>{if(o[k]!==unde
   if(o.txt&&typeof o.txt==='object'){['title','subtitle','creditL','creditR'].forEach(k=>{S[k]=String(o.txt[k]||'');const el=$('#'+k);if(el)el.value=S[k]})}
   let who=false;if(o.who&&typeof o.who==='object'){S.me=String(o.who.me||'나');S.ai=String(o.who.ai||'캐릭터');$('#meName').value=S.me==='나'?'':S.me;$('#aiName').value=S.ai==='캐릭터'?'':S.ai;who=true}
   if(!FONTS.some(f=>f[0]===S.font))S.font='Pretendard';if(!THEMES[S.theme])S.theme='paper';prevW=S.w;fillFonts();save();if(who){try{logState();renderList();selectionChanged(true)}catch(e){}}applyStyle()}
-function renderPresets(){const p=getPresets();const ks=Object.keys(p);
-  $('#presetList').innerHTML=ks.length?ks.map(k=>`<span class="pchip"><button data-load="${esc(k)}">${esc(k)}${p[k].txt||p[k].who?`<small style="color:var(--faint);margin-left:4px">${[p[k].txt?'제목':'',p[k].who?'이름':''].filter(Boolean).join('·')}</small>`:''}</button><button data-share="${esc(k)}" aria-label="공유">↗</button><button data-del="${esc(k)}" aria-label="삭제">✕</button></span>`).join(''):'<span class="hint" style="margin:0">저장한 프리셋이 없어요.</span>'}
+/* 프리셋 순서: 따로 저장해 두고, 프리셋을 끌어서 옮겨요 (PC는 바로 끌기, 모바일은 꾹 누른 뒤 끌기) */
+function presetKeys(p){let o=[];try{o=JSON.parse(localStorage.getItem('excerpt-preset-order')||'[]')}catch(e){}const ks=Object.keys(p);return[...o.filter(k=>ks.includes(k)),...ks.filter(k=>!o.includes(k))]}
+function savePresetOrder(ks){try{localStorage.setItem('excerpt-preset-order',JSON.stringify(ks))}catch(e){}}
+function renderPresets(){const p=getPresets();const ks=presetKeys(p);
+  $('#presetList').innerHTML=ks.length?ks.map(k=>`<span class="pchip" data-k="${esc(k)}"><button data-load="${esc(k)}">${esc(k)}${p[k].txt||p[k].who?`<small style="color:var(--faint);margin-left:4px">${[p[k].txt?'제목':'',p[k].who?'이름':''].filter(Boolean).join('·')}</small>`:''}</button><button data-share="${esc(k)}" aria-label="공유">↗</button><button data-del="${esc(k)}" aria-label="삭제">✕</button></span>`).join(''):'<span class="hint" style="margin:0">저장한 프리셋이 없어요.</span>'}
 let psOpt={txt:false,who:false};try{Object.assign(psOpt,JSON.parse(localStorage.getItem('excerpt-psopt')||'{}'))}catch(e){}
 function psOptUI(){$('#psTxt').checked=!!psOpt.txt;$('#psWho').checked=!!psOpt.who}
 [['#psTxt','txt'],['#psWho','who']].forEach(([id,k])=>{$(id).onchange=()=>{psOpt[k]=$(id).checked;try{localStorage.setItem('excerpt-psopt',JSON.stringify(psOpt))}catch(e){}psOptUI()}});psOptUI();
 $('#presetSave').onclick=()=>{const n=$('#presetName').value.trim()||('프리셋 '+(Object.keys(getPresets()).length+1));const p=getPresets();p[n]=styleSnapshot();if(psOpt.txt)p[n].txt={title:S.title||'',subtitle:S.subtitle||'',creditL:S.creditL||'',creditR:S.creditR||''};if(psOpt.who)p[n].who={me:$('#meName').value.trim()||S.me||'나',ai:$('#aiName').value.trim()||S.ai||'캐릭터'};if(setPresets(p)){$('#presetName').value='';renderPresets();toast('‘'+n+'’ 저장했어요')}};
+(function(){const L=$('#presetList');let d=null,swallow=false;
+  const near=(x,y)=>{let best=null,bd=1e9;L.querySelectorAll('.pchip[data-k]').forEach(c=>{if(c===d.c)return;const r=c.getBoundingClientRect(),q=Math.hypot(x-(r.left+r.width/2),y-(r.top+r.height/2));if(q<bd){bd=q;best=c}});return best};
+  const move=(x,y)=>{const b=near(x,y);if(!b)return;const r=b.getBoundingClientRect();L.insertBefore(d.c,x<r.left+r.width/2?b:b.nextSibling)};
+  const start=()=>{d.on=true;d.c.classList.add('drag');try{navigator.vibrate&&navigator.vibrate(10)}catch(_){}};
+  const finish=()=>{if(!d)return;clearTimeout(d.t);const on=d.on;d.c.classList.remove('drag');d=null;if(on){swallow=true;setTimeout(()=>swallow=false,350);savePresetOrder([...L.querySelectorAll('.pchip[data-k]')].map(c=>c.dataset.k))}};
+  /* PC: 마우스로 조금 움직이면 바로 끌기 */
+  L.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button!==0)return;const c=e.target.closest('.pchip[data-k]');if(!c)return;d={c,x:e.clientX,y:e.clientY,on:false};
+    const mm=ev=>{if(!d)return;if(!d.on){if(Math.hypot(ev.clientX-d.x,ev.clientY-d.y)<6)return;start()}move(ev.clientX,ev.clientY)};
+    const up=()=>{removeEventListener('pointermove',mm);removeEventListener('pointerup',up);finish()};addEventListener('pointermove',mm);addEventListener('pointerup',up)});
+  /* 모바일: 꾹 누르면(0.35초) 끌 수 있어요. 바로 움직이면 원래대로 화면이 스크롤돼요 */
+  L.addEventListener('touchstart',e=>{const c=e.target.closest('.pchip[data-k]');if(!c||e.touches.length>1)return;const t=e.touches[0];d={c,x:t.clientX,y:t.clientY,on:false};d.t=setTimeout(()=>{if(d)start()},350)},{passive:true});
+  L.addEventListener('touchmove',e=>{if(!d)return;const t=e.touches[0];if(!d.on){if(Math.hypot(t.clientX-d.x,t.clientY-d.y)>8){clearTimeout(d.t);d=null}return}e.preventDefault();move(t.clientX,t.clientY)},{passive:false});
+  L.addEventListener('touchend',finish);L.addEventListener('touchcancel',finish);
+  L.addEventListener('contextmenu',e=>{if(e.target.closest('.pchip'))e.preventDefault()});
+  L.addEventListener('click',e=>{if(swallow){e.stopPropagation();e.preventDefault()}},true)})();
 $('#presetList').onclick=e=>{const l=e.target.closest('[data-load]'),d=e.target.closest('[data-del]'),sh=e.target.closest('[data-share]');const p=getPresets();
   if(sh){shareModal(sh.dataset.share,p[sh.dataset.share]);return}
   if(l){applySnapshot(p[l.dataset.load]);toast('불러왔어요')}
