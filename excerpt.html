@@ -270,9 +270,9 @@ details.acc .acc-b>label.f:first-child{margin-top:0}
 #sheet .xguide{display:none;position:absolute;inset:0;z-index:8;pointer-events:none}
 #sheet .xguide.on{display:block}
 #sheet .xguide i{position:absolute;display:block}
-#sheet .xg-t,#sheet .xg-b{left:0;right:0;height:12%;background:repeating-linear-gradient(45deg,rgba(255,60,90,.18) 0 6px,transparent 6px 12px)}
+#sheet .xg-t,#sheet .xg-b{left:0;right:0;height:10%;background:repeating-linear-gradient(45deg,rgba(255,60,90,.18) 0 6px,transparent 6px 12px)}
 #sheet .xg-t{top:0}#sheet .xg-b{bottom:0}
-#sheet .xg-av{left:2.7%;width:22%;aspect-ratio:1;bottom:-11%;border-radius:50%;background:rgba(120,120,140,.35);border:3px solid rgba(255,255,255,.8)}
+#sheet .xg-av{left:2.7%;width:22%;aspect-ratio:1;bottom:-9.2%;border-radius:50%;background:rgba(120,120,140,.35);border:3px solid rgba(255,255,255,.8)}
 #sheet.capturing .xguide{display:none!important}
 #sheet .dimlayer{position:absolute;inset:0;z-index:0;pointer-events:none;display:none}
 #sheet .frame{position:absolute;inset:12px;pointer-events:none;z-index:1;border-radius:6px}
@@ -1223,7 +1223,7 @@ html.dockb.L-pc .stkbar{bottom:12px!important}html.dockb.L-pc .hlpop{bottom:auto
         <div class="seg" id="wSeg"><button data-v="360">360</button><button data-v="420">420</button><button data-v="600">600</button><button data-v="800">800</button></div>
         <div class="line" style="margin-top:8px"><button class="chip" id="tScaleW">폭에 맞춰 글씨·여백·스티커 크기 같이 조절</button><span class="hint" style="margin:0">폭 800 · 글씨 16 기준 비율로 맞춰요</span></div>
         <label class="f">비율</label>
-        <div class="seg" id="ratioSeg"><button data-v="auto">글 길이에 맞춤</button><button data-v="1/1">1:1</button><button data-v="4/5">4:5</button><button data-v="3/4">3:4</button><button data-v="2/3">2:3</button><button data-v="9/16">9:16</button><button data-v="4/3">4:3</button><button data-v="16/9">16:9</button><button data-v="xh">X 헤더 1500×500</button><button data-v="free">자유</button></div>
+        <div class="seg" id="ratioSeg"><button data-v="auto">글 길이에 맞춤</button><button data-v="1/1">1:1</button><button data-v="4/5">4:5</button><button data-v="3/4">3:4</button><button data-v="2/3">2:3</button><button data-v="9/16">9:16</button><button data-v="4/3">4:3</button><button data-v="16/9">16:9</button><button data-v="xh">X 헤더 1500×600</button><button data-v="free">자유</button></div>
         <div id="xhWrap" class="line" style="margin-top:8px"><button class="chip" id="tXGuide">가려지는 곳 표시</button><span class="hint" style="margin:0">왼쪽 아래 프로필 사진·위아래 잘리는 부분 (저장 이미지엔 안 나와요)</span></div>
         <div id="fitTextWrap" style="margin-top:8px"><label class="f" style="margin-top:4px">글이 비율보다 길면</label><div class="seg" id="ovSeg"><button data-v="split">여러 장으로 나누기</button><button data-v="shrink">글씨 줄이기</button><button data-v="none">그대로 두기</button></div><button class="chip" id="tFitText" style="display:none">비율에 맞게 글씨 자동 줄이기</button><p class="hint" id="fitInfo" style="margin-top:6px"></p></div>
         <div id="freeWrap"><label class="f">카드 높이 (자유)</label><div class="rng"><input type="range" id="freeH" min="120" max="2400" step="10"><b id="freeHV"></b></div></div>
@@ -1808,7 +1808,7 @@ const setters=[seg('#wholeSeg','whole',onWholeChange),
   seg('#bgSeg','bgType',applyStyle),seg('#bgFitSeg','bgFit',applyStyle),col('#bgBase','bgBase'),tog('#tBgFade','bgFade'),col('#bgColor','bgColor'),col('#g1','g1'),col('#g2','g2'),seg('#gTypeSeg','gType',applyStyle),rng('#gAngle','gAngle',v=>v+'°'),
   seg('#patSeg','pat',applyStyle),col('#patColor','patColor'),rng('#patSize','patSize',v=>v+'px'),rng('#patA','patA',v=>v+'%'),col('#ovColor','ovColor'),rng('#ovA','ovA',v=>v+'%'),
   seg('#inkSeg','ink',applyStyle),col('#inkColor','inkColor',()=>{S.ink='custom';applyStyle()}),
-  seg('#ratioSeg','ratio',()=>{if(S.ratio==='xh'){if(S.w!==750){S.w=750;onWidth()}S.exp=Object.assign(expOpt(),{scale:2,px:0});if(S.creditAlign==='between')S.creditAlign='right';toast('X 헤더: 750px 카드를 2배로 저장하면 1500×500이에요');save()}applyStyle()}),seg('#valignSeg','valign',applyStyle),seg('#wSeg','w',onWidth),tog('#tScaleW','scaleW'),rng('#pad','pad',v=>v+'px'),rng('#dkIn','dkIn',v=>v+'%'),
+  seg('#ratioSeg','ratio',()=>{if(S.ratio==='xh'){if(S.w!==750){S.w=750;onWidth()}S.exp=Object.assign(expOpt(),{scale:2,px:0});if(S.creditAlign==='between')S.creditAlign='right';toast('X 헤더: 750px 카드를 2배로 저장하면 1500×600이에요');save()}applyStyle()}),seg('#valignSeg','valign',applyStyle),seg('#wSeg','w',onWidth),tog('#tScaleW','scaleW'),rng('#pad','pad',v=>v+'px'),rng('#dkIn','dkIn',v=>v+'%'),
   seg('#frameSeg','frame',applyStyle),col('#frameColor','frameColor'),txt('#cornerChar','cornerChar'),
   rng('#fs','fs',v=>v+'px',()=>{S.fsRef=S.fs*800/S.w;save();applyStyle()}),rng('#lh','lh',v=>(+v).toFixed(2)),rng('#fw','fw',v=>v),rng('#sx','sx',v=>v+'%'),seg('#wrapSeg','wrap',applyStyle),rng('#pgap','pgap',v=>(+v).toFixed(1)+'em'),rng('#indent','indent',v=>(+v)?(+v).toFixed(1)+'자':'없음'),tog('#tIndentDlg','indentDlg'),rng('#ls','ls',v=>(v>0?'+':'')+(+v).toFixed(2)+'em'),
   txt('#title','title'),txt('#subtitle','subtitle'),txt('#creditL','creditL'),txt('#creditR','creditR'),
@@ -2103,7 +2103,7 @@ function annoPass(){const root=sheet.querySelector('.body');if(!root)return;
   const box=sheet.querySelector('.annot');if(box){const on=!ruby&&notes.length>0;box.classList.toggle('on',on);box.innerHTML=on?notes.map((n,i)=>`<p><b>${i+1}</b>${esc(n)}</p>`).join(''):''}}
 function phHTML(){return S.photo?`<div class="pimg"></div>`:`<div class="ph-empty" data-phpick>＋ 사진 추가</div>`}
 if(S.photo&&!S.photoW){const im=new Image();im.onload=()=>{S.photoW=im.naturalWidth;S.photoH=im.naturalHeight;save();layoutPhoto();fitSoon()};im.src=S.photo}
-function cardH(){if(S.ratio==='auto')return 0;if(S.ratio==='xh')return Math.floor(S.w/3);if(S.ratio==='free')return S.freeH;const[a,b]=S.ratio.split('/').map(Number);return Math.floor(S.w*b/a)}
+function cardH(){if(S.ratio==='auto')return 0;if(S.ratio==='xh')return Math.round(S.w*.4);if(S.ratio==='free')return S.freeH;const[a,b]=S.ratio.split('/').map(Number);return Math.floor(S.w*b/a)}
 function availBodyH(){if(S.ratio==='auto')return 0;const H=cardH();
   const head=sheet.querySelector('.head'),cr=sheet.querySelector('.inner>.credit');
   const hh=head.style.display==='none'?0:head.offsetHeight+parseFloat(getComputedStyle(head).marginBottom||0);
